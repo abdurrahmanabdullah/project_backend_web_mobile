@@ -629,7 +629,7 @@ class AdminWorkSchedulesScreen extends StatelessWidget {
                                                 width: 170,
                                                 padding:
                                                     const EdgeInsets.symmetric(
-                                                        horizontal: 16),
+                                                        horizontal: 5),
                                                 child: Row(
                                                   children: [
                                                     Icon(Icons.timer_outlined,

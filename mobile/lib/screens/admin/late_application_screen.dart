@@ -755,14 +755,18 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                                 vertical: 6),
                                                         decoration:
                                                             BoxDecoration(
-                                                          color: _getStatusColor(
-                                                              item.statusId),
+                                                          color: isDark
+                                                              ? const Color(
+                                                                  0xFF164E63)
+                                                              : Colors
+                                                                  .blue[100],
                                                           borderRadius:
                                                               BorderRadius
                                                                   .circular(50),
                                                         ),
                                                         child: Text(
-                                                          item.statusId,
+                                                          item.status?.name ?? 'Present',
+                                                            
                                                           style:
                                                               const TextStyle(
                                                             color: Colors.white,

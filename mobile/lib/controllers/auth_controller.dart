@@ -25,7 +25,10 @@ class AuthController extends GetxController {
   void onInit() {
     super.onInit();
     nameController = TextEditingController();
-    emailController = TextEditingController(text: 'a@gmail.com'); // ✅ Autofill
+    emailController = TextEditingController(text: 'admin@example.com');
+    // TextEditingController(text: 'johndoe@example.com');
+
+    // ✅ Autofill
     passwordController = TextEditingController(text: '12345678'); // ✅ Autofill
     confirmPasswordController = TextEditingController();
     checkAuthStatus();

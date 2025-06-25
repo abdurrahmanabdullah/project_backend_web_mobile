@@ -86,7 +86,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width > 800 ? 100 : 20,
+                horizontal: MediaQuery.of(context).size.width > 800 ? 80 : 20,
                 vertical: 50,
               ),
               child: Column(
