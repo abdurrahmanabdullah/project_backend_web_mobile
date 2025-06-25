@@ -45,7 +45,7 @@ class AdminNotificationController extends GetxController {
     });
   }
 
-  Future<void> loadNotifications({int page = 1, int limit = 10}) async {
+  Future<void> loadNotifications({int page = 1, int limit = 3}) async {
     try {
       isLoading.value = true;
       currentPage.value = page;

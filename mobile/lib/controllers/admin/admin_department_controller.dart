@@ -45,7 +45,7 @@ class AdminDepartmentController extends GetxController {
     });
   }
 
-  Future<void> loadDepartments({int page = 1, int limit = 10}) async {
+  Future<void> loadDepartments({int page = 1, int limit = 4}) async {
     try {
       isLoading.value = true;
       error.value = null;
