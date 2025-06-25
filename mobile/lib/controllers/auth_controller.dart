@@ -21,16 +21,24 @@ class AuthController extends GetxController {
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
   late final TextEditingController confirmPasswordController;
-
   @override
   void onInit() {
     super.onInit();
     nameController = TextEditingController();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
+    emailController = TextEditingController(text: 'a@gmail.com'); // ✅ Autofill
+    passwordController = TextEditingController(text: '12345678'); // ✅ Autofill
     confirmPasswordController = TextEditingController();
     checkAuthStatus();
   }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   nameController = TextEditingController();
+  //   emailController = TextEditingController();
+  //   passwordController = TextEditingController();
+  //   confirmPasswordController = TextEditingController();
+  //   checkAuthStatus();
+  // }
 
   String get userId => user.value?.id ?? '';
 
