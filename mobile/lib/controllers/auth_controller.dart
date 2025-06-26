@@ -27,7 +27,7 @@ class AuthController extends GetxController {
     nameController = TextEditingController();
     // emailController = TextEditingController(text: 'admin@example.com');
     // TextEditingController(text: 'johndoe@example.com');
-    emailController = TextEditingController(text: 'johndoe@example.com');
+    emailController = TextEditingController(text: 'admin1@appatonce.com');
     // ✅ Autofill
     passwordController = TextEditingController(text: '12345678'); // ✅ Autofill
     confirmPasswordController = TextEditingController();

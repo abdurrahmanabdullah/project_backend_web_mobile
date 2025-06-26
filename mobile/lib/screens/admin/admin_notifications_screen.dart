@@ -4,9 +4,6 @@ import 'package:get/get.dart';
 import '../../controllers/admin/admin_notification_controller.dart';
 import '../../app_layout.dart';
 
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
 class AdminNotificationsScreen extends StatelessWidget {
   const AdminNotificationsScreen({super.key});
 
@@ -492,602 +489,737 @@ class AdminNotificationsScreen extends StatelessWidget {
                       return Column(
                         children: [
                           SizedBox(
-                            width: double.infinity,
-                            child: Scrollbar(
-                              thumbVisibility: true,
-                              trackVisibility: true,
-                              thickness: 5,
-                              radius: const Radius.circular(4),
-                              child: SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                physics: const ClampingScrollPhysics(),
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    minWidth: MediaQuery.of(context).size.width,
-                                  ),
-                                  child: Theme(
-                                    data: Theme.of(context).copyWith(
-                                      dataTableTheme: DataTableThemeData(
-                                        headingRowColor: MaterialStateProperty
-                                            .resolveWith<Color?>(
-                                          (Set<MaterialState> states) {
-                                            return isDark
-                                                ? const Color(0xFF374151)
-                                                : Colors.grey[200];
-                                          },
-                                        ),
-                                        headingTextStyle: TextStyle(
-                                          color: headerTextColor,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 13,
-                                        ),
-                                        dataRowColor: MaterialStateProperty
-                                            .resolveWith<Color?>(
-                                          (Set<MaterialState> states) {
-                                            if (states.contains(
-                                                MaterialState.hovered)) {
-                                              return hoverColor;
-                                            }
-                                            return isDark
-                                                ? const Color(0xFF0D1C30)
-                                                : Colors.white;
-                                          },
-                                        ),
-                                        dataTextStyle: TextStyle(
-                                          color: textColor,
-                                        ),
-                                        dividerThickness: 0,
-                                        dataRowMinHeight: 64,
-                                        dataRowMaxHeight: 72,
-                                      ),
+                              width: double.infinity,
+                              child: Scrollbar(
+                                thumbVisibility: true,
+                                trackVisibility: true,
+                                thickness: 5,
+                                radius: const Radius.circular(4),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  physics: const ClampingScrollPhysics(),
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minWidth:
+                                          MediaQuery.of(context).size.width,
                                     ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(12),
-                                      child: DataTable(
-                                        showCheckboxColumn: false,
-                                        columnSpacing: 0,
-                                        horizontalMargin: 0,
-                                        columns: [
-                                          DataColumn(
-                                            label: Container(
-                                              width: 120,
-                                              decoration: const BoxDecoration(
-                                                color: Colors.transparent,
-                                                borderRadius: BorderRadius.only(
-                                                  topLeft: Radius.circular(12),
-                                                ),
-                                              ),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(Icons.person_outline,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('USER ID',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
+                                    child: Theme(
+                                      data: Theme.of(context).copyWith(
+                                        dataTableTheme: DataTableThemeData(
+                                          headingRowColor: MaterialStateProperty
+                                              .resolveWith<Color?>(
+                                            (Set<MaterialState> states) {
+                                              return isDark
+                                                  ? const Color(0xFF374151)
+                                                  : null; // Return null for light mode to use custom gradient
+                                            },
                                           ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 120,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(
-                                                      Icons
-                                                          .description_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('APP ID',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
+                                          headingTextStyle: TextStyle(
+                                            color: headerTextColor,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 13,
                                           ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 150,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(Icons.title_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('TITLE',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
+                                          dataRowColor: MaterialStateProperty
+                                              .resolveWith<Color?>(
+                                            (Set<MaterialState> states) {
+                                              if (states.contains(
+                                                  MaterialState.hovered)) {
+                                                return hoverColor;
+                                              }
+                                              return isDark
+                                                  ? const Color(0xFF0D1C30)
+                                                  : Colors.white;
+                                            },
                                           ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 200,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(Icons.message_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('MESSAGE',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
+                                          dataTextStyle: TextStyle(
+                                            color: textColor,
                                           ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 100,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(Icons.category_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('TYPE',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
+                                          dividerThickness: 0,
+                                          dataRowMinHeight: 64,
+                                          dataRowMaxHeight: 72,
+                                        ),
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(12),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            gradient: isDark
+                                                ? null
+                                                : LinearGradient(
+                                                    colors: [
+                                                      const Color(0xFF0891B2),
+                                                      const Color(0xFF1D4ED8),
+                                                    ],
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                  ),
                                           ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 100,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(
-                                                      Icons
-                                                          .mark_email_read_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('IS READ',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 150,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(
-                                                      Icons
-                                                          .calendar_today_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('CREATED AT',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          DataColumn(
-                                            label: Container(
-                                              width: 120,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 16),
-                                              child: Row(
-                                                children: [
-                                                  Icon(Icons.settings_outlined,
-                                                      size: 16,
-                                                      color: headerTextColor),
-                                                  const SizedBox(width: 8),
-                                                  Text('ACTIONS',
-                                                      style: TextStyle(
-                                                          color:
-                                                              headerTextColor,
-                                                          fontWeight: FontWeight
-                                                              .normal)),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                        rows: dataToShow.map((item) {
-                                          return DataRow(
-                                            onSelectChanged: (_) {},
-                                            cells: [
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Text(
-                                                      item.userId?.toString() ??
-                                                          '-',
-                                                      style: TextStyle(
-                                                        color: textColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
+                                          child: DataTable(
+                                            showCheckboxColumn: false,
+                                            columnSpacing: 0,
+                                            horizontalMargin: 0,
+                                            columns: [
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 120,
+                                                  decoration: BoxDecoration(
+                                                    color: isDark
+                                                        ? const Color(
+                                                            0xFF374151)
+                                                        : Colors.transparent,
+                                                    borderRadius:
+                                                        const BorderRadius.only(
+                                                      topLeft:
+                                                          Radius.circular(12),
                                                     ),
+                                                  ),
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(Icons.person_outline,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('USER ID',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Text(
-                                                      item.lateApplicationId
-                                                              ?.toString() ??
-                                                          '-',
-                                                      style: TextStyle(
-                                                        color: textColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
+                                              //  Theme(
+                                              //   data: Theme.of(context).copyWith(
+                                              //     dataTableTheme: DataTableThemeData(
+                                              //       headingRowColor: MaterialStateProperty
+                                              //           .resolveWith<Color?>(
+                                              //         (Set<MaterialState> states) {
+                                              //           return isDark
+                                              //               ? const Color(0xFF374151)
+                                              //               : Colors.blue;
+                                              //         },
+                                              //       ),
+                                              //       headingTextStyle: TextStyle(
+                                              //         color: headerTextColor,
+                                              //         fontWeight: FontWeight.w600,
+                                              //         fontSize: 13,
+                                              //       ),
+                                              //       dataRowColor: MaterialStateProperty
+                                              //           .resolveWith<Color?>(
+                                              //         (Set<MaterialState> states) {
+                                              //           if (states.contains(
+                                              //               MaterialState.hovered)) {
+                                              //             return hoverColor;
+                                              //           }
+                                              //           return isDark
+                                              //               ? const Color(0xFF0D1C30)
+                                              //               : Colors.white;
+                                              //         },
+                                              //       ),
+                                              //       dataTextStyle: TextStyle(
+                                              //         color: textColor,
+                                              //       ),
+                                              //       dividerThickness: 0,
+                                              //       dataRowMinHeight: 64,
+                                              //       dataRowMaxHeight: 72,
+                                              //     ),
+                                              //   ),
+                                              //   child: ClipRRect(
+                                              //     borderRadius: BorderRadius.circular(12),
+                                              //     child: DataTable(
+                                              //       showCheckboxColumn: false,
+                                              //       columnSpacing: 0,
+                                              //       horizontalMargin: 0,
+                                              //       columns: [
+                                              //         DataColumn(
+                                              //           label: Container(
+                                              //             width: 120,
+                                              //             decoration: const BoxDecoration(
+                                              //               color: Colors.transparent,
+                                              //               borderRadius: BorderRadius.only(
+                                              //                 topLeft: Radius.circular(12),
+                                              //               ),
+                                              //             ),
+                                              //             padding:
+                                              //                 const EdgeInsets.symmetric(
+                                              //                     horizontal: 16),
+                                              //             child: Row(
+                                              //               children: [
+                                              //                 Icon(Icons.person_outline,
+                                              //                     size: 16,
+                                              //                     color: headerTextColor),
+                                              //                 const SizedBox(width: 8),
+                                              //                 Text('USER ID',
+                                              //                     style: TextStyle(
+                                              //                         color:
+                                              //                             headerTextColor,
+                                              //                         fontWeight: FontWeight
+                                              //                             .normal)),
+                                              //               ],
+                                              //             ),
+                                              //           ),
+                                              //         ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 120,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .description_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('APP ID',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Text(
-                                                      item.title ?? '-',
-                                                      style: TextStyle(
-                                                        color: textColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 150,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(Icons.title_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('TITLE',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Text(
-                                                      item.message ?? '-',
-                                                      style: TextStyle(
-                                                        color: textColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 200,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .message_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('MESSAGE',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Container(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 8,
-                                                          vertical: 4),
-                                                      decoration: BoxDecoration(
-                                                        color: isDark
-                                                            ? Colors.blue[900]
-                                                            : Colors.blue[100],
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(4),
-                                                      ),
-                                                      child: Text(
-                                                        item.type ?? '-',
-                                                        style: TextStyle(
-                                                          color: isDark
-                                                              ? Colors.white
-                                                              : Colors.black,
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 100,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .category_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('TYPE',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 100,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 12),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .mark_email_read_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('IS READ',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 150,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .calendar_today_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('CREATED AT',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              DataColumn(
+                                                label: Container(
+                                                  width: 120,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 16),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                          Icons
+                                                              .settings_outlined,
+                                                          size: 16,
+                                                          color:
+                                                              headerTextColor),
+                                                      const SizedBox(width: 8),
+                                                      Text('ACTIONS',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  headerTextColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                            rows: dataToShow.map((item) {
+                                              return DataRow(
+                                                onSelectChanged: (_) {},
+                                                cells: [
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Text(
+                                                          item.userId
+                                                                  ?.toString() ??
+                                                              '-',
+                                                          style: TextStyle(
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                              ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: Container(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 8,
-                                                          vertical: 4),
-                                                      decoration: BoxDecoration(
-                                                        color: item.isRead
-                                                                        .toLowerCase() ==
-                                                                    'true' ||
-                                                                item.isRead
-                                                                        .toLowerCase() ==
-                                                                    'read'
-                                                            ? (isDark
-                                                                ? Colors
-                                                                    .green[900]
-                                                                : Colors
-                                                                    .green[100])
-                                                            : (isDark
-                                                                ? Colors
-                                                                    .red[900]
-                                                                : Colors
-                                                                    .red[100]),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(4),
-                                                      ),
-                                                      child: Text(
-                                                        item.isRead.toLowerCase() ==
-                                                                    'true' ||
-                                                                item.isRead
-                                                                        .toLowerCase() ==
-                                                                    'read'
-                                                            ? 'Read'
-                                                            : 'Unread',
-                                                        style: TextStyle(
-                                                          color: isDark
-                                                              ? Colors.white
-                                                              : Colors.black,
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Text(
+                                                          item.lateApplicationId
+                                                                  ?.toString() ??
+                                                              '-',
+                                                          style: TextStyle(
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                              ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: SizedBox(
-                                                    width: 150,
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              left: 16.0),
-                                                      child: Row(
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(8),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: isDark
-                                                                  ? Colors
-                                                                      .blue[900]
-                                                                  : Colors.blue[
-                                                                      100],
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          8),
-                                                            ),
-                                                            child: Icon(
-                                                              Icons
-                                                                  .calendar_today_outlined,
-                                                              size: 20,
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Text(
+                                                          item.title ?? '-',
+                                                          style: TextStyle(
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Text(
+                                                          item.message ?? '-',
+                                                          style: TextStyle(
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal: 8,
+                                                                  vertical: 4),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: isDark
+                                                                ? Colors
+                                                                    .blue[900]
+                                                                : Colors
+                                                                    .blue[100],
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        4),
+                                                          ),
+                                                          child: Text(
+                                                            item.type ?? '-',
+                                                            style: TextStyle(
                                                               color: isDark
                                                                   ? Colors.white
                                                                   : Colors
                                                                       .black,
                                                             ),
                                                           ),
-                                                          const SizedBox(
-                                                              width: 8),
-                                                          Flexible(
-                                                            child: Column(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .min,
-                                                              children: [
-                                                                Text(
-                                                                  _formatDate(item
-                                                                      .createdAt),
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color:
-                                                                        textColor,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    fontSize:
-                                                                        15,
-                                                                  ),
-                                                                  overflow:
-                                                                      TextOverflow
-                                                                          .ellipsis,
-                                                                ),
-                                                                const SizedBox(
-                                                                    height: 5),
-                                                                Text(
-                                                                  _formatTime(item
-                                                                      .createdAt),
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color: isDark
-                                                                        ? Colors
-                                                                            .white70
-                                                                        : Colors
-                                                                            .black54,
-                                                                    fontSize:
-                                                                        13,
-                                                                  ),
-                                                                  overflow:
-                                                                      TextOverflow
-                                                                          .ellipsis,
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ],
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                              ),
-                                              DataCell(
-                                                MouseRegion(
-                                                  cursor:
-                                                      SystemMouseCursors.click,
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 16.0),
-                                                    child: SizedBox(
-                                                      width: 120,
-                                                      child: Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          IconButton(
-                                                            icon: Container(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .all(6),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                color: Colors
-                                                                        .indigo[
-                                                                    100],
-                                                                shape: BoxShape
-                                                                    .circle,
-                                                              ),
-                                                              child: Icon(
-                                                                Icons
-                                                                    .edit_outlined,
-                                                                size: 16,
-                                                                color: Colors
-                                                                        .indigo[
-                                                                    600],
-                                                              ),
-                                                            ),
-                                                            onPressed: () =>
-                                                                Get.toNamed(
-                                                                    '/admin/notifications/edit/${item.id}'),
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal: 8,
+                                                                  vertical: 4),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: item.isRead
+                                                                            .toLowerCase() ==
+                                                                        'true' ||
+                                                                    item.isRead
+                                                                            .toLowerCase() ==
+                                                                        'read'
+                                                                ? (isDark
+                                                                    ? Colors.green[
+                                                                        900]
+                                                                    : Colors.green[
+                                                                        100])
+                                                                : (isDark
+                                                                    ? Colors.red[
+                                                                        900]
+                                                                    : Colors.red[
+                                                                        100]),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        4),
                                                           ),
-                                                          IconButton(
-                                                            icon: Container(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .all(6),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                color: Colors
-                                                                    .red[100],
-                                                                shape: BoxShape
-                                                                    .circle,
-                                                              ),
-                                                              child: Icon(
-                                                                Icons
-                                                                    .delete_outlined,
-                                                                size: 16,
-                                                                color: Colors
-                                                                    .red[600],
-                                                              ),
+                                                          child: Text(
+                                                            item.isRead.toLowerCase() ==
+                                                                        'true' ||
+                                                                    item.isRead
+                                                                            .toLowerCase() ==
+                                                                        'read'
+                                                                ? 'Read'
+                                                                : 'Unread',
+                                                            style: TextStyle(
+                                                              color: isDark
+                                                                  ? Colors.white
+                                                                  : Colors
+                                                                      .black,
                                                             ),
-                                                            onPressed: () =>
-                                                                _showDeleteDialog(
-                                                                    item.id,
-                                                                    controller),
                                                           ),
-                                                        ],
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                              ),
-                                            ],
-                                          );
-                                        }).toList(),
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: SizedBox(
+                                                        width: 150,
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                                  left: 16.0),
+                                                          child: Row(
+                                                            children: [
+                                                              Container(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                        .all(8),
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: isDark
+                                                                      ? Colors.blue[
+                                                                          900]
+                                                                      : Colors.blue[
+                                                                          100],
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              8),
+                                                                ),
+                                                                child: Icon(
+                                                                  Icons
+                                                                      .calendar_today_outlined,
+                                                                  size: 20,
+                                                                  color: isDark
+                                                                      ? Colors
+                                                                          .white
+                                                                      : Colors
+                                                                          .black,
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                  width: 8),
+                                                              Flexible(
+                                                                child: Column(
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .start,
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .min,
+                                                                  children: [
+                                                                    Text(
+                                                                      _formatDate(
+                                                                          item.createdAt),
+                                                                      style:
+                                                                          TextStyle(
+                                                                        color:
+                                                                            textColor,
+                                                                        fontWeight:
+                                                                            FontWeight.w500,
+                                                                        fontSize:
+                                                                            15,
+                                                                      ),
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
+                                                                    ),
+                                                                    const SizedBox(
+                                                                        height:
+                                                                            5),
+                                                                    Text(
+                                                                      _formatTime(
+                                                                          item.createdAt),
+                                                                      style:
+                                                                          TextStyle(
+                                                                        color: isDark
+                                                                            ? Colors.white70
+                                                                            : Colors.black54,
+                                                                        fontSize:
+                                                                            13,
+                                                                      ),
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    MouseRegion(
+                                                      cursor: SystemMouseCursors
+                                                          .click,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                                left: 16.0),
+                                                        child: SizedBox(
+                                                          width: 120,
+                                                          child: Row(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .min,
+                                                            children: [
+                                                              IconButton(
+                                                                icon: Container(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .all(
+                                                                          6),
+                                                                  decoration:
+                                                                      BoxDecoration(
+                                                                    color: Colors
+                                                                            .indigo[
+                                                                        100],
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                  ),
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .edit_outlined,
+                                                                    size: 16,
+                                                                    color: Colors
+                                                                            .indigo[
+                                                                        600],
+                                                                  ),
+                                                                ),
+                                                                onPressed: () =>
+                                                                    Get.toNamed(
+                                                                        '/admin/notifications/edit/${item.id}'),
+                                                              ),
+                                                              IconButton(
+                                                                icon: Container(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .all(
+                                                                          6),
+                                                                  decoration:
+                                                                      BoxDecoration(
+                                                                    color: Colors
+                                                                            .red[
+                                                                        100],
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                  ),
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .delete_outlined,
+                                                                    size: 16,
+                                                                    color: Colors
+                                                                            .red[
+                                                                        600],
+                                                                  ),
+                                                                ),
+                                                                onPressed: () =>
+                                                                    _showDeleteDialog(
+                                                                        item.id,
+                                                                        controller),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              );
+                                            }).toList(),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
-                          ),
+                              )),
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(16),
@@ -1100,97 +1232,293 @@ class AdminNotificationsScreen extends StatelessWidget {
                                 bottomRight: Radius.circular(12),
                               ),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Obx(() => Text(
-                                      controller.getPaginationText(),
-                                      style: TextStyle(
-                                        color: textColor,
-                                        fontSize: 14,
-                                      ),
-                                    )),
-                                SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                final isMobile = constraints.maxWidth <
+                                    600; // Mobile breakpoint
+
+                                return Container(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  child: Column(
                                     children: [
-                                      Container(
-                                        decoration: const BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Color(0xFF0891B2),
-                                              Color(0xFF1D4ED8),
-                                            ],
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.centerRight,
-                                          ),
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(8)),
-                                        ),
-                                        child: TextButton(
-                                          onPressed: controller.canGoPrevious
-                                              ? controller.previousPage
-                                              : null,
-                                          style: TextButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 16, vertical: 12),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
+                                      // Pagination info (top for mobile, left for desktop)
+                                      if (isMobile) ...[
+                                        Obx(() => Text(
+                                              controller.getPaginationText(),
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                color: textColor,
+                                                fontSize: 14,
+                                              ),
+                                            )),
+                                        const SizedBox(height: 12),
+                                      ],
+
+                                      Row(
+                                        mainAxisAlignment: isMobile
+                                            ? MainAxisAlignment.center
+                                            : MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          // Show pagination info on left side for desktop
+                                          if (!isMobile)
+                                            Obx(() => Text(
+                                                  controller
+                                                      .getPaginationText(),
+                                                  style: TextStyle(
+                                                    color: textColor,
+                                                    fontSize: 14,
+                                                  ),
+                                                )),
+
+                                          // Pagination buttons
+                                          SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                // Previous Button
+                                                Container(
+                                                  constraints: BoxConstraints(
+                                                    minWidth:
+                                                        isMobile ? 100 : 120,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    gradient:
+                                                        const LinearGradient(
+                                                      colors: [
+                                                        Color(0xFF0891B2),
+                                                        Color(0xFF1D4ED8),
+                                                      ],
+                                                      begin:
+                                                          Alignment.centerLeft,
+                                                      end:
+                                                          Alignment.centerRight,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                    boxShadow: isMobile
+                                                        ? []
+                                                        : [
+                                                            const BoxShadow(
+                                                              color: Colors
+                                                                  .black12,
+                                                              blurRadius: 4,
+                                                              offset:
+                                                                  Offset(0, 2),
+                                                            )
+                                                          ],
+                                                  ),
+                                                  child: TextButton.icon(
+                                                    label: Text(
+                                                      'Previous',
+                                                      style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize:
+                                                            isMobile ? 13 : 14,
+                                                      ),
+                                                    ),
+                                                    onPressed:
+                                                        controller.canGoPrevious
+                                                            ? controller
+                                                                .previousPage
+                                                            : null,
+                                                    style: TextButton.styleFrom(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                        horizontal:
+                                                            isMobile ? 12 : 16,
+                                                        vertical:
+                                                            isMobile ? 8 : 12,
+                                                      ),
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8),
+                                                      ),
+                                                      foregroundColor:
+                                                          Colors.white,
+                                                      disabledForegroundColor:
+                                                          Colors.white
+                                                              .withOpacity(0.5),
+                                                    ),
+                                                  ),
+                                                ),
+
+                                                SizedBox(
+                                                    width: isMobile ? 6 : 8),
+
+                                                // Next Button
+                                                Container(
+                                                  constraints: BoxConstraints(
+                                                    minWidth:
+                                                        isMobile ? 100 : 120,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    gradient:
+                                                        const LinearGradient(
+                                                      colors: [
+                                                        Color(0xFF0891B2),
+                                                        Color(0xFF1D4ED8),
+                                                      ],
+                                                      begin:
+                                                          Alignment.centerLeft,
+                                                      end:
+                                                          Alignment.centerRight,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                    boxShadow: isMobile
+                                                        ? []
+                                                        : [
+                                                            const BoxShadow(
+                                                              color: Colors
+                                                                  .black12,
+                                                              blurRadius: 4,
+                                                              offset:
+                                                                  Offset(0, 2),
+                                                            )
+                                                          ],
+                                                  ),
+                                                  child: TextButton.icon(
+                                                    label: Text(
+                                                      'Next',
+                                                      style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize:
+                                                            isMobile ? 13 : 14,
+                                                      ),
+                                                    ),
+                                                    onPressed: controller
+                                                            .canGoNext
+                                                        ? controller.nextPage
+                                                        : null,
+                                                    style: TextButton.styleFrom(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                        horizontal:
+                                                            isMobile ? 12 : 16,
+                                                        vertical:
+                                                            isMobile ? 8 : 12,
+                                                      ),
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8),
+                                                      ),
+                                                      foregroundColor:
+                                                          Colors.white,
+                                                      disabledForegroundColor:
+                                                          Colors.white
+                                                              .withOpacity(0.5),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                            foregroundColor: Colors.white,
-                                            disabledForegroundColor:
-                                                Colors.white.withOpacity(0.6),
                                           ),
-                                          child: const Text(
-                                            'Previous',
-                                            style:
-                                                TextStyle(color: Colors.white),
-                                          ),
-                                        ),
+                                        ],
                                       ),
-                                      const SizedBox(width: 8),
-                                      Container(
-                                        decoration: const BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Color(0xFF0891B2),
-                                              Color(0xFF1D4ED8),
-                                            ],
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.centerRight,
-                                          ),
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(8)),
-                                        ),
-                                        child: TextButton(
-                                          onPressed: controller.canGoNext
-                                              ? controller.nextPage
-                                              : null,
-                                          style: TextButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 16, vertical: 12),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            ),
-                                            foregroundColor: Colors.white,
-                                            disabledForegroundColor:
-                                                Colors.white.withOpacity(0.6),
-                                          ),
-                                          child: const Text(
-                                            'Next',
-                                            style:
-                                                TextStyle(color: Colors.white),
-                                          ),
-                                        ),
-                                      )
                                     ],
                                   ),
-                                ),
-                              ],
+                                );
+                              },
                             ),
+                            // Row(
+                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //   children: [
+                            //     Obx(() => Text(
+                            //           controller.getPaginationText(),
+                            //           style: TextStyle(
+                            //             color: textColor,
+                            //             fontSize: 14,
+                            //           ),
+                            //         )),
+                            //     SingleChildScrollView(
+                            //       scrollDirection: Axis.horizontal,
+                            //       child: Row(
+                            //         mainAxisSize: MainAxisSize.min,
+                            //         children: [
+                            //           Container(
+                            //             decoration: const BoxDecoration(
+                            //               gradient: LinearGradient(
+                            //                 colors: [
+                            //                   Color(0xFF0891B2),
+                            //                   Color(0xFF1D4ED8),
+                            //                 ],
+                            //                 begin: Alignment.centerLeft,
+                            //                 end: Alignment.centerRight,
+                            //               ),
+                            //               borderRadius: BorderRadius.all(
+                            //                   Radius.circular(8)),
+                            //             ),
+                            //             child: TextButton(
+                            //               onPressed: controller.canGoPrevious
+                            //                   ? controller.previousPage
+                            //                   : null,
+                            //               style: TextButton.styleFrom(
+                            //                 padding: const EdgeInsets.symmetric(
+                            //                     horizontal: 16, vertical: 12),
+                            //                 shape: RoundedRectangleBorder(
+                            //                   borderRadius:
+                            //                       BorderRadius.circular(8),
+                            //                 ),
+                            //                 foregroundColor: Colors.white,
+                            //                 disabledForegroundColor:
+                            //                     Colors.white.withOpacity(0.6),
+                            //               ),
+                            //               child: const Text(
+                            //                 'Previous',
+                            //                 style:
+                            //                     TextStyle(color: Colors.white),
+                            //               ),
+                            //             ),
+                            //           ),
+                            //           const SizedBox(width: 8),
+                            //           Container(
+                            //             decoration: const BoxDecoration(
+                            //               gradient: LinearGradient(
+                            //                 colors: [
+                            //                   Color(0xFF0891B2),
+                            //                   Color(0xFF1D4ED8),
+                            //                 ],
+                            //                 begin: Alignment.centerLeft,
+                            //                 end: Alignment.centerRight,
+                            //               ),
+                            //               borderRadius: BorderRadius.all(
+                            //                   Radius.circular(8)),
+                            //             ),
+                            //             child: TextButton(
+                            //               onPressed: controller.canGoNext
+                            //                   ? controller.nextPage
+                            //                   : null,
+                            //               style: TextButton.styleFrom(
+                            //                 padding: const EdgeInsets.symmetric(
+                            //                     horizontal: 16, vertical: 12),
+                            //                 shape: RoundedRectangleBorder(
+                            //                   borderRadius:
+                            //                       BorderRadius.circular(8),
+                            //                 ),
+                            //                 foregroundColor: Colors.white,
+                            //                 disabledForegroundColor:
+                            //                     Colors.white.withOpacity(0.6),
+                            //               ),
+                            //               child: const Text(
+                            //                 'Next',
+                            //                 style:
+                            //                     TextStyle(color: Colors.white),
+                            //               ),
+                            //             ),
+                            //           )
+                            //         ],
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                           ),
                         ],
                       );

@@ -3,18 +3,13 @@ import 'package:get/get.dart';
 import '../auth_controller.dart';
 import '../../services/admin_notification_service.dart';
 import '../../models/app_notification.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import '../auth_controller.dart';
-import '../../services/admin_notification_service.dart';
+
 // import '../../models/notification.dart' as AppNotification;
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class AdminNotificationController extends GetxController {
   final isLoading = false.obs;
   final authController = Get.find<AuthController>();
-
+  final searchFocusNode = FocusNode();
   final notifications = <AppNotification>[].obs;
   final filteredNotifications = <AppNotification>[].obs;
   final notification = Rxn<AppNotification>();
@@ -198,6 +193,7 @@ class AdminNotificationController extends GetxController {
 
   @override
   void onClose() {
+    searchFocusNode.dispose(); // Don't forget to dispose
     searchController.dispose();
     super.onClose();
   }
