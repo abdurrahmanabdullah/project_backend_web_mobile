@@ -213,7 +213,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                     child: _buildProfileField(
                                       context: context,
                                       label: 'Email',
-                                      value: 'fire@mongrec.com',
+                                      value: 'fire@m.com',
                                       icon: Icons.email,
                                       iconColor: Colors.green[400]!,
                                     ),

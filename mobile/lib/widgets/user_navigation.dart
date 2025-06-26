@@ -19,7 +19,7 @@ class UserNavigationBar extends StatelessWidget implements PreferredSizeWidget {
       preferredSize: Size.fromHeight(appBarHeight),
       child: Container(
         decoration: BoxDecoration(
-          color: isDarkMode ? const Color(0xFF1E293B) : Colors.white,
+          color: isDarkMode ? const Color(0xFF4B5563) : Colors.white,
           border: const Border(
             bottom: BorderSide(
               color: Color(0xFF4B5563),
@@ -30,7 +30,10 @@ class UserNavigationBar extends StatelessWidget implements PreferredSizeWidget {
         child: AppBar(
           automaticallyImplyLeading: false,
           toolbarHeight: appBarHeight,
-          backgroundColor: Colors.transparent, // use container color
+          // backgroundColor: const Color(0xFF1F2937),
+          backgroundColor: isDarkMode ? const Color(0xFF1F2937) : Colors.white,
+
+          // backgroundColor: Colors.transparent, // use container color
           elevation: 0, // no shadow
           titleSpacing: 0,
           title: Container(

@@ -1,0 +1,2 @@
+/Users/user/Documents/GitHub/appatonce-time-tracking-attendance-system/mobile/android/app/.cxx/Debug/3z3y3n1g/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/user/Documents/GitHub/appatonce-time-tracking-attendance-system/mobile/android/app/.cxx/Debug/3z3y3n1g/armeabi-v7a/CMakeFiles/rebuild_cache.dir
