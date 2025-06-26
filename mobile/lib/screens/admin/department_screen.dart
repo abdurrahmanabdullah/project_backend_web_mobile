@@ -73,7 +73,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                           //     ),
                           //   ],
                           // ),
-                          padding: const EdgeInsets.all(24),
+
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -237,39 +237,34 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                       children: [
                                         SizedBox(
                                           width: constraints.maxWidth > 1200
-                                              ? 280
+                                              ? 300
                                               : 250,
-                                          height: 52,
+                                          height: 40,
                                           child: TextField(
                                             controller:
                                                 controller.searchController,
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -293,7 +288,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40,
                                           width: 100,
                                           child: InkWell(
                                             onTap: controller.performSearch,
@@ -308,7 +303,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -321,7 +316,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical: 10,
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -340,7 +335,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40,
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
                                             '/admin/departments/create'),
@@ -355,7 +350,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                               end: Alignment.centerRight,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -367,7 +362,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical: 10,
                                           ),
                                           child: const Center(
                                             child: Row(
@@ -544,8 +539,8 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                             .resolveWith<Color?>(
                                           (Set<MaterialState> states) {
                                             return isDark
-                                                ? const Color(0xFF292A2D)
-                                                : const Color(0xFF1D4ED8);
+                                                ? const Color(0xFF374151)
+                                                : Colors.grey[200];
                                           },
                                         ),
 
@@ -602,7 +597,9 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                                   Text('DEPARTMENT NAME',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -622,7 +619,9 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                                   Text('CREATED AT',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -642,7 +641,9 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                                   Text('ACTIONS',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -665,15 +666,7 @@ class AdminDepartmentsScreen extends StatelessWidget {
                                                           .symmetric(
                                                           horizontal: 16,
                                                           vertical: 8),
-                                                      decoration: BoxDecoration(
-                                                        color: isDark
-                                                            ? const Color(
-                                                                0xFF164E63)
-                                                            : Colors.blue[100],
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(50),
-                                                      ),
+                                                   
                                                       child: Text(
                                                         item.name,
                                                         style: TextStyle(

@@ -47,7 +47,7 @@ class AdminHolidaysScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -57,19 +57,19 @@ class AdminHolidaysScreen extends StatelessWidget {
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          decoration: BoxDecoration(
-                            color:
-                                isDark ? const Color(0xFF0D1C30) : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
-                                blurRadius: 4,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          padding: const EdgeInsets.all(24),
+                          // decoration: BoxDecoration(
+                          //   color:
+                          //       isDark ? const Color(0xFF0D1C30) : Colors.white,
+                          //   borderRadius: BorderRadius.circular(12),
+                          //   boxShadow: [
+                          //     BoxShadow(
+                          //       color: Colors.black.withOpacity(0.1),
+                          //       blurRadius: 4,
+                          //       offset: const Offset(0, 2),
+                          //     ),
+                          //   ],
+                          // ),
+
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -235,37 +235,32 @@ class AdminHolidaysScreen extends StatelessWidget {
                                           width: constraints.maxWidth > 1200
                                               ? 550
                                               : 300,
-                                          height: 52,
+                                          height: 40,
                                           child: TextField(
                                             controller:
                                                 controller.searchController,
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -289,7 +284,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40,
                                           width: 100,
                                           child: InkWell(
                                             onTap: controller.searchHolidays,
@@ -304,7 +299,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -317,7 +312,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical: 10,
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -336,7 +331,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40,
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
                                             '/admin/holidays/create'),
@@ -351,7 +346,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                               end: Alignment.centerRight,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -363,7 +358,7 @@ class AdminHolidaysScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical: 10,
                                           ),
                                           child: const Center(
                                             child: Row(
@@ -876,8 +871,11 @@ class AdminHolidaysScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('HOLIDAY NAME',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -896,8 +894,11 @@ class AdminHolidaysScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('DATE',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -918,8 +919,11 @@ class AdminHolidaysScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('ACTIONS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                            color: textColor,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),

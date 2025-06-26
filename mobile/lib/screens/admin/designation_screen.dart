@@ -47,7 +47,7 @@ class AdminDesignationsScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -57,19 +57,6 @@ class AdminDesignationsScreen extends StatelessWidget {
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          // decoration: BoxDecoration(
-                          //   color:
-                          //       isDark ? const Color(0xFF0D1C30) : Colors.white,
-                          //   borderRadius: BorderRadius.circular(12),
-                          //   boxShadow: [
-                          //     BoxShadow(
-                          //       color: Colors.black.withOpacity(0.1),
-                          //       blurRadius: 4,
-                          //       offset: const Offset(0, 2),
-                          //     ),
-                          //   ],
-                          // ),
-                          padding: const EdgeInsets.all(24),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -233,7 +220,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                       children: [
                                         SizedBox(
                                           width: constraints.maxWidth > 1200
-                                              ? 280
+                                              ? 300
                                               : 250,
                                           height: 52,
                                           child: TextField(
@@ -242,30 +229,25 @@ class AdminDesignationsScreen extends StatelessWidget {
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -289,7 +271,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40,
                                           width: 100,
                                           child: InkWell(
                                             onTap:
@@ -305,7 +287,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -318,7 +300,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical: 10,
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -337,7 +319,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40,
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
                                             '/admin/designations/create'),
@@ -352,7 +334,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                               end: Alignment.centerRight,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -364,7 +346,7 @@ class AdminDesignationsScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical: 10,
                                           ),
                                           child: const Center(
                                             child: Row(
@@ -573,10 +555,9 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                       .resolveWith<Color?>(
                                                 (Set<MaterialState> states) {
                                                   return isDark
-                                                      ? const Color(
-                                                          0xFF374151) // Dark mode header color
-                                                      : const Color(
-                                                          0xFF1D4ED8); // Light mode header color
+                                                      ? const Color(0xFF374151)
+                                                      : Colors.grey[
+                                                          200]; // Light mode header color
                                                 },
                                               ),
                                               headingTextStyle: TextStyle(
@@ -625,8 +606,10 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('NAME',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -646,8 +629,10 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('DEPARTMENT',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -666,8 +651,10 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('CREATED AT',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -688,8 +675,10 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('ACTIONS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -741,18 +730,18 @@ class AdminDesignationsScreen extends StatelessWidget {
                                                                   horizontal:
                                                                       12,
                                                                   vertical: 6),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: isDark
-                                                                ? const Color(
-                                                                    0xFF164E63)
-                                                                : Colors
-                                                                    .blue[100],
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        50),
-                                                          ),
+                                                          // decoration:
+                                                          //     BoxDecoration(
+                                                          //   color: isDark
+                                                          //       ? const Color(
+                                                          //           0xFF164E63)
+                                                          //       : Colors
+                                                          //           .blue[100],
+                                                          //   borderRadius:
+                                                          //       BorderRadius
+                                                          //           .circular(
+                                                          //               50),
+                                                          // ),
                                                           child: Text(
                                                             item.name ?? '',
                                                             style: TextStyle(

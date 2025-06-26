@@ -48,7 +48,7 @@ class AdminLateApplicationsScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -70,7 +70,7 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                           //     ),
                           //   ],
                           // ),
-                          padding: const EdgeInsets.all(24),
+
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -84,41 +84,36 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                         decoration: InputDecoration(
                                           hintText: 'Search',
                                           hintStyle: TextStyle(
-                                              color: isDark
-                                                  ? Colors.white70
-                                                  : Colors.black54),
+                                            color: isDark
+                                                ? Colors.white70
+                                                : Colors.black54,
+                                          ),
                                           border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(12),
-                                            borderSide: BorderSide(
-                                              color: Colors.grey[300]!,
-                                            ),
+                                            borderSide: BorderSide
+                                                .none, // 👈 No border line
                                           ),
                                           enabledBorder: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(12),
-                                            borderSide: BorderSide(
-                                              color: Colors.grey[300]!,
-                                            ),
+                                            borderSide: BorderSide.none,
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderRadius:
-                                                BorderRadius.circular(12),
-                                            borderSide: const BorderSide(
-                                              color: Color(0xFF0891B2),
-                                              width: 2,
-                                            ),
+                                                BorderRadius.circular(8),
+                                            borderSide: BorderSide.none,
                                           ),
                                           contentPadding:
                                               const EdgeInsets.symmetric(
                                             horizontal: 16,
-                                            vertical: 14,
+                                            vertical: 16,
                                           ),
                                           prefixIcon: Icon(Icons.search,
                                               size: 20, color: iconColor),
                                           filled: true,
                                           fillColor: isDark
-                                              ? Colors.grey[800]
+                                              ? const Color(0xFF1F2937)
                                               : Colors.grey[50],
                                         ),
                                         style: TextStyle(color: textColor),
@@ -172,230 +167,63 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 12),
-                                    SizedBox(
-                                      height: 48,
-                                      child: InkWell(
-                                        onTap: () => Get.toNamed(
-                                            '/admin/lateApplications/create'),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 14,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            gradient: const LinearGradient(
-                                              colors: [
-                                                Color(0xFF0891B2),
-                                                Color(0xFF1D4ED8),
-                                              ],
-                                              begin: Alignment.centerLeft,
-                                              end: Alignment.centerRight,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.1),
-                                                blurRadius: 4,
-                                                offset: const Offset(0, 2),
-                                              ),
-                                            ],
-                                          ),
-                                          child: const Center(
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(Icons.add,
-                                                    size: 20,
-                                                    color: Colors.white),
-                                                SizedBox(width: 8),
-                                                Text(
-                                                  'Add New',
-                                                  style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              } else {
-                                return
-
-                                    // Row(
-                                    //   children: [
-                                    //     Row(
-                                    //       mainAxisSize: MainAxisSize.min,
-                                    //       children: [
-                                    //         SizedBox(
-                                    //           width: constraints.maxWidth > 1200
-                                    //               ? 550
-                                    //               : 300,
-                                    //           height: 52,
-                                    //           child: TextField(
-                                    //             controller:
-                                    //                 controller.searchController,
-                                    //             decoration: InputDecoration(
-                                    //               hintText: 'Search',
-                                    //               hintStyle: TextStyle(
-                                    //                   color: isDark
-                                    //                       ? Colors.white70
-                                    //                       : Colors.black54),
-                                    //               border: OutlineInputBorder(
-                                    //                 borderRadius:
-                                    //                     BorderRadius.circular(12),
-                                    //                 borderSide: BorderSide(
-                                    //                   color: Colors.grey[300]!,
-                                    //                 ),
-                                    //               ),
-                                    //               enabledBorder: OutlineInputBorder(
-                                    //                 borderRadius:
-                                    //                     BorderRadius.circular(12),
-                                    //                 borderSide: BorderSide(
-                                    //                   color: Colors.grey[300]!,
-                                    //                 ),
-                                    //               ),
-                                    //               focusedBorder: OutlineInputBorder(
-                                    //                 borderRadius:
-                                    //                     BorderRadius.circular(12),
-                                    //                 borderSide: const BorderSide(
-                                    //                   color: Color(0xFF0891B2),
-                                    //                   width: 2,
-                                    //                 ),
-                                    //               ),
-                                    //               contentPadding:
-                                    //                   const EdgeInsets.symmetric(
-                                    //                 horizontal: 16,
-                                    //                 vertical: 16,
-                                    //               ),
-                                    //               prefixIcon: Icon(Icons.search,
-                                    //                   size: 20, color: iconColor),
-                                    //               filled: true,
-                                    //               fillColor: isDark
-                                    //                   ? const Color(0xFF1F2937)
-                                    //                   : Colors.grey[50],
-                                    //             ),
-                                    //             style: TextStyle(color: textColor),
-                                    //             onChanged: (value) {
-                                    //               controller.searchQuery.value =
-                                    //                   value;
-                                    //               controller.performSearch();
-                                    //             },
-                                    //           ),
+                                    // const SizedBox(height: 12),
+                                    // SizedBox(
+                                    //   height: 48,
+                                    //   child: InkWell(
+                                    //     onTap: () => Get.toNamed(
+                                    //         '/admin/lateApplications/create'),
+                                    //     child: Container(
+                                    //       padding: const EdgeInsets.symmetric(
+                                    //         horizontal: 16,
+                                    //         vertical: 14,
+                                    //       ),
+                                    //       decoration: BoxDecoration(
+                                    //         gradient: const LinearGradient(
+                                    //           colors: [
+                                    //             Color(0xFF0891B2),
+                                    //             Color(0xFF1D4ED8),
+                                    //           ],
+                                    //           begin: Alignment.centerLeft,
+                                    //           end: Alignment.centerRight,
                                     //         ),
-                                    //         const SizedBox(width: 12),
-                                    //         SizedBox(
-                                    //           height: 52,
-                                    //           width: 100,
-                                    //           child: InkWell(
-                                    //             onTap: controller
-                                    //                 .searchLateApplications,
-                                    //             child: Container(
-                                    //               decoration: BoxDecoration(
-                                    //                 gradient: const LinearGradient(
-                                    //                   colors: [
-                                    //                     Color(0xFF0891B2),
-                                    //                     Color(0xFF1D4ED8),
-                                    //                   ],
-                                    //                   begin: Alignment.centerLeft,
-                                    //                   end: Alignment.centerRight,
-                                    //                 ),
-                                    //                 borderRadius:
-                                    //                     BorderRadius.circular(12),
-                                    //                 boxShadow: [
-                                    //                   BoxShadow(
-                                    //                     color: Colors.black
-                                    //                         .withOpacity(0.1),
-                                    //                     blurRadius: 4,
-                                    //                     offset: const Offset(0, 2),
-                                    //                   ),
-                                    //                 ],
-                                    //               ),
-                                    //               padding:
-                                    //                   const EdgeInsets.symmetric(
-                                    //                 horizontal: 16,
-                                    //                 vertical: 14,
-                                    //               ),
-                                    //               child: const Center(
-                                    //                 child: Text(
-                                    //                   'Search',
-                                    //                   style: TextStyle(
-                                    //                     color: Colors.white,
-                                    //                     fontSize: 14,
-                                    //                     fontWeight: FontWeight.bold,
-                                    //                   ),
-                                    //                 ),
+                                    //         borderRadius:
+                                    //             BorderRadius.circular(12),
+                                    //         boxShadow: [
+                                    //           BoxShadow(
+                                    //             color: Colors.black
+                                    //                 .withOpacity(0.1),
+                                    //             blurRadius: 4,
+                                    //             offset: const Offset(0, 2),
+                                    //           ),
+                                    //         ],
+                                    //       ),
+                                    //       child: const Center(
+                                    //         child: Row(
+                                    //           mainAxisSize: MainAxisSize.min,
+                                    //           children: [
+                                    //             Icon(Icons.add,
+                                    //                 size: 20,
+                                    //                 color: Colors.white),
+                                    //             SizedBox(width: 8),
+                                    //             Text(
+                                    //               'Add New',
+                                    //               style: TextStyle(
+                                    //                 color: Colors.white,
+                                    //                 fontSize: 14,
+                                    //                 fontWeight: FontWeight.bold,
                                     //               ),
                                     //             ),
-                                    //           ),
-                                    //         ),
-                                    //       ],
-                                    //     ),
-                                    //     const Expanded(child: SizedBox()),
-                                    //     SizedBox(
-                                    //       height: 52,
-                                    //       child: InkWell(
-                                    //         onTap: () => Get.toNamed(
-                                    //             '/admin/lateApplications/create'),
-                                    //         child: Container(
-                                    //           decoration: BoxDecoration(
-                                    //             gradient: const LinearGradient(
-                                    //               colors: [
-                                    //                 Color(0xFF0891B2),
-                                    //                 Color(0xFF1D4ED8),
-                                    //               ],
-                                    //               begin: Alignment.centerLeft,
-                                    //               end: Alignment.centerRight,
-                                    //             ),
-                                    //             borderRadius:
-                                    //                 BorderRadius.circular(12),
-                                    //             boxShadow: [
-                                    //               BoxShadow(
-                                    //                 color: Colors.black
-                                    //                     .withOpacity(0.1),
-                                    //                 blurRadius: 4,
-                                    //                 offset: const Offset(0, 2),
-                                    //               ),
-                                    //             ],
-                                    //           ),
-                                    //           padding: const EdgeInsets.symmetric(
-                                    //             horizontal: 24,
-                                    //             vertical: 14,
-                                    //           ),
-                                    //           child: const Center(
-                                    //             child: Row(
-                                    //               mainAxisSize: MainAxisSize.min,
-                                    //               children: [
-                                    //                 Icon(Icons.add,
-                                    //                     size: 20,
-                                    //                     color: Colors.white),
-                                    //                 SizedBox(width: 8),
-                                    //                 Text(
-                                    //                   'Add New',
-                                    //                   style: TextStyle(
-                                    //                     color: Colors.white,
-                                    //                     fontSize: 14,
-                                    //                     fontWeight: FontWeight.bold,
-                                    //                   ),
-                                    //                 ),
-                                    //               ],
-                                    //             ),
-                                    //           ),
+                                    //           ],
                                     //         ),
                                     //       ),
                                     //     ),
-                                    //   ],
-                                    // );
-
-                                    Row(
+                                    //   ),
+                                    // ),
+                                  ],
+                                );
+                              } else {
+                                return Row(
                                   children: [
                                     // Search TextField
                                     SizedBox(
@@ -406,30 +234,32 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                       child: TextField(
                                         controller: controller.searchController,
                                         decoration: InputDecoration(
-                                          hintText: 'Search applications...',
+                                          hintText: 'Search',
                                           hintStyle: TextStyle(
-                                              color: isDark
-                                                  ? Colors.white70
-                                                  : Colors.black54),
+                                            color: isDark
+                                                ? Colors.white70
+                                                : Colors.black54,
+                                          ),
                                           border: OutlineInputBorder(
                                             borderRadius:
-                                                BorderRadius.circular(8),
-                                            borderSide: BorderSide(
-                                                color: Colors.grey[300]!),
+                                                BorderRadius.circular(12),
+                                            borderSide: BorderSide
+                                                .none, // 👈 No border line
                                           ),
                                           enabledBorder: OutlineInputBorder(
                                             borderRadius:
-                                                BorderRadius.circular(8),
-                                            borderSide: BorderSide(
-                                                color: Colors.grey[300]!),
+                                                BorderRadius.circular(12),
+                                            borderSide: BorderSide.none,
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(8),
-                                            borderSide: const BorderSide(
-                                              color: Color(0xFF0891B2),
-                                              width: 2,
-                                            ),
+                                            borderSide: BorderSide.none,
+                                          ),
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 16,
                                           ),
                                           prefixIcon: Icon(Icons.search,
                                               size: 20, color: iconColor),
@@ -437,11 +267,6 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                           fillColor: isDark
                                               ? const Color(0xFF1F2937)
                                               : Colors.grey[50],
-                                          contentPadding:
-                                              const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 16,
-                                          ),
                                         ),
                                         style: TextStyle(color: textColor),
                                         onChanged: (value) {
@@ -515,10 +340,10 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                             color: isDark
                                                 ? const Color(0xFF1F2937)
                                                 : Colors.grey[50],
-                                            border: Border.all(
-                                                color: Colors.grey[300]!),
                                             borderRadius:
                                                 BorderRadius.circular(8),
+                                            border: Border.all(
+                                                color: Colors.transparent),
                                           ),
                                           child: DropdownButtonHideUnderline(
                                             child: DropdownButton<String>(
@@ -565,7 +390,7 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                 ? const Color(0xFF1F2937)
                                                 : Colors.grey[50],
                                             border: Border.all(
-                                                color: Colors.grey[300]!),
+                                                color: Colors.transparent),
                                             borderRadius:
                                                 BorderRadius.circular(8),
                                           ),
@@ -869,8 +694,10 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('DATE',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -889,8 +716,10 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('REASON',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -909,8 +738,10 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('STATUS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -931,8 +762,10 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('ACTIONS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -1055,11 +888,9 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                                   vertical: 6),
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: isDark
-                                                                ? const Color(
-                                                                    0xFF164E63)
-                                                                : Colors
-                                                                    .blue[100],
+                                                            color: _getStatusColor(item
+                                                                .status
+                                                                ?.name), // Use dynamic status color
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
@@ -1068,10 +899,21 @@ class AdminLateApplicationsScreen extends StatelessWidget {
                                                           child: Text(
                                                             item.status?.name ??
                                                                 'Present',
-                                                            style:
-                                                                const TextStyle(
-                                                              color:
-                                                                  Colors.white,
+                                                            style: TextStyle(
+                                                              color: _getStatusColor(item
+                                                                              .status
+                                                                              ?.name) ==
+                                                                          Colors
+                                                                              .green ||
+                                                                      _getStatusColor(item
+                                                                              .status
+                                                                              ?.name) ==
+                                                                          Colors
+                                                                              .red
+                                                                  ? Colors
+                                                                      .white // White text for green/red backgrounds
+                                                                  : Colors
+                                                                      .black, // Black text for orange/grey backgrounds
                                                               fontWeight:
                                                                   FontWeight
                                                                       .w500,

@@ -15,113 +15,122 @@ class UserNavigationBar extends StatelessWidget implements PreferredSizeWidget {
     final double appBarHeight = 65.0;
     final isMobile = MediaQuery.of(context).size.width <= 600;
 
-    return AppBar(
-      automaticallyImplyLeading: false,
-      toolbarHeight: appBarHeight,
-      backgroundColor: isDarkMode ? const Color(0xFF1E293B) : Colors.white,
-      elevation: 1,
-      titleSpacing: 0,
-      title: Container(
-        height: appBarHeight,
-        padding: const EdgeInsets.only(left: 72, right: 16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Left side - Title or navigation items
-            if (!isMobile)
-              Text(
-                '',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: isDarkMode ? Colors.white : Colors.black,
-                ),
-              )
-            else
-              const SizedBox(),
-
-            // Right side actions
-            Row(
+    return PreferredSize(
+      preferredSize: Size.fromHeight(appBarHeight),
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDarkMode ? const Color(0xFF1E293B) : Colors.white,
+          border: const Border(
+            bottom: BorderSide(
+              color: Color(0xFF4B5563),
+              width: 0.5,
+            ),
+          ),
+        ),
+        child: AppBar(
+          automaticallyImplyLeading: false,
+          toolbarHeight: appBarHeight,
+          backgroundColor: Colors.transparent, // use container color
+          elevation: 0, // no shadow
+          titleSpacing: 0,
+          title: Container(
+            height: appBarHeight,
+            padding: const EdgeInsets.only(left: 72, right: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Theme toggle button
-                IconButton(
-                  icon: Icon(
-                    isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                    color: iconColor,
-                    size: 24,
-                  ),
-                  onPressed: () {
-                    final themeController = Get.find<ThemeController>();
-                    themeController.changeTheme();
-                  },
-                ),
-                const SizedBox(width: 8),
-
-                // Notification button with badge
-                Stack(
-                  clipBehavior: Clip.none,
+                if (!isMobile)
+                  Text(
+                    '',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: isDarkMode ? Colors.white : Colors.black,
+                    ),
+                  )
+                else
+                  const SizedBox(),
+                Row(
                   children: [
                     IconButton(
-                      icon:
-                          Icon(Icons.notifications, color: iconColor, size: 24),
-                      onPressed: () => _showNotificationDropdown(context),
-                    ),
-                    Positioned(
-                      right: 4,
-                      top: 4,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 16,
-                          minHeight: 16,
-                        ),
-                        child: const Text(
-                          '3',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
+                      icon: Icon(
+                        isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                        color: iconColor,
+                        size: 24,
                       ),
+                      onPressed: () {
+                        final themeController = Get.find<ThemeController>();
+                        themeController.changeTheme();
+                      },
                     ),
-                  ],
-                ),
-                const SizedBox(width: 8),
-
-                // Navigation items for desktop
-                if (!isMobile)
-                  ...MenuConfig.userNavigation
-                      .map(
-                        (item) => Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: TextButton(
-                            onPressed: () => Get.toNamed(item?.route ?? '/'),
-                            child: Text(
-                              item?.label ?? '',
+                    const SizedBox(width: 8),
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        IconButton(
+                          icon: Icon(Icons.notifications,
+                              color: iconColor, size: 24),
+                          onPressed: () => _showNotificationDropdown(context),
+                        ),
+                        Positioned(
+                          right: 4,
+                          top: 4,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            constraints: const BoxConstraints(
+                              minWidth: 16,
+                              minHeight: 16,
+                            ),
+                            child: const Text(
+                              '3',
                               style: TextStyle(
-                                color: isDarkMode ? Colors.white : Colors.black,
+                                color: Colors.white,
+                                fontSize: 10,
                               ),
+                              textAlign: TextAlign.center,
                             ),
                           ),
                         ),
-                      )
-                      .toList(),
-
-                // User profile
-                Obx(() {
-                  if (!authController.isAuthenticated.value) {
-                    return _buildAuthButtons(isDarkMode);
-                  }
-                  return _buildUserProfile(context, authController, isDarkMode);
-                }),
+                      ],
+                    ),
+                    const SizedBox(width: 8),
+                    if (!isMobile)
+                      ...MenuConfig.userNavigation
+                          .map(
+                            (item) => Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              child: TextButton(
+                                onPressed: () =>
+                                    Get.toNamed(item?.route ?? '/'),
+                                child: Text(
+                                  item?.label ?? '',
+                                  style: TextStyle(
+                                    color: isDarkMode
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    Obx(() {
+                      if (!authController.isAuthenticated.value) {
+                        return _buildAuthButtons(isDarkMode);
+                      }
+                      return _buildUserProfile(
+                          context, authController, isDarkMode);
+                    }),
+                  ],
+                ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

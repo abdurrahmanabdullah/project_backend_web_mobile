@@ -3,6 +3,7 @@ import 'package:flutterbase/controllers/theme/theme_controller.dart';
 import 'package:get/get.dart';
 import '../config/menu_config.dart';
 import '../controllers/auth_controller.dart';
+
 class AdminNavigationBar extends StatelessWidget
     implements PreferredSizeWidget {
   const AdminNavigationBar({super.key});
@@ -14,84 +15,92 @@ class AdminNavigationBar extends StatelessWidget
     final Color iconColor = isDarkMode ? Colors.white : const Color(0xFF0EA5E9);
     final double appBarHeight = 65.0;
 
-    return AppBar(
-      automaticallyImplyLeading: false,
-      toolbarHeight: appBarHeight,
-      backgroundColor: isDarkMode ? const Color(0xFF1E293B) : Colors.white,
-      elevation: 1,
-      titleSpacing: 0,
-      title: Container(
-        height: appBarHeight,
-        padding: const EdgeInsets.only(
-            left: 72, right: 16), // Extra left padding for drawer icon space
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Left side content (if any)
-            const SizedBox(),
-            // Right side actions
-            Row(
+    return PreferredSize(
+      preferredSize: Size.fromHeight(appBarHeight),
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDarkMode ? const Color(0xFF0D1C30) : Colors.white,
+          border: const Border(
+            bottom: BorderSide(
+              color: Color(0xFF4B5563), // ✅ Correct
+              width: 0.5,
+            ),
+          ),
+        ),
+        child: AppBar(
+          automaticallyImplyLeading: false,
+          toolbarHeight: appBarHeight,
+          backgroundColor:
+              Colors.transparent, // Set transparent to use container color
+          elevation: 0, // Remove default shadow
+          titleSpacing: 0,
+          title: Container(
+            height: appBarHeight,
+            padding: const EdgeInsets.only(left: 72, right: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Theme toggle button
-                IconButton(
-                  icon: Icon(
-                    isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                    color: iconColor,
-                    size: 24,
-                  ),
-                  onPressed: () {
-                    final themeController = Get.find<ThemeController>();
-                    themeController.changeTheme();
-                  },
-                ),
-                const SizedBox(width: 8),
-
-                // Notification button with badge
-                Stack(
-                  clipBehavior: Clip.none,
+                const SizedBox(),
+                Row(
                   children: [
                     IconButton(
-                      icon:
-                          Icon(Icons.notifications, color: iconColor, size: 24),
-                      onPressed: () => _showNotificationDropdown(context),
-                    ),
-                    Positioned(
-                      right: 4,
-                      top: 4,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        constraints: const BoxConstraints(
-                          minWidth: 16,
-                          minHeight: 16,
-                        ),
-                        child: const Text(
-                          '3',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
+                      icon: Icon(
+                        isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                        color: iconColor,
+                        size: 24,
                       ),
+                      onPressed: () {
+                        final themeController = Get.find<ThemeController>();
+                        themeController.changeTheme();
+                      },
                     ),
+                    const SizedBox(width: 8),
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        IconButton(
+                          icon: Icon(Icons.notifications,
+                              color: iconColor, size: 24),
+                          onPressed: () => _showNotificationDropdown(context),
+                        ),
+                        Positioned(
+                          right: 4,
+                          top: 4,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            constraints: const BoxConstraints(
+                              minWidth: 16,
+                              minHeight: 16,
+                            ),
+                            child: const Text(
+                              '3',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: 8),
+                    Obx(() {
+                      if (!authController.isAuthenticated.value) {
+                        return _buildAuthButtons();
+                      }
+                      return _buildUserProfile(
+                          context, authController, isDarkMode);
+                    }),
                   ],
                 ),
-                const SizedBox(width: 8),
-
-                // User profile
-                Obx(() {
-                  if (!authController.isAuthenticated.value) {
-                    return _buildAuthButtons();
-                  }
-                  return _buildUserProfile(context, authController, isDarkMode);
-                }),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

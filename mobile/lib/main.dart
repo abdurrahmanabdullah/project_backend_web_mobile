@@ -9,7 +9,8 @@ import 'controllers/auth_controller.dart';
 import 'routes/app_routes.dart';
 
 void main() async {
-  await dotenv.load(fileName: "../.env");
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   Get.put(AuthController(), permanent: true);
   Get.put(ThemeController(), permanent: true);
   runApp(const MyApp());

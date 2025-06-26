@@ -53,7 +53,7 @@ class AdminNotificationsScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 10,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -63,19 +63,6 @@ class AdminNotificationsScreen extends StatelessWidget {
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          // decoration: BoxDecoration(
-                          //   color:
-                          //       isDark ? const Color(0xFF0D1C30) : Colors.white,
-                          //   borderRadius: BorderRadius.circular(12),
-                          //   boxShadow: [
-                          //     BoxShadow(
-                          //       color: Colors.black.withOpacity(0.1),
-                          //       blurRadius: 4,
-                          //       offset: const Offset(0, 2),
-                          //     ),
-                          //   ],
-                          // ),
-                          padding: const EdgeInsets.all(24),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -235,11 +222,11 @@ class AdminNotificationsScreen extends StatelessWidget {
                                 return Row(
                                   children: [
                                     Row(
-                                      mainAxisSize: MainAxisSize.min,
+                                      // mainAxisSize: MainAxisSize.min,
                                       children: [
                                         SizedBox(
                                           width: constraints.maxWidth > 1200
-                                              ? 280
+                                              ? 300
                                               : 250,
                                           height: 52,
                                           child: TextField(
@@ -248,30 +235,25 @@ class AdminNotificationsScreen extends StatelessWidget {
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -295,7 +277,7 @@ class AdminNotificationsScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40, // ↓ Reduced height
                                           width: 100,
                                           child: InkWell(
                                             onTap: controller.performSearch,
@@ -310,7 +292,7 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -323,7 +305,8 @@ class AdminNotificationsScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical:
+                                                    10, // ↓ Reduced from 14 to 10
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -342,7 +325,7 @@ class AdminNotificationsScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40, // ↓ Reduced height
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
                                             '/admin/notifications/create'),
@@ -357,7 +340,7 @@ class AdminNotificationsScreen extends StatelessWidget {
                                               end: Alignment.centerRight,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -369,15 +352,17 @@ class AdminNotificationsScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical:
+                                                10, // ↓ Reduced from 14 to 10
                                           ),
                                           child: const Center(
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 Icon(Icons.add,
-                                                    size: 20,
-                                                    color: Colors.white),
+                                                    size: 18,
+                                                    color: Colors
+                                                        .white), // ↓ optional size tweak
                                                 SizedBox(width: 8),
                                                 Text(
                                                   'Create New',
@@ -527,8 +512,8 @@ class AdminNotificationsScreen extends StatelessWidget {
                                             .resolveWith<Color?>(
                                           (Set<MaterialState> states) {
                                             return isDark
-                                                ? const Color(0xFF292A2D)
-                                                : const Color(0xFF1D4ED8);
+                                                ? const Color(0xFF374151)
+                                                : Colors.grey[200];
                                           },
                                         ),
                                         headingTextStyle: TextStyle(
@@ -584,7 +569,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('USER ID',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -606,7 +593,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('APP ID',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -626,7 +615,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('TITLE',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -646,7 +637,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('MESSAGE',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -666,7 +659,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('TYPE',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -688,7 +683,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('IS READ',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -710,7 +707,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('CREATED AT',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),
@@ -730,7 +729,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                                                   Text('ACTIONS',
                                                       style: TextStyle(
                                                           color:
-                                                              headerTextColor)),
+                                                              headerTextColor,
+                                                          fontWeight: FontWeight
+                                                              .normal)),
                                                 ],
                                               ),
                                             ),

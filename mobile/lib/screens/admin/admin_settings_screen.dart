@@ -146,13 +146,16 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                     const SizedBox(height: 16),
 
                     // Contact Phone
-                    _buildTextFieldWithLabel(
-                      label: 'Contact Phone',
-                      hint: 'Enter phone number',
-                      controller: controller.contactPhoneController,
-                      bgColor: textFieldBgColor,
-                      isDark: isDark,
-                      isHalfWidth: !isMobile,
+                    Container(
+                      width: 450,
+                      child: _buildTextFieldWithLabel(
+                        label: 'Contact Phone',
+                        hint: 'Enter phone number',
+                        controller: controller.contactPhoneController,
+                        bgColor: textFieldBgColor,
+                        isDark: isDark,
+                        isHalfWidth: !isMobile,
+                      ),
                     ),
                     const SizedBox(height: 16),
 

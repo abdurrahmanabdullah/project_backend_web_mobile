@@ -23,7 +23,9 @@ class AdminDashboardScreen extends StatelessWidget {
 
     controller.index();
 
-    return AppLayout(
+    return 
+    
+    AppLayout(
       isAdmin: true,
       child: SingleChildScrollView(
         child: Column(
@@ -52,13 +54,40 @@ class AdminDashboardScreen extends StatelessWidget {
                                         child: _buildStatCard(
                                           context: context,
                                           isDark: isDark,
-                                          title: 'TOTAL ATTENDANCES',
-                                          value: '4',
-                                          icon: Icons.check_circle,
+                                          title: 'ToTAL EMPLOYEES',
+                                          value: '1',
+                                          icon: Icons.groups,
+                                          color: Colors.green,
+                                          // percentage: 'Pending',
+                                          // percentageText: 'Approval needed',
+                                          // percentageColor: Colors.orange,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 16),
+                                      Expanded(
+                                        child: _buildStatCard(
+                                          context: context,
+                                          isDark: isDark,
+                                          title: 'TOTAL APPLICATIONS',
+                                          value: '10',
+                                          icon: Icons.description,
                                           color: Colors.blue,
-                                          percentage: '+12%',
-                                          percentageText: 'This month',
-                                          percentageColor: Colors.green,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 20),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: _buildStatCard(
+                                          context: context,
+                                          isDark: isDark,
+                                          title: 'Cancelled Applications',
+                                          value: '2',
+                                          icon: Icons.cancel,
+                                          color:
+                                              Colors.grey, // Matches slate-500
                                         ),
                                       ),
                                       const SizedBox(width: 16),
@@ -70,14 +99,11 @@ class AdminDashboardScreen extends StatelessWidget {
                                           value: '50%',
                                           icon: Icons.bar_chart,
                                           color: Colors.green,
-                                          percentage: '+5%',
-                                          percentageText: 'Last 30 days',
-                                          percentageColor: Colors.green,
                                         ),
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: 20),
                                   Row(
                                     children: [
                                       Expanded(
@@ -85,12 +111,12 @@ class AdminDashboardScreen extends StatelessWidget {
                                           context: context,
                                           isDark: isDark,
                                           title: 'PENDING APPLICATIONS',
-                                          value: '1',
+                                          value: '2',
                                           icon: Icons.pending_actions,
                                           color: Colors.orange,
-                                          percentage: 'Pending',
-                                          percentageText: 'Approval needed',
-                                          percentageColor: Colors.orange,
+                                          // percentage: 'Pending',
+                                          // percentageText: 'Approval needed',
+                                          // percentageColor: Colors.orange,
                                         ),
                                       ),
                                       const SizedBox(width: 16),
@@ -102,9 +128,6 @@ class AdminDashboardScreen extends StatelessWidget {
                                           value: '1',
                                           icon: Icons.highlight_off,
                                           color: Colors.purple,
-                                          percentage: 'Rejected',
-                                          percentageText: 'This month',
-                                          percentageColor: Colors.purple,
                                         ),
                                       ),
                                     ],
@@ -135,9 +158,6 @@ class AdminDashboardScreen extends StatelessWidget {
                                 value: '4',
                                 icon: Icons.check_circle,
                                 color: Colors.blue,
-                                percentage: '+12%',
-                                percentageText: 'This month',
-                                percentageColor: Colors.green,
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -150,9 +170,6 @@ class AdminDashboardScreen extends StatelessWidget {
                                 value: '50%',
                                 icon: Icons.bar_chart,
                                 color: Colors.green,
-                                percentage: '+5%',
-                                percentageText: 'Last 30 days',
-                                percentageColor: Colors.green,
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -165,9 +182,6 @@ class AdminDashboardScreen extends StatelessWidget {
                                 value: '1',
                                 icon: Icons.pending_actions,
                                 color: Colors.orange,
-                                percentage: 'Pending',
-                                percentageText: 'Approval needed',
-                                percentageColor: Colors.orange,
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -180,12 +194,21 @@ class AdminDashboardScreen extends StatelessWidget {
                                 value: '1',
                                 icon: Icons.highlight_off,
                                 color: Colors.purple,
-                                percentage: 'Rejected',
-                                percentageText: 'This month',
-                                percentageColor: Colors.purple,
                               ),
                             ),
                             const SizedBox(height: 16),
+
+                            SizedBox(
+                              width: double.infinity,
+                              child: _buildStatCard(
+                                context: context,
+                                isDark: isDark,
+                                title: 'Cancelled Applications',
+                                value: '2',
+                                icon: Icons.cancel,
+                                color: Colors.grey, // Matches slate-500
+                              ),
+                            ),
 
                             // Attendance Chart under cards
                             _buildAttendanceCard(context, isDark),
@@ -195,14 +218,25 @@ class AdminDashboardScreen extends StatelessWidget {
               ),
             ),
 
-            // Recent Attendances Table
+          
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
+                  // Header with background color
+                  Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? const Color(0xFF0C1C30)
+                          : const Color(0xFFEEFAFF),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
                     child: Text(
                       'Recent Applications',
                       style: TextStyle(
@@ -257,12 +291,8 @@ class AdminDashboardScreen extends StatelessWidget {
                               ),
                               child: ClipRRect(
                                 borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                  topRight: Radius.circular(12),
-                                  bottomLeft:
-                                      Radius.circular(12), // Add this line
-                                  bottomRight:
-                                      Radius.circular(12), // Add this line
+                                  bottomLeft: Radius.circular(12),
+                                  bottomRight: Radius.circular(12),
                                 ),
                                 child: Theme(
                                   data: Theme.of(context).copyWith(
@@ -312,12 +342,19 @@ class AdminDashboardScreen extends StatelessWidget {
                                               horizontal: 16),
                                           child: Row(
                                             children: [
-                                              Icon(Icons.date_range_outlined,
-                                                  size: 16, color: iconColor),
+                                              Icon(
+                                                Icons.date_range_outlined,
+                                                size: 16,
+                                                color: Colors.white,
+                                              ),
                                               const SizedBox(width: 8),
-                                              Text('DATE',
-                                                  style: TextStyle(
-                                                      color: textColor)),
+                                              Text(
+                                                'DATE',
+                                                style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                              )
                                             ],
                                           ),
                                         ),
@@ -329,12 +366,17 @@ class AdminDashboardScreen extends StatelessWidget {
                                               horizontal: 16),
                                           child: Row(
                                             children: [
-                                              Icon(Icons.receipt,
-                                                  size: 16, color: iconColor),
+                                              Icon(
+                                                Icons.receipt,
+                                                size: 16,
+                                                color: Colors.white,
+                                              ),
                                               const SizedBox(width: 8),
                                               Text('REASON',
                                                   style: TextStyle(
-                                                      color: textColor)),
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.normal)),
                                             ],
                                           ),
                                         ),
@@ -346,12 +388,17 @@ class AdminDashboardScreen extends StatelessWidget {
                                               horizontal: 16),
                                           child: Row(
                                             children: [
-                                              Icon(Icons.info_outline,
-                                                  size: 16, color: iconColor),
+                                              Icon(
+                                                Icons.info_outline,
+                                                size: 16,
+                                                color: Colors.white,
+                                              ),
                                               const SizedBox(width: 8),
                                               Text('STATUS',
                                                   style: TextStyle(
-                                                      color: textColor)),
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.normal)),
                                             ],
                                           ),
                                         ),
@@ -363,367 +410,57 @@ class AdminDashboardScreen extends StatelessWidget {
                                               horizontal: 16),
                                           child: Row(
                                             children: [
-                                              Icon(Icons.settings_outlined,
-                                                  size: 16, color: iconColor),
+                                              Icon(
+                                                Icons.settings_outlined,
+                                                size: 16,
+                                                color: Colors.white,
+                                              ),
                                               const SizedBox(width: 8),
                                               Text('ACTIONS',
                                                   style: TextStyle(
-                                                      color: textColor)),
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.normal)),
                                             ],
                                           ),
                                         ),
                                       ),
                                     ],
                                     rows: [
-                                      // Dummy data row 1
-                                      DataRow(
-                                        onSelectChanged: (_) {},
-                                        cells: [
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              8),
-                                                      decoration: BoxDecoration(
-                                                        color: isDark
-                                                            ? Colors.blue[900]
-                                                            : Colors.blue[100],
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(8),
-                                                      ),
-                                                      child: Icon(
-                                                        Icons
-                                                            .calendar_today_outlined,
-                                                        size: 20,
-                                                        color: isDark
-                                                            ? Colors.white
-                                                            : Colors.black,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 8),
-                                                    Flexible(
-                                                      child: Text(
-                                                        '2023-06-15',
-                                                        style: TextStyle(
-                                                          color: isDark
-                                                              ? Colors.white
-                                                              : Colors
-                                                                  .blue[800],
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Tooltip(
-                                                  message: 'Doctor appointment',
-                                                  child: Text(
-                                                    'Doctor appointment',
-                                                    style: TextStyle(
-                                                      color: isDark
-                                                          ? Colors.white
-                                                          : Colors.black,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 6),
-                                                  decoration: BoxDecoration(
-                                                    color: isDark
-                                                        ? const Color(
-                                                            0xFF164E63)
-                                                        : Colors.blue[100],
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            50),
-                                                  ),
-                                                  child: const Text(
-                                                    'Approved',
-                                                    style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: SizedBox(
-                                                  width: 120,
-                                                  child: Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      IconButton(
-                                                        icon: Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(6),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: Colors
-                                                                .indigo[100],
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
-                                                          child: Icon(
-                                                            Icons.edit_outlined,
-                                                            size: 16,
-                                                            color: Colors
-                                                                .indigo[600],
-                                                          ),
-                                                        ),
-                                                        onPressed: () {},
-                                                      ),
-                                                      IconButton(
-                                                        icon: Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(6),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color:
-                                                                Colors.red[100],
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
-                                                          child: Icon(
-                                                            Icons
-                                                                .delete_outlined,
-                                                            size: 16,
-                                                            color:
-                                                                Colors.red[600],
-                                                          ),
-                                                        ),
-                                                        onPressed: () {},
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                      // Row 1
+                                      _buildDataRow(
+                                        isDark: isDark,
+                                        date: '2023-06-15',
+                                        reason: 'Doctor appointment',
+                                        status: 'Approved',
                                       ),
-                                      // Dummy data row 2
-                                      DataRow(
-                                        onSelectChanged: (_) {},
-                                        cells: [
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              8),
-                                                      decoration: BoxDecoration(
-                                                        color: isDark
-                                                            ? Colors.blue[900]
-                                                            : Colors.blue[100],
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(8),
-                                                      ),
-                                                      child: Icon(
-                                                        Icons
-                                                            .calendar_today_outlined,
-                                                        size: 20,
-                                                        color: isDark
-                                                            ? Colors.white
-                                                            : Colors.black,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 8),
-                                                    Flexible(
-                                                      child: Text(
-                                                        '2023-06-16',
-                                                        style: TextStyle(
-                                                          color: isDark
-                                                              ? Colors.white
-                                                              : Colors
-                                                                  .blue[800],
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Tooltip(
-                                                  message: 'Family emergency',
-                                                  child: Text(
-                                                    'Family emergency',
-                                                    style: TextStyle(
-                                                      color: isDark
-                                                          ? Colors.white
-                                                          : Colors.black,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Container(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 6),
-                                                  decoration: BoxDecoration(
-                                                    color: isDark
-                                                        ? const Color(
-                                                            0xFF164E63)
-                                                        : Colors.blue[100],
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            50),
-                                                  ),
-                                                  child: const Text(
-                                                    'Pending',
-                                                    style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          DataCell(
-                                            MouseRegion(
-                                              cursor: SystemMouseCursors.click,
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 16.0),
-                                                child: SizedBox(
-                                                  width: 120,
-                                                  child: Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      IconButton(
-                                                        icon: Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(6),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: Colors
-                                                                .indigo[100],
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
-                                                          child: Icon(
-                                                            Icons.edit_outlined,
-                                                            size: 16,
-                                                            color: Colors
-                                                                .indigo[600],
-                                                          ),
-                                                        ),
-                                                        onPressed: () {},
-                                                      ),
-                                                      IconButton(
-                                                        icon: Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(6),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color:
-                                                                Colors.red[100],
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
-                                                          child: Icon(
-                                                            Icons
-                                                                .delete_outlined,
-                                                            size: 16,
-                                                            color:
-                                                                Colors.red[600],
-                                                          ),
-                                                        ),
-                                                        onPressed: () {},
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                      // Row 2
+                                      _buildDataRow(
+                                        isDark: isDark,
+                                        date: '2023-06-16',
+                                        reason: 'Family emergency',
+                                        status: 'Pending',
+                                      ),
+                                      // Row 3
+                                      _buildDataRow(
+                                        isDark: isDark,
+                                        date: '2023-06-17',
+                                        reason: 'Personal leave',
+                                        status: 'Approved',
+                                      ),
+                                      // Row 4
+                                      _buildDataRow(
+                                        isDark: isDark,
+                                        date: '2023-06-18',
+                                        reason: 'Vacation',
+                                        status: 'Rejected',
+                                      ),
+                                      // Row 5
+                                      _buildDataRow(
+                                        isDark: isDark,
+                                        date: '2023-06-19',
+                                        reason: 'Sick leave',
+                                        status: 'Cancelled',
                                       ),
                                     ],
                                   ),
@@ -740,129 +477,291 @@ class AdminDashboardScreen extends StatelessWidget {
             ),
 
             // Pending Applications Table
-            Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
-                  vertical: 20,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Text(
-                        'Pending Applications',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w500),
-                      ),
-                    ),
-                    Padding(
-                        padding: const EdgeInsets.all(20.0),
-                        child: SizedBox(
-                            height: 450, // Ensures proper table fit
-                            child: Card(
-                                margin: const EdgeInsets.all(8),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12)),
-                                elevation: 4,
-                                child: Padding(
-                                    padding: const EdgeInsets.all(12.0),
-                                    child: Obx(() => controller.isLoading.value
-                                        ? const Center(
-                                            child: CircularProgressIndicator())
-                                        : LayoutBuilder(
-                                            builder: (context, constraints) {
-                                            return SingleChildScrollView(
-                                                scrollDirection:
-                                                    Axis.horizontal,
-                                                child: ConstrainedBox(
-                                                  constraints: BoxConstraints(
-                                                    minWidth: constraints
-                                                        .maxWidth, // Full width on large screens
-                                                    maxWidth: constraints
-                                                        .maxWidth, // Prevents overflow issues on small screens
-                                                  ),
-                                                  child: SingleChildScrollView(
-                                                    scrollDirection: Axis
-                                                        .vertical, // Enables vertical scrolling
+            // Padding(
+            //     padding: EdgeInsets.symmetric(
+            //       horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
+            //       vertical: 20,
+            //     ),
+            //     child: Column(
+            //       crossAxisAlignment: CrossAxisAlignment.start,
+            //       children: [
+            //         const Padding(
+            //           padding: EdgeInsets.all(20),
+            //           child: Text(
+            //             'Pending Applications',
+            //             style: TextStyle(
+            //                 fontSize: 18, fontWeight: FontWeight.w500),
+            //           ),
+            //         ),
+            //         Padding(
+            //             padding: const EdgeInsets.all(20.0),
+            //             child: SizedBox(
+            //                 height: 450, // Ensures proper table fit
+            //                 child: Card(
+            //                     margin: const EdgeInsets.all(8),
+            //                     shape: RoundedRectangleBorder(
+            //                         borderRadius: BorderRadius.circular(12)),
+            //                     elevation: 4,
+            //                     child: Padding(
+            //                         padding: const EdgeInsets.all(12.0),
+            //                         child: Obx(() => controller.isLoading.value
+            //                             ? const Center(
+            //                                 child: CircularProgressIndicator())
+            //                             : LayoutBuilder(
+            //                                 builder: (context, constraints) {
+            //                                 return SingleChildScrollView(
+            //                                     scrollDirection:
+            //                                         Axis.horizontal,
+            //                                     child: ConstrainedBox(
+            //                                       constraints: BoxConstraints(
+            //                                         minWidth: constraints
+            //                                             .maxWidth, // Full width on large screens
+            //                                         maxWidth: constraints
+            //                                             .maxWidth, // Prevents overflow issues on small screens
+            //                                       ),
+            //                                       child: SingleChildScrollView(
+            //                                         scrollDirection: Axis
+            //                                             .vertical, // Enables vertical scrolling
 
-                                                    child: DataTable(
-                                                      columnSpacing: 20,
-                                                      headingRowColor:
-                                                          MaterialStateProperty
-                                                              .all(Colors
-                                                                  .cyan[700]),
-                                                      columns: const [
-                                                        DataColumn(
-                                                          label: Text(
-                                                            'Date',
-                                                            style: TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold),
-                                                          ),
-                                                        ),
-                                                        DataColumn(
-                                                          label: Text(
-                                                            'Reason',
-                                                            style: TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold),
-                                                          ),
-                                                        ),
-                                                        DataColumn(
-                                                          label: Text(
-                                                            'Status Id',
-                                                            style: TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold),
-                                                          ),
-                                                        ),
-                                                        DataColumn(
-                                                          label: Text(
-                                                            'User Id',
-                                                            style: TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                      rows: [
-                                                        for (var item in controller
-                                                            .pendingApplications)
-                                                          DataRow(
-                                                            cells: [
-                                                              DataCell(
-                                                                Text(
-                                                                    item!.date),
-                                                              ),
-                                                              DataCell(
-                                                                Text(item!
-                                                                    .reason),
-                                                              ),
-                                                              DataCell(
-                                                                Text(item!
-                                                                    .statusId),
-                                                              ),
-                                                              DataCell(
-                                                                Text(item!
-                                                                    .userId),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ));
-                                          }))))))
-                  ],
-                )),
+            //                                         child: DataTable(
+            //                                           columnSpacing: 20,
+            //                                           headingRowColor:
+            //                                               MaterialStateProperty
+            //                                                   .all(Colors
+            //                                                       .cyan[700]),
+            //                                           columns: const [
+            //                                             DataColumn(
+            //                                               label: Text(
+            //                                                 'Date',
+            //                                                 style: TextStyle(
+            //                                                     fontWeight:
+            //                                                         FontWeight
+            //                                                             .bold),
+            //                                               ),
+            //                                             ),
+            //                                             DataColumn(
+            //                                               label: Text(
+            //                                                 'Reason',
+            //                                                 style: TextStyle(
+            //                                                     fontWeight:
+            //                                                         FontWeight
+            //                                                             .bold),
+            //                                               ),
+            //                                             ),
+            //                                             DataColumn(
+            //                                               label: Text(
+            //                                                 'Status Id',
+            //                                                 style: TextStyle(
+            //                                                     fontWeight:
+            //                                                         FontWeight
+            //                                                             .bold),
+            //                                               ),
+            //                                             ),
+            //                                             DataColumn(
+            //                                               label: Text(
+            //                                                 'User Id',
+            //                                                 style: TextStyle(
+            //                                                     fontWeight:
+            //                                                         FontWeight
+            //                                                             .bold),
+            //                                               ),
+            //                                             ),
+            //                                           ],
+            //                                           rows: [
+            //                                             for (var item in controller
+            //                                                 .pendingApplications)
+            //                                               DataRow(
+            //                                                 cells: [
+            //                                                   DataCell(
+            //                                                     Text(
+            //                                                         item!.date),
+            //                                                   ),
+            //                                                   DataCell(
+            //                                                     Text(item!
+            //                                                         .reason),
+            //                                                   ),
+            //                                                   DataCell(
+            //                                                     Text(item!
+            //                                                         .statusId),
+            //                                                   ),
+            //                                                   DataCell(
+            //                                                     Text(item!
+            //                                                         .userId),
+            //                                                   ),
+            //                                                 ],
+            //                                               ),
+            //                                           ],
+            //                                         ),
+            //                                       ),
+            //                                     ));
+            //                               }))))))
+            //       ],
+            //     )),
           ],
         ),
       ),
+    );
+  }
+
+  DataRow _buildDataRow({
+    required bool isDark,
+    required String date,
+    required String reason,
+    required String status,
+  }) {
+    Color statusColor;
+    Color textColor;
+
+    switch (status) {
+      case 'Approved':
+        statusColor = isDark ? const Color(0xFF164E63) : Colors.green[100]!;
+        textColor = isDark ? Colors.white : Colors.black;
+        break;
+      case 'Pending':
+        statusColor = isDark ? const Color(0xFF713F12) : Colors.yellow[100]!;
+        textColor = isDark ? Colors.white : Colors.black;
+        break;
+      case 'Rejected':
+        statusColor = isDark ? const Color(0xFF5B1FA6) : Colors.purple[100]!;
+        textColor = isDark ? Colors.white : Colors.black;
+        break;
+      case 'Cancelled':
+        statusColor = isDark ? const Color(0xFF374151) : Colors.grey[300]!;
+        textColor = isDark ? Colors.white : Colors.black;
+        break;
+      default:
+        statusColor = Colors.grey;
+        textColor = Colors.black;
+    }
+
+    return DataRow(
+      onSelectChanged: (_) {},
+      cells: [
+        DataCell(
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: Container(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.blue[900] : Colors.blue[100],
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      Icons.calendar_today_outlined,
+                      size: 20,
+                      color: isDark ? Colors.white : Colors.black,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      date,
+                      style: TextStyle(
+                        color: isDark ? Colors.white : Colors.blue[800],
+                        fontWeight: FontWeight.w500,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        DataCell(
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: Container(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Tooltip(
+                message: reason,
+                child: Text(
+                  reason,
+                  style: TextStyle(
+                    color: isDark ? Colors.white : Colors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ),
+        ),
+        DataCell(
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: Container(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: statusColor,
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: Text(
+                  status,
+                  style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ),
+        ),
+        DataCell(
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: SizedBox(
+                width: 120,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: Colors.indigo[100],
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.edit_outlined,
+                          size: 16,
+                          color: Colors.indigo[600],
+                        ),
+                      ),
+                      onPressed: () {},
+                    ),
+                    IconButton(
+                      icon: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: Colors.red[100],
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.delete_outlined,
+                          size: 16,
+                          color: Colors.red[600],
+                        ),
+                      ),
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -873,81 +772,157 @@ class AdminDashboardScreen extends StatelessWidget {
     required String value,
     required IconData icon,
     required Color color,
-    required String percentage,
-    required String percentageText,
-    required Color percentageColor,
   }) {
-    return SizedBox(
-      width: 180,
-      height: 180,
-      child: Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: color.withOpacity(0.2),
-            width: 1,
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border(
+          left: BorderSide(
+            color: color,
+            width: 4,
           ),
         ),
-        color: isDark ? const Color(0xFF0D1C30) : Colors.white,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? Colors.grey[300] : Colors.grey[600],
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Icon(
-                    percentageColor == Colors.green
-                        ? Icons.arrow_upward
-                        : percentageColor == Colors.red
-                            ? Icons.arrow_downward
-                            : Icons.warning,
-                    color: percentageColor,
-                    size: 16,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    percentage,
-                    style: TextStyle(
-                      color: percentageColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    percentageText,
-                    style: TextStyle(
-                      color: isDark ? Colors.grey[400] : Colors.grey[600],
-                      fontSize: 10,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
           ),
-        ),
+        ],
+      ),
+      padding: const EdgeInsets.all(20),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : Colors.grey[600],
+                    letterSpacing: 1,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    color: color, // 👈 changed from grey to match icon color
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [color.withOpacity(0.8), color],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Icon(
+              icon,
+              color: Colors.white,
+              size: 28,
+            ),
+          ),
+        ],
       ),
     );
   }
+
+  // Widget _buildStatCard({
+  //   required BuildContext context,
+  //   required bool isDark,
+  //   required String title,
+  //   required String value,
+  //   required IconData icon,
+  //   required Color color,
+  //   required String percentage,
+  //   required String percentageText,
+  //   required Color percentageColor,
+  // }) {
+  //   return SizedBox(
+  //     width: 180,
+  //     height: 180,
+  //     child: Card(
+  //       elevation: 4,
+  //       shape: RoundedRectangleBorder(
+  //         borderRadius: BorderRadius.circular(16),
+  //         side: BorderSide(
+  //           color: color.withOpacity(0.2),
+  //           width: 1,
+  //         ),
+  //       ),
+  //       color: isDark ? const Color(0xFF0D1C30) : Colors.white,
+  //       child: Padding(
+  //         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 40),
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             Text(
+  //               title,
+  //               style: TextStyle(
+  //                 fontSize: 12,
+  //                 fontWeight: FontWeight.bold,
+  //                 color: isDark ? Colors.grey[300] : Colors.grey[600],
+  //               ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             Text(
+  //               value,
+  //               style: TextStyle(
+  //                 fontSize: 24,
+  //                 fontWeight: FontWeight.bold,
+  //                 color: color,
+  //               ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             Row(
+  //               children: [
+  //                 Icon(
+  //                   percentageColor == Colors.green
+  //                       ? Icons.arrow_upward
+  //                       : percentageColor == Colors.red
+  //                           ? Icons.arrow_downward
+  //                           : Icons.warning,
+  //                   color: percentageColor,
+  //                   size: 16,
+  //                 ),
+  //                 const SizedBox(width: 4),
+  //                 Text(
+  //                   percentage,
+  //                   style: TextStyle(
+  //                     color: percentageColor,
+  //                     fontWeight: FontWeight.w500,
+  //                   ),
+  //                 ),
+  //                 const SizedBox(width: 4),
+  //                 Text(
+  //                   percentageText,
+  //                   style: TextStyle(
+  //                     color: isDark ? Colors.grey[400] : Colors.grey[600],
+  //                     fontSize: 10,
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildAttendanceStat({
     required BuildContext context,
@@ -989,8 +964,25 @@ class AdminDashboardScreen extends StatelessWidget {
   }
 
   Widget _buildAttendanceCard(BuildContext context, bool isDark) {
+    // Static data
+    final totalApplications = 120;
+    final approvedApplications = 65;
+    final pendingApplications = 30;
+    final rejectedApplications = 15;
+    final cancelledApplications = 10;
+
+    // Calculate percentages
+    final approvedPercent =
+        (approvedApplications / totalApplications * 100).round();
+    final pendingPercent =
+        (pendingApplications / totalApplications * 100).round();
+    final rejectedPercent =
+        (rejectedApplications / totalApplications * 100).round();
+    final cancelledPercent =
+        (cancelledApplications / totalApplications * 100).round();
+
     return SizedBox(
-      height: 370,
+      height: 400,
       child: Card(
         elevation: 4,
         shape: RoundedRectangleBorder(
@@ -1007,7 +999,7 @@ class AdminDashboardScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Attendance',
+                    'Applications',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -1015,9 +1007,7 @@ class AdminDashboardScreen extends StatelessWidget {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {
-                      // Define your action here
-                    },
+                    onPressed: () {},
                     child: Text(
                       'View Stats',
                       style: TextStyle(
@@ -1031,75 +1021,202 @@ class AdminDashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 16),
 
-              // Attendance Stats Row
+              // Main Content Row
               Row(
                 children: [
+                  // Stats Column
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildAttendanceStat(
+                        _buildApplicationStat(
                           context: context,
-                          label: 'On time',
-                          value: '2',
+                          isDark: isDark,
+                          label: 'Approved',
+                          value: approvedApplications.toString(),
                           color: Colors.green,
+                          percent: approvedPercent,
                         ),
                         const SizedBox(height: 12),
-                        _buildAttendanceStat(
+                        _buildApplicationStat(
                           context: context,
-                          label: 'Late attendance',
-                          value: '0',
-                          color: Colors.red,
+                          isDark: isDark,
+                          label: 'Pending',
+                          value: pendingApplications.toString(),
+                          color: Colors.yellow[700]!,
+                          percent: pendingPercent,
                         ),
                         const SizedBox(height: 12),
-                        _buildAttendanceStat(
+                        _buildApplicationStat(
                           context: context,
-                          label: 'Not present',
-                          value: '2',
+                          isDark: isDark,
+                          label: 'Rejected',
+                          value: rejectedApplications.toString(),
+                          color: Colors.purple,
+                          percent: rejectedPercent,
+                        ),
+                        const SizedBox(height: 12),
+                        _buildApplicationStat(
+                          context: context,
+                          isDark: isDark,
+                          label: 'Cancelled',
+                          value: cancelledApplications.toString(),
                           color: Colors.grey,
+                          percent: cancelledPercent,
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 16),
+
+                  // Donut Chart
                   SizedBox(
                     width: 120,
                     height: 120,
                     child: CircularPercentIndicator(
                       radius: 60.0,
                       lineWidth: 10.0,
-                      percent: 0.5, // 50%
-                      center: const Text(
-                        '50%',
+                      percent: approvedApplications / totalApplications,
+                      center: Text(
+                        '$approvedPercent%',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : Colors.black,
                         ),
                       ),
                       progressColor: Colors.green,
-                      backgroundColor: Colors.grey[300]!,
+                      backgroundColor:
+                          isDark ? Colors.grey[800]! : Colors.grey[300]!,
                       circularStrokeCap: CircularStrokeCap.round,
                     ),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 45),
 
-              // Footer info
-              Text(
-                '12% more than Wednesday',
-                textAlign: TextAlign.start,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.blue[800],
-                  fontWeight: FontWeight.bold,
-                ),
+              // Progress Bars
+              _buildProgressBar(
+                label: 'Approved',
+                percent: approvedPercent,
+                color: Colors.green,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 8),
+              _buildProgressBar(
+                label: 'Pending',
+                percent: pendingPercent,
+                color: Colors.yellow[700]!,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 8),
+              _buildProgressBar(
+                label: 'Rejected',
+                percent: rejectedPercent,
+                color: Colors.purple,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 8),
+              _buildProgressBar(
+                label: 'Cancelled',
+                percent: cancelledPercent,
+                color: Colors.grey,
+                isDark: isDark,
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildApplicationStat({
+    required BuildContext context,
+    required bool isDark,
+    required String label,
+    required String value,
+    required Color color,
+    required int percent,
+  }) {
+    return Row(
+      children: [
+        Container(
+          width: 12,
+          height: 12,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: isDark ? Colors.white : Colors.grey[800],
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            color: isDark ? Colors.grey[400] : Colors.grey[600],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProgressBar({
+    required String label,
+    required int percent,
+    required Color color,
+    required bool isDark,
+  }) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 60,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : Colors.grey[800],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Container(
+            height: 6,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(3),
+              color: isDark ? Colors.grey[700] : Colors.grey[200],
+            ),
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: percent / 100,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(3),
+                  color: color,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          '$percent%',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: isDark ? Colors.white : Colors.grey[800],
+          ),
+        ),
+      ],
     );
   }
 }

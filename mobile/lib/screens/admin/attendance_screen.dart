@@ -87,7 +87,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -97,19 +97,6 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          // decoration: BoxDecoration(
-                          //   color:
-                          //       isDark ? const Color(0xFF0D1C30) : Colors.white,
-                          //   borderRadius: BorderRadius.circular(12),
-                          //   boxShadow: [
-                          //     BoxShadow(
-                          //       color: Colors.black.withOpacity(0.1),
-                          //       blurRadius: 4,
-                          //       offset: const Offset(0, 2),
-                          //     )
-                          //   ],
-                          // ),
-                          padding: const EdgeInsets.all(24),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -273,7 +260,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                       children: [
                                         SizedBox(
                                           width: constraints.maxWidth > 1200
-                                              ? 280
+                                              ? 300
                                               : 250,
                                           height: 52,
                                           child: TextField(
@@ -282,30 +269,25 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -329,10 +311,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40, // ↓ Reduced height
                                           width: 100,
                                           child: InkWell(
-                                            onTap: controller.searchAttendances,
+                                            onTap: controller.performSearch,
                                             child: Container(
                                               decoration: BoxDecoration(
                                                 gradient: const LinearGradient(
@@ -344,7 +326,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -357,7 +339,8 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical:
+                                                    10, // ↓ Reduced from 14 to 10
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -376,7 +359,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40, // Match button height
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
                                             '/admin/attendances/create'),
@@ -390,8 +373,8 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                               begin: Alignment.centerLeft,
                                               end: Alignment.centerRight,
                                             ),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(
+                                                8), // Match border radius
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -403,15 +386,18 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical:
+                                                10, // ↓ Reduced from 14 to match "Create New"
                                           ),
                                           child: const Center(
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Icon(Icons.add,
-                                                    size: 20,
-                                                    color: Colors.white),
+                                                Icon(
+                                                  Icons.add,
+                                                  size: 18, // ↓ Match icon size
+                                                  color: Colors.white,
+                                                ),
                                                 SizedBox(width: 8),
                                                 Text(
                                                   'Add New',
@@ -548,7 +534,7 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                           LayoutBuilder(
                             builder: (context, constraints) {
                               final screenWidth = constraints.maxWidth;
-                              final availableWidth = screenWidth - 120;
+                              // final availableWidth = screenWidth - 120;
 
                               return Container(
                                 width: double.infinity,
@@ -659,8 +645,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('USER',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -679,8 +667,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('CHECK IN TIME',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -699,8 +689,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('CHECK OUT TIME',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -719,8 +711,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('STATUS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -741,8 +735,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('DATE',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),
@@ -763,8 +759,10 @@ class AdminDailyAttendancesScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('ACTIONS',
                                                           style: TextStyle(
-                                                              color:
-                                                                  textColor)),
+                                                              color: textColor,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal)),
                                                     ],
                                                   ),
                                                 ),

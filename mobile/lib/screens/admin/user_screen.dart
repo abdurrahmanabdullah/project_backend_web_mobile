@@ -47,7 +47,7 @@ class AdminUsersScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 children: [
@@ -69,7 +69,7 @@ class AdminUsersScreen extends StatelessWidget {
                           //     ),
                           //   ],
                           // ),
-                          padding: const EdgeInsets.all(24),
+
                           child: LayoutBuilder(
                             builder: (context, constraints) {
                               bool isMobile = constraints.maxWidth < 600;
@@ -235,37 +235,32 @@ class AdminUsersScreen extends StatelessWidget {
                                           width: constraints.maxWidth > 1200
                                               ? 280
                                               : 250,
-                                          height: 52,
+                                          height: 40,
                                           child: TextField(
                                             controller:
                                                 controller.searchController,
                                             decoration: InputDecoration(
                                               hintText: 'Search',
                                               hintStyle: TextStyle(
-                                                  color: isDark
-                                                      ? Colors.white70
-                                                      : Colors.black54),
+                                                color: isDark
+                                                    ? Colors.white70
+                                                    : Colors.black54,
+                                              ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide
+                                                    .none, // 👈 No border line
                                               ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderRadius:
                                                     BorderRadius.circular(12),
-                                                borderSide: BorderSide(
-                                                  color: Colors.grey[300]!,
-                                                ),
+                                                borderSide: BorderSide.none,
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
-                                                borderSide: const BorderSide(
-                                                  color: Color(0xFF0891B2),
-                                                  width: 2,
-                                                ),
+                                                    BorderRadius.circular(8),
+                                                borderSide: BorderSide.none,
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
@@ -289,7 +284,7 @@ class AdminUsersScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 12),
                                         SizedBox(
-                                          height: 52,
+                                          height: 40,
                                           width: 100,
                                           child: InkWell(
                                             onTap: controller.performSearch,
@@ -304,7 +299,7 @@ class AdminUsersScreen extends StatelessWidget {
                                                   end: Alignment.centerRight,
                                                 ),
                                                 borderRadius:
-                                                    BorderRadius.circular(12),
+                                                    BorderRadius.circular(8),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
@@ -317,7 +312,7 @@ class AdminUsersScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                 horizontal: 16,
-                                                vertical: 14,
+                                                vertical: 10,
                                               ),
                                               child: const Center(
                                                 child: Text(
@@ -336,7 +331,7 @@ class AdminUsersScreen extends StatelessWidget {
                                     ),
                                     const Expanded(child: SizedBox()),
                                     SizedBox(
-                                      height: 52,
+                                      height: 40,
                                       child: InkWell(
                                         onTap: () =>
                                             Get.toNamed('/admin/users/create'),
@@ -351,7 +346,7 @@ class AdminUsersScreen extends StatelessWidget {
                                               end: Alignment.centerRight,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(12),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -363,7 +358,7 @@ class AdminUsersScreen extends StatelessWidget {
                                           ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 24,
-                                            vertical: 14,
+                                            vertical: 10,
                                           ),
                                           child: const Center(
                                             child: Row(
@@ -615,8 +610,11 @@ class AdminUsersScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('USER',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -635,8 +633,11 @@ class AdminUsersScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('EMAIL',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -657,8 +658,11 @@ class AdminUsersScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('ROLE',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -672,15 +676,20 @@ class AdminUsersScreen extends StatelessWidget {
                                                   child: Row(
                                                     children: [
                                                       Icon(
-                                                          Icons
-                                                              .toggle_on_outlined,
-                                                          size: 16,
-                                                          color: Colors.white),
+                                                        Icons
+                                                            .toggle_on_outlined,
+                                                        size: 16,
+                                                        color: Colors.white,
+                                                      ),
                                                       const SizedBox(width: 8),
-                                                      Text('STATUS',
-                                                          style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                      const Text(
+                                                        'STATUS',
+                                                        style: TextStyle(
+                                                          color: Colors.white,
+                                                          fontWeight: FontWeight
+                                                              .normal, // 👈 explicitly set to normal
+                                                        ),
+                                                      ),
                                                     ],
                                                   ),
                                                 ),
@@ -701,8 +710,11 @@ class AdminUsersScreen extends StatelessWidget {
                                                       const SizedBox(width: 8),
                                                       Text('CREATED AT',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),
@@ -723,8 +735,11 @@ class AdminUsersScreen extends StatelessWidget {
                                                       SizedBox(width: 8),
                                                       Text('ACTIONS',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white)),
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          )),
                                                     ],
                                                   ),
                                                 ),

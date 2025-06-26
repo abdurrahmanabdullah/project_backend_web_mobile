@@ -10,7 +10,7 @@ class AdminDrawer extends StatelessWidget {
     final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final Color textColor = isDarkMode ? Colors.white : const Color(0xFF0EA5E9);
     final Color backgroundColor =
-        isDarkMode ? const Color(0xFF1E293B) : Colors.white;
+        isDarkMode ? const Color(0xFF0D1C30) : Colors.white;
     final Color borderColor =
         isDarkMode ? const Color(0xFF4B5563) : Colors.grey.shade200;
 
@@ -18,8 +18,17 @@ class AdminDrawer extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.zero,
       ),
+      // child: Container(
+      //   color: backgroundColor,
       child: Container(
-        color: backgroundColor,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          // color: const Color(0xFF0D1C30), // Your desired dark blue color
+          border: Border.all(
+            color: Colors.grey.shade700, // Customize border color as needed
+            width: 1,
+          ),
+        ),
         child: Column(
           children: [
             // Header section with Leave Hub text aligned right
