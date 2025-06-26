@@ -24,8 +24,8 @@ class AdminDashboardScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
-                vertical: 20,
+                horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
+                vertical: 10,
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
@@ -394,8 +394,8 @@ class AdminDashboardScreen extends StatelessWidget {
             // Recent Attendances Table
             Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
-                  vertical: 20,
+                  horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
+                  vertical: 10,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

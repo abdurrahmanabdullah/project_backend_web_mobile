@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+
 import 'package:get/get.dart';
 import '../../controllers/admin/admin_notification_controller.dart';
 import '../../app_layout.dart';
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:get/get.dart';
-import '../../controllers/admin/admin_notification_controller.dart';
-import '../../app_layout.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,8 +16,9 @@ class AdminNotificationsScreen extends StatelessWidget {
         title:
             const Text('Confirm Delete', style: TextStyle(color: Colors.black)),
         content: const Text(
-            'Are you sure you want to delete this notification?',
-            style: TextStyle(color: Colors.black)),
+          'Are you sure you want to delete this notification?',
+          style: TextStyle(color: Colors.black),
+        ),
         actions: [
           TextButton(
             onPressed: () => Get.back(),
@@ -55,8 +52,8 @@ class AdminNotificationsScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width > 800 ? 80 : 20,
-                vertical: 50,
+                horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 10,
+                vertical: 10,
               ),
               child: Column(
                 children: [
@@ -66,18 +63,18 @@ class AdminNotificationsScreen extends StatelessWidget {
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          decoration: BoxDecoration(
-                            color:
-                                isDark ? const Color(0xFF0D1C30) : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
-                                blurRadius: 4,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
+                          // decoration: BoxDecoration(
+                          //   color:
+                          //       isDark ? const Color(0xFF0D1C30) : Colors.white,
+                          //   borderRadius: BorderRadius.circular(12),
+                          //   boxShadow: [
+                          //     BoxShadow(
+                          //       color: Colors.black.withOpacity(0.1),
+                          //       blurRadius: 4,
+                          //       offset: const Offset(0, 2),
+                          //     ),
+                          //   ],
+                          // ),
                           padding: const EdgeInsets.all(24),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
@@ -519,14 +516,9 @@ class AdminNotificationsScreen extends StatelessWidget {
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 physics: const ClampingScrollPhysics(),
-                                child: Container(
+                                child: ConstrainedBox(
                                   constraints: BoxConstraints(
-                                    minWidth: MediaQuery.of(context)
-                                            .size
-                                            .width -
-                                        (MediaQuery.of(context).size.width > 800
-                                            ? 260
-                                            : 40),
+                                    minWidth: MediaQuery.of(context).size.width,
                                   ),
                                   child: Theme(
                                     data: Theme.of(context).copyWith(
