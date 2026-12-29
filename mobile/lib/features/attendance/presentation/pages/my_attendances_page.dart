@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import 'package:flutterbase/core/common/widgets/layout/app_layout.dart';
 import 'package:flutterbase/features/attendance/presentation/bloc/user_attendance_controller.dart';
@@ -22,54 +21,8 @@ class _UserMyAttendancesScreenState extends State<UserMyAttendancesPage> {
     controller.index();
   }
 
-  Color _getStatusColor(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'active':
-      case 'confirmed':
-      case 'approved':
-        return Colors.green;
-      case 'pending':
-      case 'waiting':
-        return Colors.orange;
-      case 'cancelled':
-      case 'rejected':
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
-  }
 
-  Widget _buildDetailRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 120,
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-          Expanded(
-            child: Text(value),
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildProfileRow(String label, String value) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      child: ListTile(
-        title: Text(label),
-        subtitle: Text(value),
-        leading: Icon(Icons.person, color: Colors.blue),
-      ),
-    );
-  }
 
   Widget _buildStatCard(
       String title, String value, IconData icon, Color color) {

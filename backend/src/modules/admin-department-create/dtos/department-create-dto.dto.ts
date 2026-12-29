@@ -10,7 +10,10 @@ import {
 import { ApiProperty } from '@nestjs/swagger';
 
 export class DepartmentCreateDto {
-  @ApiProperty({ description: 'name' })
+  @ApiProperty({
+    description: 'Name of the department',
+    example: 'Engineering',
+  })
   @IsOptional()
   @IsString()
   name: string;

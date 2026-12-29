@@ -1,3 +1,5 @@
+import './common/polyfills/slow-buffer'; // keep first, see the file
+
 import { AuthModule } from '@/auth/auth.module';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { AuthMiddleware } from '@/auth/middleware/auth.middleware';
@@ -41,7 +43,7 @@ import { DailyAttendanceEntitySubscriber } from './entities/daily-attendance.sub
 import { LateApplicationEntitySubscriber } from './entities/late-application.subscriber';
 import { AppNotificationEntitySubscriber } from './entities/app-notification.subscriber';
 import { SettingEntitySubscriber } from './entities/setting.subscriber';
-
+import { TargetsModule } from './modules/target/targets.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -71,6 +73,7 @@ import { SettingEntitySubscriber } from './entities/setting.subscriber';
         AdminAdminHolidayEditModule,
         AdminAdminAttendanceModule,
         AdminAdminSettingsModule,
+        TargetsModule
       ],
       useFactory: async (configService: ConfigService) => ({
         ...dataSource.options,

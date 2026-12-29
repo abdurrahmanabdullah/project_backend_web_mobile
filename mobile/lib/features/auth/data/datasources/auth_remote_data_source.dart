@@ -2,13 +2,11 @@ import 'package:flutterbase/core/network/base_remote_data_source.dart';
 import 'package:flutterbase/core/network/endpoints/api_endpoint.dart';
 
 class AuthRemoteDataSource extends BaseRemoteDataSource {
-  Future<dynamic> register(
-      String name, String email, String password, String passwordConfirmation) {
+  Future<dynamic> register(String name, String email, String password) {
     return post(ApiEndpoint.authRegister, {
       'name': name,
       'email': email,
       'password': password,
-      'password_confirmation': passwordConfirmation,
     });
   }
 

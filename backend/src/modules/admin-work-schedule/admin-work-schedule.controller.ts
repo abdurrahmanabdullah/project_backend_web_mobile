@@ -11,9 +11,17 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import { ListParams } from '@/common/decorators/list-params.decorator';
+import {
+  ApiList,
+  ApiProtected,
+  ApiRemove,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminWorkScheduleService } from './admin-work-schedule.service';
 import { WorkScheduleIndexDto } from './dtos/work-schedule-index-dto.dto';
 
+@ApiProtected('Admin / Work schedules')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminWorkScheduleController {
@@ -22,9 +30,10 @@ export class AdminWorkScheduleController {
   ) {}
 
   @Get('/admin/work-schedules')
+  @ApiList('work schedules', examples.workSchedule.list)
   async index(
     @GetUser('id') userId: string,
-    @Body() dto: WorkScheduleIndexDto,
+    @ListParams() dto: WorkScheduleIndexDto,
   ) {
     try {
       const workSchedules = await this.adminWorkScheduleService.index(
@@ -38,6 +47,7 @@ export class AdminWorkScheduleController {
   }
 
   @Delete('/admin/work-schedules/:id')
+  @ApiRemove('work schedule', examples.workSchedule.removed)
   async delete(@GetUser('id') userId: string, @Param('id') id: string) {
     try {
       const workSchedule = await this.adminWorkScheduleService.delete(

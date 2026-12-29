@@ -11,9 +11,16 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import {
+  ApiCreate,
+  ApiProtected,
+  ApiRead,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminHolidayCreateService } from './admin-holiday-create.service';
 import { HolidayCreateDto } from './dtos/holiday-create-dto.dto';
 
+@ApiProtected('Admin / Holidays')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminHolidayCreateController {
@@ -22,6 +29,7 @@ export class AdminHolidayCreateController {
   ) {}
 
   @Get('/admin/holidays/create')
+  @ApiRead('Get data for the create holiday form', {}, 'Always empty.')
   async index(@GetUser('id') userId: string) {
     try {
       return {};
@@ -31,6 +39,7 @@ export class AdminHolidayCreateController {
   }
 
   @Post('/admin/holidays/create')
+  @ApiCreate('holiday', examples.holiday.created)
   async create(@GetUser('id') userId: string, @Body() dto: HolidayCreateDto) {
     try {
       const holiday = await this.adminHolidayCreateService.create(userId, dto);

@@ -39,7 +39,7 @@ export class AuthController {
   @ApiOperation({ summary: 'User login' })
   @ApiBody({ type: LoginDto })
   @ApiResponse({
-    status: 200,
+    status: 201,
     description: 'User logged in successfully',
     schema: {
       example: {
@@ -94,7 +94,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Forgot password' })
   @ApiBody({ type: ForgotPasswordDto })
   @ApiResponse({
-    status: 200,
+    status: 201,
     description: 'Reset instructions sent (if email is registered)',
   })
   async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto) {
@@ -109,7 +109,7 @@ export class AuthController {
   @Post('reset-password')
   @ApiOperation({ summary: 'Reset password' })
   @ApiBody({ type: ResetPasswordDto })
-  @ApiResponse({ status: 200, description: 'Password reset successfully' })
+  @ApiResponse({ status: 201, description: 'Password reset successfully' })
   @ApiResponse({ status: 401, description: 'Invalid token' })
   async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
     try {
@@ -123,7 +123,7 @@ export class AuthController {
   @Post('verify-email')
   @ApiOperation({ summary: 'Verify email' })
   @ApiBody({ type: VerifyEmailDto })
-  @ApiResponse({ status: 200, description: 'Email verified successfully' })
+  @ApiResponse({ status: 201, description: 'Email verified successfully' })
   @ApiResponse({ status: 401, description: 'Invalid verification token' })
   async verifyEmail(@Body() verifyEmailDto: VerifyEmailDto) {
     try {
@@ -162,7 +162,7 @@ export class AuthController {
   @Post('logout')
   @ApiOperation({ summary: 'User logout' })
   @ApiBearerAuth()
-  @ApiResponse({ status: 200, description: 'Logged out successfully' })
+  @ApiResponse({ status: 201, description: 'Logged out successfully' })
   async logout(@GetUser() user, @Res() res: Response) {
     await this.authService.logout(user.id);
     res.clearCookie('token');
@@ -176,9 +176,18 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Post('refresh-token')
   @ApiOperation({ summary: 'Refresh access token' })
+  @ApiBody({
+    schema: {
+      type: 'object',
+      required: ['refresh_token'],
+      properties: {
+        refresh_token: { type: 'string', example: 'jwt-refresh-token' },
+      },
+    },
+  })
   @ApiBearerAuth()
   @ApiResponse({
-    status: 200,
+    status: 201,
     description: 'New tokens generated',
     schema: {
       example: {

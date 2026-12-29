@@ -10,12 +10,12 @@ import {
 import { ApiProperty } from '@nestjs/swagger';
 
 export class HolidayEditDto {
-  @ApiProperty({ description: 'name' })
+  @ApiProperty({ description: 'Name of the holiday', example: 'New Year' })
   @IsOptional()
   @IsString()
   name: string;
 
-  @ApiProperty({ description: 'date' })
+  @ApiProperty({ description: 'Date of the holiday', example: '2026-01-01' })
   @IsOptional()
   @IsString()
   date: string;

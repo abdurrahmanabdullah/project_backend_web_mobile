@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class UserFooter extends StatelessWidget {
   const UserFooter({super.key});
@@ -15,7 +14,7 @@ class UserFooter extends StatelessWidget {
         children: [
           Text(
             '© ${DateTime.now().year} time - User Panel. All rights reserved.',
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               color: Colors.black87,
             ),

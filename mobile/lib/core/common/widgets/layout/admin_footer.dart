@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class AdminFooter extends StatelessWidget {
   const AdminFooter({super.key});
@@ -15,7 +14,7 @@ class AdminFooter extends StatelessWidget {
         children: [
           Text(
             '© ${DateTime.now().year} time - Admin Panel. All rights reserved.',
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               color: Colors.white,
             ),

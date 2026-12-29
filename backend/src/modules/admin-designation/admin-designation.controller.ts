@@ -11,9 +11,17 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import { ListParams } from '@/common/decorators/list-params.decorator';
+import {
+  ApiList,
+  ApiProtected,
+  ApiRemove,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminDesignationService } from './admin-designation.service';
 import { DesignationIndexDto } from './dtos/designation-index-dto.dto';
 
+@ApiProtected('Admin / Designations')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminDesignationController {
@@ -22,7 +30,11 @@ export class AdminDesignationController {
   ) {}
 
   @Get('/admin/designations')
-  async index(@GetUser('id') userId: string, @Body() dto: DesignationIndexDto) {
+  @ApiList('designations', examples.designation.list)
+  async index(
+    @GetUser('id') userId: string,
+    @ListParams() dto: DesignationIndexDto,
+  ) {
     try {
       const designations = await this.adminDesignationService.index(
         userId,
@@ -35,6 +47,7 @@ export class AdminDesignationController {
   }
 
   @Delete('/admin/designations/:id')
+  @ApiRemove('designation', examples.designation.removed)
   async delete(@GetUser('id') userId: string, @Param('id') id: string) {
     try {
       const designation = await this.adminDesignationService.delete(userId, id);

@@ -5,7 +5,7 @@ abstract interface class AuthRepository {
   Future<Either<FailureModel, User>> login(String email, String password);
 
   Future<Either<FailureModel, String>> register(
-      String name, String email, String password, String passwordConfirmation);
+      String name, String email, String password);
 
   Future<Either<FailureModel, void>> forgotPassword(String email);
 

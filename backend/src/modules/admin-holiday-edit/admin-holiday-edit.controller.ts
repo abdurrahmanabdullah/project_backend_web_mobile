@@ -11,9 +11,16 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import {
+  ApiEditForm,
+  ApiProtected,
+  ApiUpdate,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminHolidayEditService } from './admin-holiday-edit.service';
 import { HolidayEditDto } from './dtos/holiday-edit-dto.dto';
 
+@ApiProtected('Admin / Holidays')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminHolidayEditController {
@@ -22,6 +29,7 @@ export class AdminHolidayEditController {
   ) {}
 
   @Get('/admin/holidays/edit/:id')
+  @ApiEditForm('holiday', examples.holiday.form)
   async index(@GetUser('id') userId: string, @Param('id') id: string) {
     try {
       const holiday = await this.adminHolidayEditService.index(userId, id);
@@ -32,6 +40,7 @@ export class AdminHolidayEditController {
   }
 
   @Put('/admin/holidays/edit/:id')
+  @ApiUpdate('holiday')
   async edit(
     @GetUser('id') userId: string,
     @Param('id') id: string,

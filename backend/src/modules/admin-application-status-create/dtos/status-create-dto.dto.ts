@@ -10,7 +10,7 @@ import {
 import { ApiProperty } from '@nestjs/swagger';
 
 export class StatusCreateDto {
-  @ApiProperty({ description: 'name' })
+  @ApiProperty({ description: 'Name of the status', example: 'Approved' })
   @IsOptional()
   @IsString()
   name: string;

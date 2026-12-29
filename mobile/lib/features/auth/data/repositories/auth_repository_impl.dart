@@ -22,11 +22,10 @@ class AuthRepositoryImpl implements AuthRepository {
       });
 
   @override
-  Future<Either<FailureModel, String>> register(String name, String email,
-          String password, String passwordConfirmation) =>
+  Future<Either<FailureModel, String>> register(
+          String name, String email, String password) =>
       guard('REGISTER_ERROR', () async {
-        final data = await _remoteDataSource.register(
-            name, email, password, passwordConfirmation);
+        final data = await _remoteDataSource.register(name, email, password);
         return data['message'] ?? 'Registration successful';
       });
 

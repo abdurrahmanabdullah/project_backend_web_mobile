@@ -1,10 +1,10 @@
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as cookieParser from 'cookie-parser';
 import * as express from 'express';
 import { AppModule } from './app.module';
+import { setupSwagger } from './common/swagger/setup-swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -43,22 +43,15 @@ async function bootstrap() {
   // Global prefix
   app.setGlobalPrefix('api');
 
-  // Configure Swagger
-  const config = new DocumentBuilder()
-    .setTitle('Backend API')
-    .setDescription('API documentation')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
+  // API docs at /api/docs
+  setupSwagger(app);
 
   const port = configService.get('PORT') || 80;
 
   await app.listen(port);
 
   console.log(`Application is running on: http://localhost:${port}`);
+  console.log(`API docs: http://localhost:${port}/api/docs`);
 }
 
 bootstrap().catch((error) => {

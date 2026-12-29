@@ -26,7 +26,10 @@ export async function login(_state: FormState, formData: FormData): Promise<Form
 }
 
 export async function register(_state: FormState, formData: FormData): Promise<FormState> {
-  const { state } = await submit("/auth/register", registerFields, formData);
+  const { state } = await submit("/auth/register", registerFields, formData, {
+    // Only checked in the form: the API rejects it. Undefined values are not sent.
+    password_confirmation: undefined,
+  });
   if (state) return state;
   redirect("/login?notice=registered");
 }

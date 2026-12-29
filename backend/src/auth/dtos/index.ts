@@ -34,15 +34,6 @@ export class RegisterDto {
   @IsString()
   @MinLength(6)
   password: string;
-
-  @ApiProperty({
-    example: 'password123',
-    description: 'Confirmation of the password',
-  })
-  @IsString()
-  @MinLength(6)
-  @Match('password', { message: 'Passwords do not match' })
-  password_confirmation: string;
 }
 
 export class ForgotPasswordDto {

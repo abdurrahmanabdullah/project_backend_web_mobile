@@ -249,7 +249,7 @@ void main() {
     ('POST auth/forgot-password', () => sl<ForgotPasswordUseCase>()('a@b.c')),
     ('POST auth/reset-password', () => sl<ResetPasswordUseCase>()('t', 'p')),
     ('GET auth/verify-email/t', () => sl<VerifyEmailUseCase>()('t')),
-    ('POST auth/register', () => sl<RegisterUseCase>()('n', 'a@b.c', 'p', 'p')),
+    ('POST auth/register', () => sl<RegisterUseCase>()('n', 'a@b.c', 'p')),
   ];
 
   for (final (expected, call) in cases) {

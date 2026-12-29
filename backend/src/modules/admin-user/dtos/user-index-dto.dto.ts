@@ -1,26 +1,9 @@
-import {
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  IsNumber,
-  IsBoolean,
-  IsDate,
-  IsEmail,
-} from 'class-validator';
+import { PaginationDto } from '@/common/dto/pagination.dto';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsOptional, IsString } from 'class-validator';
 
-export class UserIndexDto {
-  @ApiProperty({ description: 'page' })
-  @IsOptional()
-  @IsNumber()
-  page: number;
-
-  @ApiProperty({ description: 'limit' })
-  @IsOptional()
-  @IsNumber()
-  limit: number;
-
-  @ApiProperty({ description: 'search' })
+export class UserIndexDto extends PaginationDto {
+  @ApiProperty({ description: 'Accepted, but not used yet', required: false })
   @IsOptional()
   @IsString()
   search: string;

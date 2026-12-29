@@ -121,7 +121,6 @@ class AuthController extends GetxController {
         nameController.text,
         emailController.text,
         passwordController.text,
-        confirmPasswordController.text,
       ))
           .getOrThrow();
       print(message);

@@ -11,9 +11,16 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import {
+  ApiEditForm,
+  ApiProtected,
+  ApiUpdate,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminStatusEditService } from './admin-status-edit.service';
 import { StatusEditDto } from './dtos/status-edit-dto.dto';
 
+@ApiProtected('Admin / Statuses')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminStatusEditController {
@@ -22,6 +29,7 @@ export class AdminStatusEditController {
   ) {}
 
   @Get('/admin/statuses/edit/:id')
+  @ApiEditForm('status', examples.status.form)
   async index(@GetUser('id') userId: string, @Param('id') id: string) {
     try {
       const status = await this.adminStatusEditService.index(userId, id);
@@ -32,6 +40,7 @@ export class AdminStatusEditController {
   }
 
   @Put('/admin/statuses/edit/:id')
+  @ApiUpdate('status')
   async edit(
     @GetUser('id') userId: string,
     @Param('id') id: string,

@@ -560,11 +560,11 @@ class AdminDailyAttendancesPage extends StatelessWidget {
                                                 fontSize: 13,
                                               ),
                                               dataRowColor:
-                                                  MaterialStateProperty
+                                                  WidgetStateProperty
                                                       .resolveWith<Color?>(
-                                                (Set<MaterialState> states) {
+                                                (Set<WidgetState> states) {
                                                   if (states.contains(
-                                                      MaterialState.hovered)) {
+                                                      WidgetState.hovered)) {
                                                     return hoverColor;
                                                   }
                                                   return isDark
@@ -588,9 +588,9 @@ class AdminDailyAttendancesPage extends StatelessWidget {
                                                 dataTableTheme:
                                                     DataTableThemeData(
                                                   headingRowColor:
-                                                      MaterialStateProperty
+                                                      WidgetStateProperty
                                                           .resolveWith<Color?>(
-                                                    (Set<MaterialState>
+                                                    (Set<WidgetState>
                                                         states) {
                                                       return isDark
                                                           ? const Color(
@@ -604,12 +604,12 @@ class AdminDailyAttendancesPage extends StatelessWidget {
                                                     fontSize: 13,
                                                   ),
                                                   dataRowColor:
-                                                      MaterialStateProperty
+                                                      WidgetStateProperty
                                                           .resolveWith<Color?>(
-                                                    (Set<MaterialState>
+                                                    (Set<WidgetState>
                                                         states) {
                                                       if (states.contains(
-                                                          MaterialState
+                                                          WidgetState
                                                               .hovered)) {
                                                         return hoverColor;
                                                       }
@@ -678,11 +678,11 @@ class AdminDailyAttendancesPage extends StatelessWidget {
                                                   decoration: BoxDecoration(
                                                     gradient: isDark
                                                         ? null
-                                                        : LinearGradient(
+                                                        : const LinearGradient(
                                                             colors: [
-                                                              const Color(
+                                                              Color(
                                                                   0xFF0891B2),
-                                                              const Color(
+                                                              Color(
                                                                   0xFF1D4ED8),
                                                             ],
                                                             begin: Alignment

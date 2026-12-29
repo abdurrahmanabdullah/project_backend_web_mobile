@@ -24,9 +24,17 @@ import {
   UseGuards,
   ValidationPipe,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
 @ApiTags('Users')
+@ApiBearerAuth()
+@ApiResponse({ status: 401, description: 'Authentication required' })
+@ApiResponse({ status: 403, description: 'Your role is not allowed' })
 @Controller('users')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class UserController {
@@ -43,7 +51,7 @@ export class UserController {
         id: '123e4567-e89b-12d3-a456-426614174000',
         email: 'user@example.com',
         name: 'John Doe',
-        role: 'USER',
+        role: 'user',
         image: null,
         email_verified: true,
         created_at: '2023-12-01T10:00:00Z',
@@ -64,20 +72,8 @@ export class UserController {
   @ApiOperation({ summary: 'Update profile of the logged-in user' })
   @ApiResponse({
     status: 200,
-    description: 'Updated profile details',
-    schema: {
-      example: {
-        id: '123e4567-e89b-12d3-a456-426614174000',
-        email: 'user@example.com',
-        name: 'John Doe',
-        image: 'https://example.com/photo.jpg',
-        first_name: 'John',
-        last_name: 'Doe',
-        country_code: 'US',
-        language: 'en',
-        timezone: 'America/New_York',
-      },
-    },
+    description: 'Updated. The profile itself is not returned.',
+    schema: { example: { generatedMaps: [], raw: [], affected: 1 } },
   })
   async updateProfile(
     @GetUser('id') userId: string,
@@ -134,7 +130,7 @@ export class UserController {
             id: '1',
             name: 'John Doe',
             email: 'john@example.com',
-            role: 'USER',
+            role: 'user',
             image: null,
             email_verified: true,
             created_at: '2023-12-01T10:00:00Z',
@@ -169,7 +165,7 @@ export class UserController {
         id: '123e4567-e89b-12d3-a456-426614174000',
         email: 'user@example.com',
         name: 'John Doe',
-        role: 'USER',
+        role: 'user',
         image: null,
         email_verified: true,
         created_at: '2023-12-01T10:00:00Z',
@@ -196,7 +192,7 @@ export class UserController {
         id: '123e4567-e89b-12d3-a456-426614174000',
         email: 'updated@example.com',
         name: 'Updated Name',
-        role: 'USER',
+        role: 'user',
         image: 'https://example.com/photo.jpg',
         first_name: 'Updated',
         last_name: 'Name',

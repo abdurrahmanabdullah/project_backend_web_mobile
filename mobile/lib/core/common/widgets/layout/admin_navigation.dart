@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:flutterbase/core/config/menu_config.dart';
 import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart';
 import 'package:flutterbase/theme/bloc/theme_controller.dart';
 
@@ -14,10 +13,10 @@ class AdminNavigationBar extends StatelessWidget
     final authController = Get.find<AuthController>();
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final Color iconColor = isDarkMode ? Colors.white : const Color(0xFF0EA5E9);
-    final double appBarHeight = 65.0;
+    const double appBarHeight = 65.0;
 
     return PreferredSize(
-      preferredSize: Size.fromHeight(appBarHeight),
+      preferredSize: const Size.fromHeight(appBarHeight),
       child: Container(
         decoration: BoxDecoration(
           color: isDarkMode ? const Color(0xFF0D1C30) : Colors.white,

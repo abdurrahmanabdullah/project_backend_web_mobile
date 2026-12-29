@@ -11,9 +11,16 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@/auth/guards/jwt-auth.guard';
 import { GetUser } from '@/auth/decorators/get-user.decorator';
+import {
+  ApiCreate,
+  ApiProtected,
+  ApiRead,
+} from '@/common/swagger/api-docs.decorators';
+import { examples } from '@/common/swagger/examples';
 import { AdminWorkScheduleCreateService } from './admin-work-schedule-create.service';
 import { WorkScheduleCreateDto } from './dtos/work-schedule-create-dto.dto';
 
+@ApiProtected('Admin / Work schedules')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class AdminWorkScheduleCreateController {
@@ -22,6 +29,7 @@ export class AdminWorkScheduleCreateController {
   ) {}
 
   @Get('/admin/work-schedules/create')
+  @ApiRead('Get data for the create work schedule form', {}, 'Always empty.')
   async index(@GetUser('id') userId: string) {
     try {
       return {};
@@ -31,6 +39,7 @@ export class AdminWorkScheduleCreateController {
   }
 
   @Post('/admin/work-schedules/create')
+  @ApiCreate('work schedule', examples.workSchedule.created)
   async create(
     @GetUser('id') userId: string,
     @Body() dto: WorkScheduleCreateDto,

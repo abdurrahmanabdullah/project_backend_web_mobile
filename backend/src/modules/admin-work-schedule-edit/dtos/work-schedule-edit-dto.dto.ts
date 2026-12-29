@@ -10,22 +10,28 @@ import {
 import { ApiProperty } from '@nestjs/swagger';
 
 export class WorkScheduleEditDto {
-  @ApiProperty({ description: 'name' })
+  @ApiProperty({
+    description: 'Name of the work schedule',
+    example: 'Morning shift',
+  })
   @IsOptional()
   @IsString()
   name: string;
 
-  @ApiProperty({ description: 'start_time' })
+  @ApiProperty({ description: 'Start of the working day', example: '09:00' })
   @IsOptional()
   @IsString()
   start_time: string;
 
-  @ApiProperty({ description: 'end_time' })
+  @ApiProperty({ description: 'End of the working day', example: '18:00' })
   @IsOptional()
   @IsString()
   end_time: string;
 
-  @ApiProperty({ description: 'break_duration_minutes' })
+  @ApiProperty({
+    description: 'Break length in minutes, sent as text',
+    example: '60',
+  })
   @IsOptional()
   @IsString()
   break_duration_minutes: string;

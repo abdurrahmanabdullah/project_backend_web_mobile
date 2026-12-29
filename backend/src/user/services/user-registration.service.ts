@@ -48,6 +48,8 @@ export class UserRegistrationService {
       ? await bcrypt.hash(data.password, 10)
       : await bcrypt.hash(this.generateRandomPassword(), 10);
 
+    const emailVerified = data.email_verified ?? false;
+
     const user = this.userRepository.create({
       name: data.name,
       first_name: nameParts[0] || '',
@@ -59,11 +61,11 @@ export class UserRegistrationService {
       image: data.image || faker.image.avatar(),
       country_code: data.countryCode || faker.location.countryCode(),
       timezone: data.timezone || 'UTC',
-      email_verified: process.env.NODE_ENV === 'development',
-      email_verified_at:
-        process.env.NODE_ENV === 'development' ? new Date() : null,
-      email_verification_token:
-        process.env.NODE_ENV === 'development' ? uuidv4() : null,
+      email_verified: emailVerified,
+      email_verified_at: emailVerified
+        ? (data.email_verified_at ?? new Date())
+        : null,
+      email_verification_token: emailVerified ? null : uuidv4(),
     });
 
     return this.userRepository.save(user);
