@@ -21,7 +21,7 @@ class ForgotPasswordPage extends StatelessWidget {
             child: SizedBox(
               width: 350,
               child: Form(
-                key: controller.loginFormKey,
+                key: controller.forgotPasswordFormKey,
                 child: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

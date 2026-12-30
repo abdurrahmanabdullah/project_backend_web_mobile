@@ -486,8 +486,6 @@ class AdminDepartmentsPage extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: Scrollbar(
-                              thumbVisibility: true,
-                              trackVisibility: true,
                               thickness: 5,
                               radius: const Radius.circular(4),
                               child: SingleChildScrollView(

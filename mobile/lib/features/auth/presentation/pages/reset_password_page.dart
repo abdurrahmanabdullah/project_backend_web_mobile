@@ -5,8 +5,10 @@ import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart
 
 class ResetPasswordPage extends StatelessWidget {
   final String token;
+  final String email;
 
-  const ResetPasswordPage({super.key, required this.token});
+  const ResetPasswordPage(
+      {super.key, required this.token, required this.email});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +71,7 @@ class ResetPasswordPage extends StatelessWidget {
                             ),
                             onPressed: controller.isLoading.value
                                 ? null
-                                : () => controller.resetPassword(token),
+                                : () => controller.resetPassword(token, email),
                             child: controller.isLoading.value
                                 ? const CircularProgressIndicator()
                                 : const Text('Reset Password'),

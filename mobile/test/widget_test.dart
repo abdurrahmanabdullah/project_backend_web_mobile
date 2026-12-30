@@ -27,5 +27,11 @@ void main() {
 
     expect(find.byType(LoginPage), findsOneWidget);
     expect(find.byType(TextFormField), findsNWidgets(2));
+
+    // Crashed with "No Overlay widget found" before GetX 4.7.3
+    Get.snackbar('Error', 'Invalid email or password');
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 }

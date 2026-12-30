@@ -26,7 +26,6 @@ class AdminDepartmentEditController extends GetxController {
 
       department.value = Department.fromJson(result);
       nameController.text = department.value?.name ?? '';
-      nameController.clear();
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

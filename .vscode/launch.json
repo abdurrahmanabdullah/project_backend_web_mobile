@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Mobile (dev, with Chucker)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/flavor/main_dev.dart"
+    },
+    {
+      "name": "Mobile (prod)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/flavor/main_prod.dart"
+    }
+  ]
+}

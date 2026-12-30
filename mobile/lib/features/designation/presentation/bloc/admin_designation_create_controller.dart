@@ -22,6 +22,12 @@ class AdminDesignationCreateController extends GetxController {
   final nameController = TextEditingController();
   final departmentIdController = TextEditingController();
 
+  @override
+  void onInit() {
+    super.onInit();
+    index(); // The departments to choose from
+  }
+
   Future<void> index() async {
     try {
       isLoading.value = true;

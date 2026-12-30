@@ -3,7 +3,8 @@ import 'package:flutterbase/core/network/endpoints/api_endpoint.dart';
 
 class AdminWorkScheduleRemoteDataSource extends BaseRemoteDataSource {
   Future<dynamic> index(String userId, Map<String, dynamic> params) async {
-    final result = await get(ApiEndpoint.adminWorkSchedules);
+    final result = await get(ApiEndpoint.adminWorkSchedules,
+        params: params, withTotal: true);
     return result;
   }
 

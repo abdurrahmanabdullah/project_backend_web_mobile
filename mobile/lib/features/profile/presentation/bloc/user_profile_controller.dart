@@ -21,16 +21,22 @@ class UserProfileController extends GetxController {
   final phoneController = TextEditingController();
   final imageController = TextEditingController();
 
+  /// Fills the form, and the name shown in the menu.
+  void _show(User user) {
+    profile.value = user;
+    authController.user.value = user;
+    nameController.text = user.name;
+    emailController.text = user.email;
+    phoneController.text = user.phone;
+    imageController.text = user.image ?? '';
+  }
+
   Future<void> index() async {
     try {
       isLoading.value = true;
       final result = (await _getUserProfileUseCase()).getOrThrow();
 
-      profile.value = User.fromJson(result);
-      nameController.clear();
-      emailController.clear();
-      phoneController.clear();
-      imageController.clear();
+      _show(User.fromJson(result));
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {
@@ -50,12 +56,8 @@ class UserProfileController extends GetxController {
       isLoading.value = true;
       final result = (await _updateUserProfileUseCase(params)).getOrThrow();
 
-      profile.value = User.fromJson(result);
-      nameController.clear();
-      emailController.clear();
-      phoneController.clear();
-      imageController.clear();
-      Get.offAllNamed('/user/profile');
+      _show(User.fromJson(result));
+      Get.snackbar('Success', 'Profile updated');
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

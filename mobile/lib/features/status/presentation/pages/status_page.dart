@@ -265,8 +265,6 @@ class _AdminStatusesScreenState extends State<AdminStatusesPage> {
                                             constraints: BoxConstraints(
                                               minWidth: constraints
                                                   .maxWidth, // Full width on large screens
-                                              maxWidth: constraints
-                                                  .maxWidth, // Prevents overflow issues on small screens
                                             ),
                                             child: SingleChildScrollView(
                                               scrollDirection: Axis

@@ -6,6 +6,6 @@ class VerifyEmailUseCase {
 
   VerifyEmailUseCase(this._repository);
 
-  Future<Either<FailureModel, void>> call(String token) =>
-      _repository.verifyEmail(token);
+  Future<Either<FailureModel, void>> call(String id, String token) =>
+      _repository.verifyEmail(id, token);
 }

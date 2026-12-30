@@ -744,7 +744,7 @@ class AdminDesignationsPage extends StatelessWidget {
                                                           //               50),
                                                           // ),
                                                           child: Text(
-                                                            item.name ?? '',
+                                                            item.department?.name ?? '',
                                                             style: TextStyle(
                                                               color: isDark
                                                                   ? const Color(
@@ -955,13 +955,13 @@ class AdminDesignationsPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Obx(() => Text(
+                                Expanded(child: Obx(() => Text(
                                       controller.getPaginationText(),
                                       style: TextStyle(
                                         color: textColor,
                                         fontSize: 14,
                                       ),
-                                    )),
+                                    ))),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [

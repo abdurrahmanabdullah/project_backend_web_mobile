@@ -1,17 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:get/get.dart';
+import 'package:flutter/foundation.dart';
 
-import 'package:flutterbase/app.dart';
-import 'package:flutterbase/core/di/injection_container.dart';
-import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart';
-import 'package:flutterbase/theme/bloc/theme_controller.dart';
+import 'package:flutterbase/flavor/app_config.dart';
+import 'package:flutterbase/flavor/start_app.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: ".env");
-  initDependencies();
-  Get.put(AuthController(), permanent: true);
-  Get.put(ThemeController(), permanent: true);
-  runApp(const MyApp());
-}
+/// Used when no entry point is named: `flutter run` starts dev,
+/// a release build is prod.
+void main() => startApp(kReleaseMode ? Flavor.prod : Flavor.dev);

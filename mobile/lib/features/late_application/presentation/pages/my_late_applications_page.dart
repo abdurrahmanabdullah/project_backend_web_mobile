@@ -13,7 +13,8 @@ class UserMyLateApplicationsPage extends StatefulWidget {
       _UserMyLateApplicationsScreenState();
 }
 
-class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPage> {
+class _UserMyLateApplicationsScreenState
+    extends State<UserMyLateApplicationsPage> {
   late final UserLateApplicationController controller;
 
   @override
@@ -219,8 +220,7 @@ class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPag
                           SizedBox(
                             height: 48, // Match search field height
                             child: ElevatedButton.icon(
-                              onPressed: () =>
-                                  Get.toNamed('/admin/myApplications/create'),
+                              onPressed: () => Get.toNamed('/user/apply-late'),
                               icon: const Icon(Icons.add),
                               label: const Text('Create New'),
                               style: ElevatedButton.styleFrom(
@@ -258,8 +258,6 @@ class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPag
                                             constraints: BoxConstraints(
                                               minWidth: constraints
                                                   .maxWidth, // Full width on large screens
-                                              maxWidth: constraints
-                                                  .maxWidth, // Prevents overflow issues on small screens
                                             ),
                                             child: SingleChildScrollView(
                                               scrollDirection: Axis
@@ -281,7 +279,7 @@ class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPag
                                                               color: Colors
                                                                   .white))),
                                                   DataColumn(
-                                                      label: Text('Status Id',
+                                                      label: Text('Status',
                                                           style: TextStyle(
                                                               color: Colors
                                                                   .white))),
@@ -330,12 +328,12 @@ class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPag
                                                                       .ellipsis,
                                                             )),
                                                             DataCell(Text(
-                                                              (item?.statusId?.toString() ??
+                                                              (item?.status?.name?.toString() ??
                                                                               '')
                                                                           .length >
                                                                       15
-                                                                  ? '${item?.statusId?.toString().substring(0, 15)}...'
-                                                                  : (item?.statusId
+                                                                  ? '${item?.status?.name?.toString().substring(0, 15)}...'
+                                                                  : (item?.status?.name
                                                                           ?.toString() ??
                                                                       ''),
                                                               overflow:
@@ -390,9 +388,8 @@ class _UserMyLateApplicationsScreenState extends State<UserMyLateApplicationsPag
                                                                       color: Colors
                                                                           .red),
                                                                   onPressed: () =>
-                                                                      (
-                                                                          item!
-                                                                              .id),
+                                                                      (item!
+                                                                          .id),
                                                                 ),
                                                               ],
                                                             )),

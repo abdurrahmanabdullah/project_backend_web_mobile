@@ -1,6 +1,4 @@
-node_modules
-.next
+.env
 .git
-.env*
-tests
-*.md
+vendor
+storage/logs/*.log

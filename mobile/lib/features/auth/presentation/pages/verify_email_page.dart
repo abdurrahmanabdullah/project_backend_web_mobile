@@ -6,9 +6,10 @@ import 'package:flutterbase/core/di/injection_container.dart';
 import 'package:flutterbase/features/auth/domain/usecases/verify_email_usecase.dart';
 
 class VerifyEmailPage extends StatefulWidget {
+  final String id;
   final String token;
 
-  const VerifyEmailPage({super.key, required this.token});
+  const VerifyEmailPage({super.key, required this.id, required this.token});
 
   @override
   State<VerifyEmailPage> createState() => _VerifyEmailScreenState();
@@ -28,7 +29,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailPage> {
   Future<void> _verifyEmail() async {
     try {
       final verifyEmailUseCase = sl<VerifyEmailUseCase>();
-      (await verifyEmailUseCase(widget.token)).getOrThrow();
+      (await verifyEmailUseCase(widget.id, widget.token)).getOrThrow();
       setState(() {
         _isLoading = false;
         _message = 'Email verified successfully!';

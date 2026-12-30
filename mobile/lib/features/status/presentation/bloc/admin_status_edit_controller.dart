@@ -26,7 +26,6 @@ class AdminStatusEditController extends GetxController {
 
       status.value = Status.fromJson(result);
       nameController.text = status.value?.name ?? '';
-      nameController.clear();
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

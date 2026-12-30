@@ -10,9 +10,9 @@ abstract interface class AuthRepository {
   Future<Either<FailureModel, void>> forgotPassword(String email);
 
   Future<Either<FailureModel, void>> resetPassword(
-      String token, String password);
+      String token, String email, String password);
 
-  Future<Either<FailureModel, void>> verifyEmail(String token);
+  Future<Either<FailureModel, void>> verifyEmail(String id, String token);
 
   Future<Either<FailureModel, void>> logout();
 

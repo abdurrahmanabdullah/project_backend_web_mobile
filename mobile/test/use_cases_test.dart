@@ -173,7 +173,7 @@ void main() {
       'PUT admin/holidays/edit/7',
       () => sl<UpdateHolidayUseCase>()('u1', '7', {'k': 'v'})
     ),
-    ('GET admin/statuses', () => sl<GetStatusesUseCase>()('u1', {'k': 'v'})),
+    ('GET admin/statuses?k=v', () => sl<GetStatusesUseCase>()('u1', {'k': 'v'})),
     ('DELETE admin/statuses/7', () => sl<DeleteStatusUseCase>()('u1', '7')),
     (
       'POST admin/statuses/create',
@@ -185,7 +185,7 @@ void main() {
       () => sl<UpdateStatusUseCase>()('u1', '7', {'k': 'v'})
     ),
     (
-      'GET admin/work-schedules',
+      'GET admin/work-schedules?k=v',
       () => sl<GetWorkSchedulesUseCase>()('u1', {'k': 'v'})
     ),
     (
@@ -230,13 +230,13 @@ void main() {
     ),
     ('GET admin/users?k=v', () => sl<GetUsersUseCase>()('u1', {'k': 'v'})),
     ('DELETE admin/users/7', () => sl<DeleteUserUseCase>()('u1', '7')),
-    ('GET user/attendances', () => sl<GetMyAttendancesUseCase>()({'k': 'v'})),
+    ('GET user/attendances?k=v', () => sl<GetMyAttendancesUseCase>()({'k': 'v'})),
     (
-      'GET user/late-applications',
+      'GET user/late-applications?k=v',
       () => sl<GetMyLateApplicationsUseCase>()({'k': 'v'})
     ),
     (
-      'GET user/notifications',
+      'GET user/notifications?k=v',
       () => sl<GetMyNotificationsUseCase>()({'k': 'v'})
     ),
     ('POST user/apply-late', () => sl<ApplyLateUseCase>()({'k': 'v'})),
@@ -247,8 +247,8 @@ void main() {
     ('GET admin/settings', () => sl<GetSettingsUseCase>()('u1')),
     ('POST admin/settings', () => sl<SaveSettingsUseCase>()('u1', {'k': 'v'})),
     ('POST auth/forgot-password', () => sl<ForgotPasswordUseCase>()('a@b.c')),
-    ('POST auth/reset-password', () => sl<ResetPasswordUseCase>()('t', 'p')),
-    ('GET auth/verify-email/t', () => sl<VerifyEmailUseCase>()('t')),
+    ('POST auth/reset-password', () => sl<ResetPasswordUseCase>()('t', 'a@b.c', 'p')),
+    ('POST auth/verify-email', () => sl<VerifyEmailUseCase>()('u1', 't')),
     ('POST auth/register', () => sl<RegisterUseCase>()('n', 'a@b.c', 'p')),
   ];
 
@@ -269,6 +269,18 @@ void main() {
     });
   }
 
+  test('a list keeps the total number of records for the page buttons', () async {
+    response = http.Response('[{"id": "1"}]', 200, headers: {
+      'x-total-count': '12',
+    });
+
+    final result = await run(
+        () => sl<GetDepartmentsUseCase>()('u1', {'search': 'a b', 'page': ''}));
+
+    expect(result.getOrThrow()['total'], 12);
+    expect(requests.single.url.query, 'search=a+b');
+  });
+
   test('login stores the session, logout clears it', () async {
     FlutterSecureStorage.setMockInitialValues({});
     response = http.Response(
@@ -287,6 +299,14 @@ void main() {
 
     await sl<LogoutUseCase>()();
     expect((await sl<GetTokenUseCase>()()).getOrThrow(), isNull);
+  });
+
+  test('an answer that is not JSON gives a readable error', () async {
+    response = http.Response('<html>', 502);
+
+    final result = await run(() => sl<GetProfileUseCase>()());
+
+    expect(result.getOrThrow, throwsA(predicate((e) => '$e'.contains('502'))));
   });
 
   test('a server error surfaces as its plain message', () async {

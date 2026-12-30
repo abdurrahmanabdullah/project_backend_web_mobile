@@ -21,15 +21,17 @@ class AuthRemoteDataSource extends BaseRemoteDataSource {
     await post(ApiEndpoint.authForgotPassword, {'email': email});
   }
 
-  Future<void> resetPassword(String token, String password) async {
+  Future<void> resetPassword(
+      String token, String email, String password) async {
     await post(ApiEndpoint.authResetPassword, {
       'token': token,
+      'email': email,
       'password': password,
     });
   }
 
-  Future<void> verifyEmail(String token) async {
-    await get('${ApiEndpoint.authVerifyEmail}/$token');
+  Future<void> verifyEmail(String id, String token) async {
+    await post(ApiEndpoint.authVerifyEmail, {'id': id, 'token': token});
   }
 
   Future<dynamic> getProfile() => get(ApiEndpoint.authProfile);

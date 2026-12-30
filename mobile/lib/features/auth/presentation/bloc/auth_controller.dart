@@ -39,23 +39,16 @@ class AuthController extends GetxController {
   void onInit() {
     super.onInit();
     nameController = TextEditingController();
-    // emailController = TextEditingController(text: 'admin@example.com');
-    // TextEditingController(text: 'johndoe@example.com');
-    emailController = TextEditingController(text: 'admin1@appatonce.com');
-    // ✅ Autofill
-    passwordController = TextEditingController(text: '12345678'); // ✅ Autofill
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
-    checkAuthStatus();
   }
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   nameController = TextEditingController();
-  //   emailController = TextEditingController();
-  //   passwordController = TextEditingController();
-  //   confirmPasswordController = TextEditingController();
-  //   checkAuthStatus();
-  // }
+
+  @override
+  void onReady() {
+    super.onReady();
+    checkAuthStatus(); // Needs the app on screen, because it opens a page
+  }
 
   String get userId => user.value?.id ?? '';
 
@@ -67,6 +60,7 @@ class AuthController extends GetxController {
         user.value = userData;
         userRole.value = userData.role;
         isAuthenticated.value = true;
+        _redirectBasedOnRole();
       } catch (e) {
         await logout();
       }
@@ -85,8 +79,9 @@ class AuthController extends GetxController {
         user.value = userData;
         userRole.value = userData.role;
         isAuthenticated.value = true;
-        Get.snackbar('Success', 'Login successful');
+        passwordController.clear();
         _redirectBasedOnRole();
+        Get.snackbar('Success', 'Login successful');
       } catch (e) {
         Get.snackbar('Error', e.toString());
       } finally {
@@ -110,27 +105,33 @@ class AuthController extends GetxController {
     isAuthenticated.value = false;
     userRole.value = '';
     user.value = null;
-    Get.offAllNamed('/login');
+    // Opening it twice would show two forms with the same key
+    if (Get.currentRoute != '/login') Get.offAllNamed('/login');
   }
+
+  /// Back to the login page. Get.back() only closes a message, if one is open.
+  void _closePage() => Get.key.currentState?.pop();
 
   Future<void> register() async {
     if (registerFormKey.currentState?.validate() ?? false) {
-      //try {
-      isLoading.value = true;
-      final message = (await _registerUseCase(
-        nameController.text,
-        emailController.text,
-        passwordController.text,
-      ))
-          .getOrThrow();
-      print(message);
-      Get.snackbar('Error', message.toString());
-      Get.back();
-      // } catch (e) {
-      //   Get.snackbar('Error', e.toString());
-      // } finally {
-      //   isLoading.value = false;
-      // }
+      try {
+        isLoading.value = true;
+        final message = (await _registerUseCase(
+          nameController.text,
+          emailController.text,
+          passwordController.text,
+        ))
+            .getOrThrow();
+        nameController.clear();
+        passwordController.clear();
+        confirmPasswordController.clear();
+        _closePage();
+        Get.snackbar('Success', message);
+      } catch (e) {
+        Get.snackbar('Error', e.toString());
+      } finally {
+        isLoading.value = false;
+      }
     }
   }
 
@@ -139,12 +140,12 @@ class AuthController extends GetxController {
       try {
         isLoading.value = true;
         (await _forgotPasswordUseCase(emailController.text)).getOrThrow();
+        _closePage();
         Get.snackbar(
           'Success',
           'Password reset instructions have been sent to your email',
           duration: const Duration(seconds: 5),
         );
-        Get.back();
       } catch (e) {
         Get.snackbar('Error', e.toString());
       } finally {
@@ -154,18 +155,18 @@ class AuthController extends GetxController {
   }
 
   // Add reset password method
-  Future<void> resetPassword(String token) async {
+  Future<void> resetPassword(String token, String email) async {
     if (resetPasswordFormKey.currentState?.validate() ?? false) {
       try {
         isLoading.value = true;
-        (await _resetPasswordUseCase(token, passwordController.text))
+        (await _resetPasswordUseCase(token, email, passwordController.text))
             .getOrThrow();
+        Get.offAllNamed('/login');
         Get.snackbar(
           'Success',
           'Password has been reset successfully',
           duration: const Duration(seconds: 5),
         );
-        Get.offAllNamed('/login');
       } catch (e) {
         Get.snackbar('Error', e.toString());
       } finally {

@@ -177,7 +177,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
                                       height: 48,
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
-                                            '/admin/workSchedules/create'),
+                                            '/admin/work-schedules/create'),
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 16,
@@ -337,7 +337,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
                                       height: 40,
                                       child: InkWell(
                                         onTap: () => Get.toNamed(
-                                            '/admin/workSchedules/create'),
+                                            '/admin/work-schedules/create'),
                                         child: Container(
                                           decoration: BoxDecoration(
                                             gradient: const LinearGradient(
@@ -924,7 +924,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
                                                                 ),
                                                                 onPressed: () =>
                                                                     Get.toNamed(
-                                                                        '/admin/workSchedules/edit/${item.id}'),
+                                                                        '/admin/work-schedules/edit/${item.id}'),
                                                               ),
                                                               IconButton(
                                                                 icon: Container(
@@ -981,13 +981,13 @@ class AdminWorkSchedulesPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Obx(() => Text(
+                                Expanded(child: Obx(() => Text(
                                       controller.getPaginationText(),
                                       style: TextStyle(
                                         color: textColor,
                                         fontSize: 14,
                                       ),
-                                    )),
+                                    ))),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -1289,7 +1289,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                       height: 48,
 //                                       child: InkWell(
 //                                         onTap: () => Get.toNamed(
-//                                             '/admin/workSchedules/create'),
+//                                             '/admin/work-schedules/create'),
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
 //                                             gradient: const LinearGradient(
@@ -1449,7 +1449,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                       height: 52,
 //                                       child: InkWell(
 //                                         onTap: () => Get.toNamed(
-//                                             '/admin/workSchedules/create'),
+//                                             '/admin/work-schedules/create'),
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
 //                                             gradient: const LinearGradient(
@@ -1902,7 +1902,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                                         ),
 //                                                         onPressed: () =>
 //                                                             Get.toNamed(
-//                                                                 '/admin/workSchedules/edit/${item.id}'),
+//                                                                 '/admin/work-schedules/edit/${item.id}'),
 //                                                       ),
 //                                                       IconButton(
 //                                                         icon: Container(
@@ -2265,7 +2265,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                       height: 48,
 //                                       child: InkWell(
 //                                         onTap: () => Get.toNamed(
-//                                             '/admin/workSchedules/create'),
+//                                             '/admin/work-schedules/create'),
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
 //                                             gradient: const LinearGradient(
@@ -2421,7 +2421,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                       height: 52,
 //                                       child: InkWell(
 //                                         onTap: () => Get.toNamed(
-//                                             '/admin/workSchedules/create'),
+//                                             '/admin/work-schedules/create'),
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
 //                                             gradient: const LinearGradient(
@@ -2837,7 +2837,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                                                       ),
 //                                                                       onPressed:
 //                                                                           () =>
-//                                                                               Get.toNamed('/admin/workSchedules/edit/${item.id}'),
+//                                                                               Get.toNamed('/admin/work-schedules/edit/${item.id}'),
 //                                                                     ),
 //                                                                     IconButton(
 //                                                                       icon:
@@ -3254,7 +3254,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                             height: 48, // Match search field height
 //                             child: ElevatedButton.icon(
 //                               onPressed: () =>
-//                                   Get.toNamed('/admin/workSchedules/create'),
+//                                   Get.toNamed('/admin/work-schedules/create'),
 //                               icon: const Icon(Icons.add),
 //                               label: const Text('Create New'),
 //                               style: ElevatedButton.styleFrom(
@@ -3394,7 +3394,7 @@ class AdminWorkSchedulesPage extends StatelessWidget {
 //                                                                               Colors.green),
 //                                                                       onPressed:
 //                                                                           () =>
-//                                                                               Get.toNamed('/admin/workSchedules/edit/${item.id}'),
+//                                                                               Get.toNamed('/admin/work-schedules/edit/${item.id}'),
 //                                                                     ),
 //                                                                     // IconButton(
 //                                                                     //   icon: const Icon(

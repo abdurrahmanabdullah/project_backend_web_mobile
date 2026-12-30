@@ -3,7 +3,7 @@ import 'package:flutterbase/core/network/endpoints/api_endpoint.dart';
 
 class AdminStatusRemoteDataSource extends BaseRemoteDataSource {
   Future<dynamic> index(String userId, Map<String, dynamic> params) async {
-    final result = await get(ApiEndpoint.adminStatuses);
+    final result = await get(ApiEndpoint.adminStatuses, params: params);
     return result;
   }
 

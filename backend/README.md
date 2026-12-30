@@ -1,75 +1,34 @@
-# time - Backend API
+# Backend: Laravel REST API
 
-## Installation & Setup
+Laravel 13, PHP 8.3 or newer, MySQL 8. The structure is explained in [analyze project.md](analyze%20project.md).
 
-1. Install dependencies
+## Setup
 
-```bash
-npm install
-```
-
-2. Configure environment variables (copy from .env.example)
-
-```bash
-cp .env.example .env
-```
-
-3. Run migrations
+1. Create an empty MySQL database called `first_db`.
+2. Run `composer install`.
+3. Copy `.env.example` to `.env` and set `DB_USERNAME` and `DB_PASSWORD`.
+4. Run:
 
 ```bash
-npm run migration:run
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
 ```
 
-4. Start development server
+The API runs at http://localhost:3500/api and its documentation at http://localhost:3500/api/docs.
+The first account that registers becomes the admin.
 
-```bash
-npm run start:dev
-```
+## Commands
 
-API will be available at http://localhost:3000
+| Command | What it does |
+|---|---|
+| `php artisan serve` | Start the API |
+| `php artisan migrate` | Apply new database changes |
+| `php artisan make:migration create_x_table` | Start a new database change |
+| `php artisan test` | Run the tests on a temporary in-memory database |
+| `vendor/bin/pint` | Format the code |
 
-## Database Commands
+## Production
 
-- `npm run migration:generate` - Generate new migration from schema changes
-- `npm run migration:create` - Create new empty migration
-- `npm run migration:run` - Run pending migrations
-- `npm run migration:revert` - Revert last migration
-- `npm run schema:sync` - Sync database schema (⚠️ use only in development)
-
-## Server Commands
-
-- `npm run start:dev` - Start development server with hot reload
-- `npm run start:debug` - Start server in debug mode
-- `npm run start:prod` - Start production server
-- `npm run build` - Build application
-- `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
-
-## Testing Commands
-
-- `npm run test` - Run unit tests
-- `npm run test:watch` - Run tests in watch mode
-- `npm run test:cov` - Generate test coverage report
-- `npm run test:e2e` - Run end-to-end tests
-
-## Production Deployment
-
-1. Build the application:
-
-```bash
-npm run build
-```
-
-2. Set production environment variables
-
-3. Run migrations:
-
-```bash
-NODE_ENV=production npm run migration:run
-```
-
-4. Start the server:
-
-```bash
-npm run start:prod
-```
+Set `APP_ENV=production` and `APP_DEBUG=false`. New accounts then have to confirm their email, and the API
+documentation is closed. Run `php artisan schedule:run` every minute to clean up expired login tokens.

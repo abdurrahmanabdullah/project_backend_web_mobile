@@ -23,20 +23,24 @@ class AdminSettingsController extends GetxController {
   final contactEmailController = TextEditingController();
   final contactPhoneController = TextEditingController();
 
+  /// The API keeps one row of settings. Fills the form with it.
+  void _show(Setting setting) {
+    settings.value = [setting];
+    siteNameController.text = setting.siteName;
+    siteDescriptionController.text = setting.siteDescription ?? '';
+    siteLogoController.text = setting.siteLogo ?? '';
+    siteFaviconController.text = setting.siteFavicon ?? '';
+    contactEmailController.text = setting.contactEmail ?? '';
+    contactPhoneController.text = setting.contactPhone ?? '';
+  }
+
   Future<void> index() async {
     try {
       isLoading.value = true;
       final result =
           (await _getSettingsUseCase(authController.userId)).getOrThrow();
 
-      settings.value =
-          (result as List).map((e) => Setting.fromJson(e)).toList();
-      siteNameController.clear();
-      siteDescriptionController.clear();
-      siteLogoController.clear();
-      siteFaviconController.clear();
-      contactEmailController.clear();
-      contactPhoneController.clear();
+      _show(Setting.fromJson(result));
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {
@@ -59,15 +63,8 @@ class AdminSettingsController extends GetxController {
       final result = (await _saveSettingsUseCase(authController.userId, params))
           .getOrThrow();
 
-      settings.value =
-          (result as List).map((e) => Setting.fromJson(e)).toList();
-      siteNameController.clear();
-      siteDescriptionController.clear();
-      siteLogoController.clear();
-      siteFaviconController.clear();
-      contactEmailController.clear();
-      contactPhoneController.clear();
-      Get.offAllNamed('/admin/settings');
+      _show(Setting.fromJson(result));
+      Get.snackbar('Success', 'Settings saved');
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

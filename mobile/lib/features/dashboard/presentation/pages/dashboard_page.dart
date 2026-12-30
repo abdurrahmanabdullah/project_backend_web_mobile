@@ -4,6 +4,7 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 import 'package:flutterbase/core/common/widgets/layout/app_layout.dart';
+import 'package:flutterbase/features/dashboard/domain/entities/dashboard_stats.dart';
 import 'package:flutterbase/features/dashboard/presentation/bloc/dashboard_controller.dart';
 
 class AdminDashboardPage extends StatelessWidget {
@@ -21,583 +22,537 @@ class AdminDashboardPage extends StatelessWidget {
 
     controller.index();
 
-    return 
-    
-    AppLayout(
+    return AppLayout(
       isAdmin: true,
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
-                vertical: 10,
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  bool isWideScreen = constraints.maxWidth > 800;
+      child: Obx(() {
+        final stats = controller.stats.value;
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.of(context).size.width > 800 ? 20 : 20,
+                  vertical: 10,
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    bool isWideScreen = constraints.maxWidth > 800;
 
-                  return isWideScreen
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Stats Cards
-                            Expanded(
-                              flex: 4,
-                              child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'ToTAL EMPLOYEES',
-                                          value: '1',
-                                          icon: Icons.groups,
-                                          color: Colors.green,
-                                          // percentage: 'Pending',
-                                          // percentageText: 'Approval needed',
-                                          // percentageColor: Colors.orange,
+                    return isWideScreen
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Stats Cards
+                              Expanded(
+                                flex: 4,
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'TOTAL EMPLOYEES',
+                                            value: '${stats.employees}',
+                                            icon: Icons.groups,
+                                            color: Colors.green,
+                                            // percentage: 'Pending',
+                                            // percentageText: 'Approval needed',
+                                            // percentageColor: Colors.orange,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 16),
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'TOTAL APPLICATIONS',
-                                          value: '10',
-                                          icon: Icons.description,
-                                          color: Colors.blue,
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'TOTAL APPLICATIONS',
+                                            value: '${stats.applications}',
+                                            icon: Icons.description,
+                                            color: Colors.blue,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'Cancelled Applications',
-                                          value: '2',
-                                          icon: Icons.cancel,
-                                          color:
-                                              Colors.grey, // Matches slate-500
+                                      ],
+                                    ),
+                                    const SizedBox(height: 20),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'Cancelled Applications',
+                                            value: '${stats.cancelled}',
+                                            icon: Icons.cancel,
+                                            color: Colors
+                                                .grey, // Matches slate-500
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 16),
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'PRESENT RATE',
-                                          value: '50%',
-                                          icon: Icons.bar_chart,
-                                          color: Colors.green,
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'PRESENT RATE',
+                                            value: '${stats.presentRate}%',
+                                            icon: Icons.bar_chart,
+                                            color: Colors.green,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'PENDING APPLICATIONS',
-                                          value: '2',
-                                          icon: Icons.pending_actions,
-                                          color: Colors.orange,
-                                          // percentage: 'Pending',
-                                          // percentageText: 'Approval needed',
-                                          // percentageColor: Colors.orange,
+                                      ],
+                                    ),
+                                    const SizedBox(height: 20),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'PENDING APPLICATIONS',
+                                            value: '${stats.pending}',
+                                            icon: Icons.pending_actions,
+                                            color: Colors.orange,
+                                            // percentage: 'Pending',
+                                            // percentageText: 'Approval needed',
+                                            // percentageColor: Colors.orange,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 16),
-                                      Expanded(
-                                        child: _buildStatCard(
-                                          context: context,
-                                          isDark: isDark,
-                                          title: 'REJECTED APPLICATIONS',
-                                          value: '1',
-                                          icon: Icons.highlight_off,
-                                          color: Colors.purple,
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: _buildStatCard(
+                                            context: context,
+                                            isDark: isDark,
+                                            title: 'REJECTED APPLICATIONS',
+                                            value: '${stats.rejected}',
+                                            icon: Icons.highlight_off,
+                                            color: Colors.purple,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            const SizedBox(width: 16),
-
-                            // Attendance Circular Chart
-                            Expanded(
-                              flex: 2,
-                              child: _buildAttendanceCard(context, isDark),
-                            ),
-                          ],
-                        )
-                      : Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.center, // Center horizontally
-                          children: [
-                            SizedBox(
-                              width: double.infinity,
-                              child: _buildStatCard(
-                                context: context,
-                                isDark: isDark,
-                                title: 'TOTAL ATTENDANCES',
-                                value: '4',
-                                icon: Icons.check_circle,
-                                color: Colors.blue,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            SizedBox(
-                              width: double.infinity,
-                              child: _buildStatCard(
-                                context: context,
-                                isDark: isDark,
-                                title: 'PRESENT RATE',
-                                value: '50%',
-                                icon: Icons.bar_chart,
-                                color: Colors.green,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            SizedBox(
-                              width: double.infinity,
-                              child: _buildStatCard(
-                                context: context,
-                                isDark: isDark,
-                                title: 'PENDING APPLICATIONS',
-                                value: '1',
-                                icon: Icons.pending_actions,
-                                color: Colors.orange,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            SizedBox(
-                              width: double.infinity,
-                              child: _buildStatCard(
-                                context: context,
-                                isDark: isDark,
-                                title: 'REJECTED APPLICATIONS',
-                                value: '1',
-                                icon: Icons.highlight_off,
-                                color: Colors.purple,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-
-                            SizedBox(
-                              width: double.infinity,
-                              child: _buildStatCard(
-                                context: context,
-                                isDark: isDark,
-                                title: 'Cancelled Applications',
-                                value: '2',
-                                icon: Icons.cancel,
-                                color: Colors.grey, // Matches slate-500
-                              ),
-                            ),
-
-                            // Attendance Chart under cards
-                            _buildAttendanceCard(context, isDark),
-                          ],
-                        );
-                },
-              ),
-            ),
-
-          
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Header with background color
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF0C1C30)
-                          : const Color(0xFFEEFAFF),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12),
-                      ),
-                    ),
-                    child: Text(
-                      'Recent Applications',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white : Colors.black,
-                      ),
-                    ),
-                  ),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final screenWidth = constraints.maxWidth;
-                      final availableWidth = screenWidth - 120;
-
-                      return Container(
-                        width: double.infinity,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minWidth: screenWidth,
-                            ),
-                            child: Theme(
-                              data: Theme.of(context).copyWith(
-                                dataTableTheme: DataTableThemeData(
-                                  headingRowColor: MaterialStateProperty.all(
-                                    isDark
-                                        ? const Color(0xFF374151)
-                                        : Colors.grey[200]!,
-                                  ),
-                                  headingTextStyle: TextStyle(
-                                    color: isDark ? Colors.white : Colors.black,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13,
-                                  ),
-                                  dataRowColor:
-                                      MaterialStateProperty.resolveWith<Color?>(
-                                    (Set<MaterialState> states) {
-                                      if (states
-                                          .contains(MaterialState.hovered)) {
-                                        return hoverColor;
-                                      }
-                                      return isDark
-                                          ? const Color(0xFF0D1C30)
-                                          : Colors.white;
-                                    },
-                                  ),
-                                  dataTextStyle: TextStyle(
-                                    color: textColor,
-                                  ),
+                                      ],
+                                    ),
+                                  ],
                                 ),
                               ),
-                              child: ClipRRect(
-                                borderRadius: const BorderRadius.only(
-                                  bottomLeft: Radius.circular(12),
-                                  bottomRight: Radius.circular(12),
+
+                              const SizedBox(width: 16),
+
+                              // Attendance Circular Chart
+                              Expanded(
+                                flex: 2,
+                                child: _buildAttendanceCard(
+                                    context, isDark, stats),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment
+                                .center, // Center horizontally
+                            children: [
+                              SizedBox(
+                                width: double.infinity,
+                                child: _buildStatCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  title: 'TOTAL ATTENDANCES',
+                                  value: '${stats.attendances}',
+                                  icon: Icons.check_circle,
+                                  color: Colors.blue,
                                 ),
-                                child: Theme(
-                                  data: Theme.of(context).copyWith(
-                                    dataTableTheme: DataTableThemeData(
-                                      headingRowColor: MaterialStateProperty
-                                          .resolveWith<Color?>(
-                                        (Set<MaterialState> states) {
-                                          return isDark
-                                              ? const Color(0xFF374151)
-                                              : const Color(0xFF1D4ED8);
-                                        },
-                                      ),
-                                      headingTextStyle: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 13,
-                                      ),
-                                      dataRowColor: MaterialStateProperty
-                                          .resolveWith<Color?>(
-                                        (Set<MaterialState> states) {
-                                          if (states.contains(
-                                              MaterialState.hovered)) {
-                                            return hoverColor;
-                                          }
-                                          return isDark
-                                              ? const Color(0xFF0D1C30)
-                                              : Colors.white;
-                                        },
-                                      ),
-                                      dataTextStyle: TextStyle(
-                                        color: textColor,
-                                      ),
-                                      dividerThickness: 0,
-                                      dataRowMinHeight: 64,
-                                      dataRowMaxHeight: 72,
+                              ),
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                width: double.infinity,
+                                child: _buildStatCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  title: 'PRESENT RATE',
+                                  value: '${stats.presentRate}%',
+                                  icon: Icons.bar_chart,
+                                  color: Colors.green,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                width: double.infinity,
+                                child: _buildStatCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  title: 'PENDING APPLICATIONS',
+                                  value: '${stats.pending}',
+                                  icon: Icons.pending_actions,
+                                  color: Colors.orange,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                width: double.infinity,
+                                child: _buildStatCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  title: 'REJECTED APPLICATIONS',
+                                  value: '${stats.rejected}',
+                                  icon: Icons.highlight_off,
+                                  color: Colors.purple,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+
+                              SizedBox(
+                                width: double.infinity,
+                                child: _buildStatCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  title: 'Cancelled Applications',
+                                  value: '${stats.cancelled}',
+                                  icon: Icons.cancel,
+                                  color: Colors.grey, // Matches slate-500
+                                ),
+                              ),
+
+                              // Attendance Chart under cards
+                              _buildAttendanceCard(context, isDark, stats),
+                            ],
+                          );
+                  },
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Header with background color
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF0C1C30)
+                            : const Color(0xFFEEFAFF),
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(12),
+                          topRight: Radius.circular(12),
+                        ),
+                      ),
+                      child: Text(
+                        'Recent Applications',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          color: isDark ? Colors.white : Colors.black,
+                        ),
+                      ),
+                    ),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final screenWidth = constraints.maxWidth;
+                        final availableWidth = screenWidth - 120;
+
+                        return Container(
+                          width: double.infinity,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minWidth: screenWidth,
+                              ),
+                              child: Theme(
+                                data: Theme.of(context).copyWith(
+                                  dataTableTheme: DataTableThemeData(
+                                    headingRowColor: MaterialStateProperty.all(
+                                      isDark
+                                          ? const Color(0xFF374151)
+                                          : Colors.grey[200]!,
+                                    ),
+                                    headingTextStyle: TextStyle(
+                                      color:
+                                          isDark ? Colors.white : Colors.black,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                    dataRowColor: MaterialStateProperty
+                                        .resolveWith<Color?>(
+                                      (Set<MaterialState> states) {
+                                        if (states
+                                            .contains(MaterialState.hovered)) {
+                                          return hoverColor;
+                                        }
+                                        return isDark
+                                            ? const Color(0xFF0D1C30)
+                                            : Colors.white;
+                                      },
+                                    ),
+                                    dataTextStyle: TextStyle(
+                                      color: textColor,
                                     ),
                                   ),
-                                  child: DataTable(
-                                    showCheckboxColumn: false,
-                                    columnSpacing: 0,
-                                    horizontalMargin: 0,
-                                    columns: [
-                                      DataColumn(
-                                        label: Container(
-                                          width: 120,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 16),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.date_range_outlined,
-                                                size: 16,
-                                                color: Colors.white,
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Text(
-                                                'DATE',
-                                                style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontWeight:
-                                                        FontWeight.normal),
-                                              )
-                                            ],
-                                          ),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: const BorderRadius.only(
+                                    bottomLeft: Radius.circular(12),
+                                    bottomRight: Radius.circular(12),
+                                  ),
+                                  child: Theme(
+                                    data: Theme.of(context).copyWith(
+                                      dataTableTheme: DataTableThemeData(
+                                        headingRowColor: MaterialStateProperty
+                                            .resolveWith<Color?>(
+                                          (Set<MaterialState> states) {
+                                            return isDark
+                                                ? const Color(0xFF374151)
+                                                : const Color(0xFF1D4ED8);
+                                          },
                                         ),
+                                        headingTextStyle: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 13,
+                                        ),
+                                        dataRowColor: MaterialStateProperty
+                                            .resolveWith<Color?>(
+                                          (Set<MaterialState> states) {
+                                            if (states.contains(
+                                                MaterialState.hovered)) {
+                                              return hoverColor;
+                                            }
+                                            return isDark
+                                                ? const Color(0xFF0D1C30)
+                                                : Colors.white;
+                                          },
+                                        ),
+                                        dataTextStyle: TextStyle(
+                                          color: textColor,
+                                        ),
+                                        dividerThickness: 0,
+                                        dataRowMinHeight: 64,
+                                        dataRowMaxHeight: 72,
                                       ),
-                                      DataColumn(
-                                        label: Container(
-                                          width: 200,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 16),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.receipt,
-                                                size: 16,
-                                                color: Colors.white,
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Text('REASON',
+                                    ),
+                                    child: DataTable(
+                                      showCheckboxColumn: false,
+                                      columnSpacing: 0,
+                                      horizontalMargin: 0,
+                                      columns: [
+                                        DataColumn(
+                                          label: Container(
+                                            width: 120,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 16),
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.date_range_outlined,
+                                                  size: 16,
+                                                  color: Colors.white,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text(
+                                                  'DATE',
                                                   style: TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
-                                                          FontWeight.normal)),
-                                            ],
+                                                          FontWeight.normal),
+                                                )
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      DataColumn(
-                                        label: Container(
-                                          width: 150,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 16),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.info_outline,
-                                                size: 16,
-                                                color: Colors.white,
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Text('STATUS',
-                                                  style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.normal)),
-                                            ],
+                                        DataColumn(
+                                          label: Container(
+                                            width: 200,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 16),
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.receipt,
+                                                  size: 16,
+                                                  color: Colors.white,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text('REASON',
+                                                    style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.normal)),
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      DataColumn(
-                                        label: Container(
-                                          width: 120,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 16),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.settings_outlined,
-                                                size: 16,
-                                                color: Colors.white,
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Text('ACTIONS',
-                                                  style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.normal)),
-                                            ],
+                                        DataColumn(
+                                          label: Container(
+                                            width: 150,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 16),
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.info_outline,
+                                                  size: 16,
+                                                  color: Colors.white,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text('STATUS',
+                                                    style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.normal)),
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                    rows: [
-                                      // Row 1
-                                      _buildDataRow(
-                                        isDark: isDark,
-                                        date: '2023-06-15',
-                                        reason: 'Doctor appointment',
-                                        status: 'Approved',
-                                      ),
-                                      // Row 2
-                                      _buildDataRow(
-                                        isDark: isDark,
-                                        date: '2023-06-16',
-                                        reason: 'Family emergency',
-                                        status: 'Pending',
-                                      ),
-                                      // Row 3
-                                      _buildDataRow(
-                                        isDark: isDark,
-                                        date: '2023-06-17',
-                                        reason: 'Personal leave',
-                                        status: 'Approved',
-                                      ),
-                                      // Row 4
-                                      _buildDataRow(
-                                        isDark: isDark,
-                                        date: '2023-06-18',
-                                        reason: 'Vacation',
-                                        status: 'Rejected',
-                                      ),
-                                      // Row 5
-                                      _buildDataRow(
-                                        isDark: isDark,
-                                        date: '2023-06-19',
-                                        reason: 'Sick leave',
-                                        status: 'Cancelled',
-                                      ),
-                                    ],
+                                      ],
+                                      rows: [
+                                        for (final application
+                                            in stats.recentApplications)
+                                          _buildDataRow(
+                                            isDark: isDark,
+                                            date: application.date,
+                                            reason: application.reason,
+                                            status:
+                                                application.status?.name ?? '',
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            // Pending Applications Table
-            // Padding(
-            //     padding: EdgeInsets.symmetric(
-            //       horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
-            //       vertical: 20,
-            //     ),
-            //     child: Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: [
-            //         const Padding(
-            //           padding: EdgeInsets.all(20),
-            //           child: Text(
-            //             'Pending Applications',
-            //             style: TextStyle(
-            //                 fontSize: 18, fontWeight: FontWeight.w500),
-            //           ),
-            //         ),
-            //         Padding(
-            //             padding: const EdgeInsets.all(20.0),
-            //             child: SizedBox(
-            //                 height: 450, // Ensures proper table fit
-            //                 child: Card(
-            //                     margin: const EdgeInsets.all(8),
-            //                     shape: RoundedRectangleBorder(
-            //                         borderRadius: BorderRadius.circular(12)),
-            //                     elevation: 4,
-            //                     child: Padding(
-            //                         padding: const EdgeInsets.all(12.0),
-            //                         child: Obx(() => controller.isLoading.value
-            //                             ? const Center(
-            //                                 child: CircularProgressIndicator())
-            //                             : LayoutBuilder(
-            //                                 builder: (context, constraints) {
-            //                                 return SingleChildScrollView(
-            //                                     scrollDirection:
-            //                                         Axis.horizontal,
-            //                                     child: ConstrainedBox(
-            //                                       constraints: BoxConstraints(
-            //                                         minWidth: constraints
-            //                                             .maxWidth, // Full width on large screens
-            //                                         maxWidth: constraints
-            //                                             .maxWidth, // Prevents overflow issues on small screens
-            //                                       ),
-            //                                       child: SingleChildScrollView(
-            //                                         scrollDirection: Axis
-            //                                             .vertical, // Enables vertical scrolling
+              // Pending Applications Table
+              // Padding(
+              //     padding: EdgeInsets.symmetric(
+              //       horizontal: MediaQuery.of(context).size.width > 800 ? 40 : 20,
+              //       vertical: 20,
+              //     ),
+              //     child: Column(
+              //       crossAxisAlignment: CrossAxisAlignment.start,
+              //       children: [
+              //         const Padding(
+              //           padding: EdgeInsets.all(20),
+              //           child: Text(
+              //             'Pending Applications',
+              //             style: TextStyle(
+              //                 fontSize: 18, fontWeight: FontWeight.w500),
+              //           ),
+              //         ),
+              //         Padding(
+              //             padding: const EdgeInsets.all(20.0),
+              //             child: SizedBox(
+              //                 height: 450, // Ensures proper table fit
+              //                 child: Card(
+              //                     margin: const EdgeInsets.all(8),
+              //                     shape: RoundedRectangleBorder(
+              //                         borderRadius: BorderRadius.circular(12)),
+              //                     elevation: 4,
+              //                     child: Padding(
+              //                         padding: const EdgeInsets.all(12.0),
+              //                         child: Obx(() => controller.isLoading.value
+              //                             ? const Center(
+              //                                 child: CircularProgressIndicator())
+              //                             : LayoutBuilder(
+              //                                 builder: (context, constraints) {
+              //                                 return SingleChildScrollView(
+              //                                     scrollDirection:
+              //                                         Axis.horizontal,
+              //                                     child: ConstrainedBox(
+              //                                       constraints: BoxConstraints(
+              //                                         minWidth: constraints
+              //                                             .maxWidth, // Full width on large screens
+              //                                         maxWidth: constraints
+              //                                             .maxWidth, // Prevents overflow issues on small screens
+              //                                       ),
+              //                                       child: SingleChildScrollView(
+              //                                         scrollDirection: Axis
+              //                                             .vertical, // Enables vertical scrolling
 
-            //                                         child: DataTable(
-            //                                           columnSpacing: 20,
-            //                                           headingRowColor:
-            //                                               MaterialStateProperty
-            //                                                   .all(Colors
-            //                                                       .cyan[700]),
-            //                                           columns: const [
-            //                                             DataColumn(
-            //                                               label: Text(
-            //                                                 'Date',
-            //                                                 style: TextStyle(
-            //                                                     fontWeight:
-            //                                                         FontWeight
-            //                                                             .bold),
-            //                                               ),
-            //                                             ),
-            //                                             DataColumn(
-            //                                               label: Text(
-            //                                                 'Reason',
-            //                                                 style: TextStyle(
-            //                                                     fontWeight:
-            //                                                         FontWeight
-            //                                                             .bold),
-            //                                               ),
-            //                                             ),
-            //                                             DataColumn(
-            //                                               label: Text(
-            //                                                 'Status Id',
-            //                                                 style: TextStyle(
-            //                                                     fontWeight:
-            //                                                         FontWeight
-            //                                                             .bold),
-            //                                               ),
-            //                                             ),
-            //                                             DataColumn(
-            //                                               label: Text(
-            //                                                 'User Id',
-            //                                                 style: TextStyle(
-            //                                                     fontWeight:
-            //                                                         FontWeight
-            //                                                             .bold),
-            //                                               ),
-            //                                             ),
-            //                                           ],
-            //                                           rows: [
-            //                                             for (var item in controller
-            //                                                 .pendingApplications)
-            //                                               DataRow(
-            //                                                 cells: [
-            //                                                   DataCell(
-            //                                                     Text(
-            //                                                         item!.date),
-            //                                                   ),
-            //                                                   DataCell(
-            //                                                     Text(item!
-            //                                                         .reason),
-            //                                                   ),
-            //                                                   DataCell(
-            //                                                     Text(item!
-            //                                                         .statusId),
-            //                                                   ),
-            //                                                   DataCell(
-            //                                                     Text(item!
-            //                                                         .userId),
-            //                                                   ),
-            //                                                 ],
-            //                                               ),
-            //                                           ],
-            //                                         ),
-            //                                       ),
-            //                                     ));
-            //                               }))))))
-            //       ],
-            //     )),
-          ],
-        ),
-      ),
+              //                                         child: DataTable(
+              //                                           columnSpacing: 20,
+              //                                           headingRowColor:
+              //                                               MaterialStateProperty
+              //                                                   .all(Colors
+              //                                                       .cyan[700]),
+              //                                           columns: const [
+              //                                             DataColumn(
+              //                                               label: Text(
+              //                                                 'Date',
+              //                                                 style: TextStyle(
+              //                                                     fontWeight:
+              //                                                         FontWeight
+              //                                                             .bold),
+              //                                               ),
+              //                                             ),
+              //                                             DataColumn(
+              //                                               label: Text(
+              //                                                 'Reason',
+              //                                                 style: TextStyle(
+              //                                                     fontWeight:
+              //                                                         FontWeight
+              //                                                             .bold),
+              //                                               ),
+              //                                             ),
+              //                                             DataColumn(
+              //                                               label: Text(
+              //                                                 'Status Id',
+              //                                                 style: TextStyle(
+              //                                                     fontWeight:
+              //                                                         FontWeight
+              //                                                             .bold),
+              //                                               ),
+              //                                             ),
+              //                                             DataColumn(
+              //                                               label: Text(
+              //                                                 'User Id',
+              //                                                 style: TextStyle(
+              //                                                     fontWeight:
+              //                                                         FontWeight
+              //                                                             .bold),
+              //                                               ),
+              //                                             ),
+              //                                           ],
+              //                                           rows: [
+              //                                             for (var item in controller
+              //                                                 .pendingApplications)
+              //                                               DataRow(
+              //                                                 cells: [
+              //                                                   DataCell(
+              //                                                     Text(
+              //                                                         item!.date),
+              //                                                   ),
+              //                                                   DataCell(
+              //                                                     Text(item!
+              //                                                         .reason),
+              //                                                   ),
+              //                                                   DataCell(
+              //                                                     Text(item!
+              //                                                         .statusId),
+              //                                                   ),
+              //                                                   DataCell(
+              //                                                     Text(item!
+              //                                                         .userId),
+              //                                                   ),
+              //                                                 ],
+              //                                               ),
+              //                                           ],
+              //                                         ),
+              //                                       ),
+              //                                     ));
+              //                               }))))))
+              //       ],
+              //     )),
+            ],
+          ),
+        );
+      }),
     );
   }
 
@@ -708,52 +663,6 @@ class AdminDashboardPage extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                   overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ),
-        ),
-        DataCell(
-          MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16.0),
-              child: SizedBox(
-                width: 120,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      icon: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.indigo[100],
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.edit_outlined,
-                          size: 16,
-                          color: Colors.indigo[600],
-                        ),
-                      ),
-                      onPressed: () {},
-                    ),
-                    IconButton(
-                      icon: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.red[100],
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.delete_outlined,
-                          size: 16,
-                          color: Colors.red[600],
-                        ),
-                      ),
-                      onPressed: () {},
-                    ),
-                  ],
                 ),
               ),
             ),
@@ -961,23 +870,24 @@ class AdminDashboardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildAttendanceCard(BuildContext context, bool isDark) {
+  Widget _buildAttendanceCard(
+      BuildContext context, bool isDark, DashboardStats stats) {
     // Static data
-    final totalApplications = 120;
-    final approvedApplications = 65;
-    final pendingApplications = 30;
-    final rejectedApplications = 15;
-    final cancelledApplications = 10;
+    final totalApplications = stats.applications;
+    final approvedApplications = stats.approved;
+    final pendingApplications = stats.pending;
+    final rejectedApplications = stats.rejected;
+    final cancelledApplications = stats.cancelled;
 
     // Calculate percentages
     final approvedPercent =
-        (approvedApplications / totalApplications * 100).round();
+        DashboardStats.percent(approvedApplications, totalApplications);
     final pendingPercent =
-        (pendingApplications / totalApplications * 100).round();
+        DashboardStats.percent(pendingApplications, totalApplications);
     final rejectedPercent =
-        (rejectedApplications / totalApplications * 100).round();
+        DashboardStats.percent(rejectedApplications, totalApplications);
     final cancelledPercent =
-        (cancelledApplications / totalApplications * 100).round();
+        DashboardStats.percent(cancelledApplications, totalApplications);
 
     return SizedBox(
       height: 400,
@@ -1005,7 +915,7 @@ class AdminDashboardPage extends StatelessWidget {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () => Get.toNamed('/admin/late-applications'),
                     child: Text(
                       'View Stats',
                       style: TextStyle(
@@ -1072,7 +982,7 @@ class AdminDashboardPage extends StatelessWidget {
                     child: CircularPercentIndicator(
                       radius: 60.0,
                       lineWidth: 10.0,
-                      percent: approvedApplications / totalApplications,
+                      percent: approvedPercent / 100,
                       center: Text(
                         '$approvedPercent%',
                         style: TextStyle(
@@ -1218,7 +1128,8 @@ class AdminDashboardPage extends StatelessWidget {
     );
   }
 }
-///--------old code 
+
+///--------old code
 // class AdminDashboardPage extends StatelessWidget {
 //   const AdminDashboardPage({super.key});
 

@@ -4,17 +4,8 @@ import 'package:flutterbase/core/network/endpoints/api_endpoint.dart';
 class AdminDesignationRemoteDataSource extends BaseRemoteDataSource {
   Future<dynamic> index(String userId, Map<String, dynamic> params) async {
     // Build query parameters
-    String queryString = '';
-    if (params.isNotEmpty) {
-      queryString = '?' +
-          params.entries
-              .where((entry) =>
-                  entry.value != null && entry.value.toString().isNotEmpty)
-              .map((entry) => '${entry.key}=${entry.value}')
-              .join('&');
-    }
-
-    final result = await get('${ApiEndpoint.adminDesignations}$queryString');
+    final result = await get(ApiEndpoint.adminDesignations,
+        params: params, withTotal: true);
     return result;
   }
 

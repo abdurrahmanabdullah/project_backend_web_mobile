@@ -23,7 +23,7 @@ class AdminStatusController extends GetxController {
   Future<void> index() async {
     final params = {
       'page': pageController.text,
-      'limit': limitController.text,
+      'limit': '100',
     };
 
     try {

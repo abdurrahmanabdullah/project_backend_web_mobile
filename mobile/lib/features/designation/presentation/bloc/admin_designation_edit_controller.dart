@@ -37,8 +37,6 @@ class AdminDesignationEditController extends GetxController {
 
       nameController.text = designation.value?.name ?? '';
       departmentIdController.text = designation.value?.departmentId ?? '';
-      nameController.clear();
-      departmentIdController.clear();
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

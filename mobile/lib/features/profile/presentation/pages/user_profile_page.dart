@@ -14,22 +14,12 @@ class UserProfilePage extends StatefulWidget {
 
 class _UserProfileScreenState extends State<UserProfilePage> {
   late final UserProfileController controller;
-  bool _isImageSelected = false;
-  String? _imagePath;
 
   @override
   void initState() {
     super.initState();
     controller = Get.put(UserProfileController());
     controller.index();
-  }
-
-  Future<void> _pickImage() async {
-    // Implement image picking logic here
-    setState(() {
-      _isImageSelected = true;
-      _imagePath = 'path_to_selected_image'; // Update with actual path
-    });
   }
 
   @override
@@ -129,69 +119,47 @@ class _UserProfileScreenState extends State<UserProfilePage> {
 
                               // Profile Image Section
                               Center(
-                                child: GestureDetector(
-                                  onTap: _pickImage,
-                                  child: Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      Container(
-                                        width: 100,
-                                        height: 100,
-                                        decoration: BoxDecoration(
-                                          color: inputFillColor,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Container(
+                                      width: 100,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        color: inputFillColor,
+                                        borderRadius: BorderRadius.circular(50),
+                                        border: Border.all(
+                                          color: Colors.grey[300]!,
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Obx(() {
+                                        final person = Icon(
+                                          Icons.person,
+                                          size: 40,
+                                          color: hintColor,
+                                        );
+                                        final image =
+                                            controller.profile.value?.image;
+                                        if (image == null || image.isEmpty) {
+                                          return person;
+                                        }
+                                        return ClipRRect(
                                           borderRadius:
                                               BorderRadius.circular(50),
-                                          border: Border.all(
-                                            color: Colors.grey[300]!,
-                                            width: 1,
+                                          child: Image.network(
+                                            image,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, __, ___) =>
+                                                person,
                                           ),
-                                        ),
-                                        child: _isImageSelected &&
-                                                _imagePath != null
-                                            ? ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(50),
-                                                child: Image.network(
-                                                  _imagePath!,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              )
-                                            : Icon(
-                                                Icons.person,
-                                                size: 40,
-                                                color: hintColor,
-                                              ),
-                                      ),
-                                      Positioned(
-                                        bottom: 0,
-                                        right: 0,
-                                        child: Container(
-                                          padding: const EdgeInsets.all(6),
-                                          decoration: BoxDecoration(
-                                            color: Colors.blue[500],
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: const Icon(
-                                            Icons.camera_alt,
-                                            color: Colors.white,
-                                            size: 16,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                        );
+                                      }),
+                                    ),
+                                  ],
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              Center(
-                                child: Text(
-                                  'Click to upload profile photo',
-                                  style: TextStyle(
-                                    color: secondaryTextColor,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
                               const SizedBox(height: 24),
 
                               // Form Fields - Name and Email in single row
@@ -201,7 +169,7 @@ class _UserProfileScreenState extends State<UserProfilePage> {
                                     child: _buildProfileField(
                                       context: context,
                                       label: 'Name',
-                                      value: 'Jack Dawson',
+                                      controller: controller.nameController,
                                       icon: Icons.person,
                                       iconColor: Colors.red[400]!,
                                     ),
@@ -211,7 +179,7 @@ class _UserProfileScreenState extends State<UserProfilePage> {
                                     child: _buildProfileField(
                                       context: context,
                                       label: 'Email',
-                                      value: 'fire@m.com',
+                                      controller: controller.emailController,
                                       icon: Icons.email,
                                       iconColor: Colors.green[400]!,
                                     ),
@@ -222,9 +190,17 @@ class _UserProfileScreenState extends State<UserProfilePage> {
                               _buildProfileField(
                                 context: context,
                                 label: 'Phone',
-                                value: '2669876135',
+                                controller: controller.phoneController,
                                 icon: Icons.phone,
                                 iconColor: Colors.yellow[600]!,
+                              ),
+                              const SizedBox(height: 16),
+                              _buildProfileField(
+                                context: context,
+                                label: 'Photo link',
+                                controller: controller.imageController,
+                                icon: Icons.image,
+                                iconColor: Colors.blue[400]!,
                               ),
                               const SizedBox(height: 32),
 
@@ -276,7 +252,7 @@ class _UserProfileScreenState extends State<UserProfilePage> {
   Widget _buildProfileField({
     required BuildContext context,
     required String label,
-    required String value,
+    required TextEditingController controller,
     required IconData icon,
     required Color iconColor,
   }) {
@@ -301,18 +277,15 @@ class _UserProfileScreenState extends State<UserProfilePage> {
           ],
         ),
         const SizedBox(height: 8),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1A2B4C) : Colors.grey[100],
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            value,
-            style: TextStyle(
-              fontSize: 16,
-              color: textColor,
+        TextField(
+          controller: controller,
+          style: TextStyle(fontSize: 16, color: textColor),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: isDark ? const Color(0xFF1A2B4C) : Colors.grey[100],
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide.none,
             ),
           ),
         ),

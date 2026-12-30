@@ -71,7 +71,7 @@ class AdminDepartmentsCreatePage extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'messages.create_new_department_description',
+                          'Create a new department for your organization',
                           style: TextStyle(
                             color: secondaryTextColor,
                             fontSize: 20,
@@ -97,7 +97,7 @@ class AdminDepartmentsCreatePage extends StatelessWidget {
                                 style: TextStyle(color: cardTextColor),
                                 decoration: InputDecoration(
                                   hintText:
-                                      'messages.department_name_placeholder',
+                                      'Enter department name',
                                   hintStyle: TextStyle(color: hintColor),
                                   filled: true,
                                   fillColor: inputFillColor,

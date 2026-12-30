@@ -14,8 +14,7 @@ class AdminDesignationEditPage extends StatefulWidget {
       _AdminDesignationEditScreenState();
 }
 
-class _AdminDesignationEditScreenState
-    extends State<AdminDesignationEditPage> {
+class _AdminDesignationEditScreenState extends State<AdminDesignationEditPage> {
   late final AdminDesignationEditController controller;
 
   @override
@@ -151,34 +150,38 @@ class _AdminDesignationEditScreenState
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.only(top: 20.0),
-                                    child: DropdownButtonFormField<String>(
-                                      value: controller.departmentIdController
-                                              .text.isEmpty
-                                          ? null
-                                          : controller
-                                              .departmentIdController.text,
-                                      decoration: InputDecoration(
-                                        labelText: 'Department Id',
-                                        border: const OutlineInputBorder(),
-                                      ),
-                                      items: controller.departments
-                                              ?.map(
-                                                (option) => DropdownMenuItem(
-                                                  value: option.id,
-                                                  // ✅ FIXED: Use specific field for each relation
-                                                  child:
-                                                      Text(option.name ?? ''),
-                                                ),
-                                              )
-                                              .toList() ??
-                                          [],
-                                      onChanged: (value) => controller
-                                          .departmentIdController
-                                          .text = value ?? '',
-                                      validator: (value) => value == null
-                                          ? 'Department Id is required'
-                                          : null,
-                                    ),
+                                    child: Obx(() =>
+                                        DropdownButtonFormField<String>(
+                                          value: controller
+                                                  .departmentIdController
+                                                  .text
+                                                  .isEmpty
+                                              ? null
+                                              : controller
+                                                  .departmentIdController.text,
+                                          decoration: InputDecoration(
+                                            labelText: 'Department Id',
+                                            border: const OutlineInputBorder(),
+                                          ),
+                                          items: controller.departments
+                                                  ?.map(
+                                                    (option) =>
+                                                        DropdownMenuItem(
+                                                      value: option.id,
+                                                      // ✅ FIXED: Use specific field for each relation
+                                                      child: Text(
+                                                          option.name ?? ''),
+                                                    ),
+                                                  )
+                                                  .toList() ??
+                                              [],
+                                          onChanged: (value) => controller
+                                              .departmentIdController
+                                              .text = value ?? '',
+                                          validator: (value) => value == null
+                                              ? 'Department Id is required'
+                                              : null,
+                                        )),
                                   ),
                                   const SizedBox(height: 20),
                                   Obx(() => Align(

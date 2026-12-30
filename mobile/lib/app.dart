@@ -1,6 +1,8 @@
+import 'package:chucker_flutter/chucker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:flutterbase/core/common/widgets/chucker_overlay.dart';
 import 'package:flutterbase/flavor/app_config.dart';
 import 'package:flutterbase/route/routes.dart';
 import 'package:flutterbase/theme/app_theme.dart';
@@ -14,10 +16,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   void changeTheme(ThemeMode themeMode) {
-    setState(() {
-    });
+    setState(() {});
   }
 
   @override
@@ -25,12 +25,17 @@ class _MyAppState extends State<MyApp> {
     final themeController = Get.find<ThemeController>();
     return Obx(() => GetMaterialApp(
           title: AppConfig.appName,
+          navigatorKey: AppConfig.isDev ? ChuckerFlutter.navigatorKey : null,
+          builder: AppConfig.isDev
+              ? (_, child) => ChuckerOverlay(child: child!)
+              : null,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: themeController.themeMode.value,
           initialRoute: '/login',
           getPages: AppRoutes.allRoutes,
+          unknownRoute: AppRoutes.notFound,
         ));
   }
 }

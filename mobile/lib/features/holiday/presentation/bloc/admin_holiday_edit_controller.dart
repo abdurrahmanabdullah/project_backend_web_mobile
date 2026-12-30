@@ -28,8 +28,6 @@ class AdminHolidayEditController extends GetxController {
       holiday.value = Holiday.fromJson(result);
       nameController.text = holiday.value?.name ?? '';
       dateController.text = holiday.value?.date ?? '';
-      nameController.clear();
-      dateController.clear();
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

@@ -33,10 +33,6 @@ class AdminWorkScheduleEditController extends GetxController {
       endTimeController.text = workSchedule.value?.endTime ?? '';
       breakDurationMinutesController.text =
           workSchedule.value?.breakDurationMinutes ?? '';
-      nameController.clear();
-      startTimeController.clear();
-      endTimeController.clear();
-      breakDurationMinutesController.clear();
     } catch (e) {
       Get.snackbar('Error', e.toString());
     } finally {

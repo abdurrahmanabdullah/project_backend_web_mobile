@@ -33,7 +33,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl:
-  get: ^4.6.6
+  get: ^4.7.3
   http: ^1.2.0
   flutter_secure_storage: ^9.0.0
   jwt_decoder: ^2.0.1
@@ -44,6 +44,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   percent_indicator: ^4.2.5
+  chucker_flutter: 1.9.2
   # dotted_border: ^3.0.1
 
 dev_dependencies:

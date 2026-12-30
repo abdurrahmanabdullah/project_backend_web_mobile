@@ -1130,13 +1130,13 @@ class AdminUsersPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Obx(() => Text(
+                                Expanded(child: Obx(() => Text(
                                       controller.getPaginationText(),
                                       style: TextStyle(
                                         color: textColor,
                                         fontSize: 14,
                                       ),
-                                    )),
+                                    ))),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [

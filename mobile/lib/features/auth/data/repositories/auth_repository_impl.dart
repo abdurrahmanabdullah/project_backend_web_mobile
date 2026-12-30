@@ -35,13 +35,14 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<FailureModel, void>> resetPassword(
-          String token, String password) =>
+          String token, String email, String password) =>
       guard('RESET_PASSWORD_ERROR',
-          () => _remoteDataSource.resetPassword(token, password));
+          () => _remoteDataSource.resetPassword(token, email, password));
 
   @override
-  Future<Either<FailureModel, void>> verifyEmail(String token) =>
-      guard('VERIFY_EMAIL_ERROR', () => _remoteDataSource.verifyEmail(token));
+  Future<Either<FailureModel, void>> verifyEmail(String id, String token) =>
+      guard(
+          'VERIFY_EMAIL_ERROR', () => _remoteDataSource.verifyEmail(id, token));
 
   @override
   Future<Either<FailureModel, void>> logout() =>

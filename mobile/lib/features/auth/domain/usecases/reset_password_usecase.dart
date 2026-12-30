@@ -6,6 +6,7 @@ class ResetPasswordUseCase {
 
   ResetPasswordUseCase(this._repository);
 
-  Future<Either<FailureModel, void>> call(String token, String password) =>
-      _repository.resetPassword(token, password);
+  Future<Either<FailureModel, void>> call(
+          String token, String email, String password) =>
+      _repository.resetPassword(token, email, password);
 }

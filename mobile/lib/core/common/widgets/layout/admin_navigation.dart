@@ -61,30 +61,7 @@ class AdminNavigationBar extends StatelessWidget
                         IconButton(
                           icon: Icon(Icons.notifications,
                               color: iconColor, size: 24),
-                          onPressed: () => _showNotificationDropdown(context),
-                        ),
-                        Positioned(
-                          right: 4,
-                          top: 4,
-                          child: Container(
-                            padding: const EdgeInsets.all(2),
-                            decoration: BoxDecoration(
-                              color: Colors.red,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            constraints: const BoxConstraints(
-                              minWidth: 16,
-                              minHeight: 16,
-                            ),
-                            child: const Text(
-                              '3',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
+                          onPressed: () => Get.toNamed('/admin/notifications'),
                         ),
                       ],
                     ),
@@ -273,62 +250,6 @@ class AdminNavigationBar extends StatelessWidget
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  void _showNotificationDropdown(BuildContext context) {
-    final RenderBox renderBox = context.findRenderObject() as RenderBox;
-    final Offset offset = renderBox.localToGlobal(Offset.zero);
-    final Size size = renderBox.size;
-
-    showMenu(
-      context: context,
-      position: RelativeRect.fromLTRB(
-        offset.dx + size.width - 250,
-        offset.dy + size.height,
-        offset.dx + size.width,
-        offset.dy,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: BorderSide(
-          color: Theme.of(context).dividerColor,
-        ),
-      ),
-      items: [
-        PopupMenuItem(
-          enabled: false,
-          child: SizedBox(
-            width: 250,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Notifications',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-                const Divider(),
-                _buildNotificationItem('1. Profile update required'),
-                _buildNotificationItem('2. Leave request approved'),
-                _buildNotificationItem('3. New message received'),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildNotificationItem(String text) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 14),
       ),
     );
   }

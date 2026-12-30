@@ -4,17 +4,8 @@ import 'package:flutterbase/core/network/endpoints/api_endpoint.dart';
 class AdminDepartmentRemoteDataSource extends BaseRemoteDataSource {
   Future<dynamic> index(String userId, Map<String, dynamic> params) async {
     // Build query parameters
-    String queryString = '';
-    if (params.isNotEmpty) {
-      queryString = '?' +
-          params.entries
-              .where((entry) =>
-                  entry.value != null && entry.value.toString().isNotEmpty)
-              .map((entry) => '${entry.key}=${entry.value}')
-              .join('&');
-    }
-
-    final result = await get('${ApiEndpoint.adminDepartments}$queryString');
+    final result = await get(ApiEndpoint.adminDepartments,
+        params: params, withTotal: true);
     return result;
   }
 
@@ -31,12 +22,11 @@ class AdminDepartmentRemoteDataSource extends BaseRemoteDataSource {
       'limit': limit.toString(),
     };
 
-    String queryString = '?' +
-        params.entries
+    String queryString = '?${params.entries
             .where((entry) =>
-                entry.value != null && entry.value.toString().isNotEmpty)
+                entry.value.toString().isNotEmpty)
             .map((entry) => '${entry.key}=${entry.value}')
-            .join('&');
+            .join('&')}';
 
     final result =
         await get('${ApiEndpoint.adminDepartmentsSearch}$queryString');

@@ -12,10 +12,16 @@ final List<GetPage> authRoutes = [
   GetPage(name: '/forgot-password', page: () => const ForgotPasswordPage()),
   GetPage(
     name: '/reset-password/:token',
-    page: () => ResetPasswordPage(token: Get.parameters['token'] ?? ''),
+    page: () => ResetPasswordPage(
+      token: Get.parameters['token'] ?? '',
+      email: Get.parameters['email'] ?? '',
+    ),
   ),
   GetPage(
     name: '/verify-email/:token',
-    page: () => VerifyEmailPage(token: Get.parameters['token'] ?? ''),
+    page: () => VerifyEmailPage(
+      id: Get.parameters['id'] ?? '',
+      token: Get.parameters['token'] ?? '',
+    ),
   ),
 ];
