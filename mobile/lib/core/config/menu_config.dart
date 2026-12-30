@@ -29,6 +29,11 @@ class MenuConfig {
       icon: Icons.dashboard,
     ),
     MenuItem(
+      label: 'Laundry',
+      route: '/laundry',
+      icon: Icons.local_laundry_service,
+    ),
+    MenuItem(
       label: 'Notification',
       route: '/admin/notifications',
       icon: Icons.circle,
@@ -81,6 +86,11 @@ class MenuConfig {
       label: 'Dashboard',
       route: '/user/dashboard',
       icon: Icons.dashboard,
+    ),
+    MenuItem(
+      label: 'Laundry',
+      route: '/laundry',
+      icon: Icons.local_laundry_service,
     ),
     MenuItem(
       label: 'Notification',

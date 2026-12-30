@@ -108,6 +108,11 @@ class LoginPage extends StatelessWidget {
                           ),
                         ],
                       ),
+                      TextButton.icon(
+                        onPressed: () => Get.toNamed('/track-order'),
+                        icon: const Icon(Icons.local_laundry_service),
+                        label: const Text('Track your laundry order'),
+                      ),
                       const Divider(height: 32),
                       const Text(
                         'Or continue with',

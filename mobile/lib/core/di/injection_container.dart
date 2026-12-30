@@ -66,6 +66,11 @@ import 'package:flutterbase/features/late_application/domain/usecases/apply_late
 import 'package:flutterbase/features/late_application/domain/usecases/delete_late_application_usecase.dart';
 import 'package:flutterbase/features/late_application/domain/usecases/get_late_applications_usecase.dart';
 import 'package:flutterbase/features/late_application/domain/usecases/get_my_late_applications_usecase.dart';
+import 'package:flutterbase/features/laundry/data/datasources/laundry_dummy_data_source.dart';
+import 'package:flutterbase/features/laundry/data/repositories/laundry_repository_impl.dart';
+import 'package:flutterbase/features/laundry/domain/repositories/laundry_repository.dart';
+import 'package:flutterbase/features/laundry/domain/usecases/get_laundry_data_usecase.dart';
+import 'package:flutterbase/features/laundry/presentation/bloc/laundry_controller.dart';
 import 'package:flutterbase/features/notifications/data/datasources/admin_notification_remote_data_source.dart';
 import 'package:flutterbase/features/notifications/data/datasources/user_notification_remote_data_source.dart';
 import 'package:flutterbase/features/notifications/data/repositories/notification_repository_impl.dart';
@@ -125,6 +130,7 @@ void initDependencies() {
   _initDesignation();
   _initHoliday();
   _initLateApplication();
+  _initLaundry();
   _initNotifications();
   _initProfile();
   _initSettings();
@@ -212,6 +218,14 @@ void _initLateApplication() {
   _lazy(() => DeleteLateApplicationUseCase(sl()));
   _lazy(() => GetMyLateApplicationsUseCase(sl()));
   _lazy(() => ApplyLateUseCase(sl()));
+}
+
+void _initLaundry() {
+  _lazy(() => LaundryDummyDataSource());
+  _lazy<LaundryRepository>(() => LaundryRepositoryImpl(sl()));
+  _lazy(() => GetLaundryDataUseCase(sl()));
+  // Stays alive, so changes to the sample data survive leaving the pages
+  Get.put(LaundryController(sl()), permanent: true);
 }
 
 void _initNotifications() {
