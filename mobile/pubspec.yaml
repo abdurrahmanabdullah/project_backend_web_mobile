@@ -43,7 +43,6 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  percent_indicator: ^4.2.5
   chucker_flutter: 1.9.2
   # dotted_border: ^3.0.1
 
@@ -66,6 +65,7 @@ dev_dependencies:
 flutter:
   assets:
     - .env
+    - assets/icons/splash_screen.png
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

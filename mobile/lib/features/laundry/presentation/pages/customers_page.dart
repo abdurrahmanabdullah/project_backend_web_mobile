@@ -11,7 +11,10 @@ class CustomersView extends StatefulWidget {
   /// When set, tapping a customer selects them instead of opening them.
   final ValueChanged<LaundryCustomer>? onSelected;
 
-  const CustomersView({super.key, this.onSelected});
+  /// Marked in the list, together with [onSelected].
+  final String? selectedId;
+
+  const CustomersView({super.key, this.onSelected, this.selectedId});
 
   @override
   State<CustomersView> createState() => _CustomersViewState();
@@ -20,11 +23,6 @@ class CustomersView extends StatefulWidget {
 class _CustomersViewState extends State<CustomersView> {
   final _controller = Get.find<LaundryController>();
   var _search = '';
-
-  Future<void> _add() async {
-    final customer = await Get.toNamed('/laundry/customers/create');
-    if (customer is LaundryCustomer) widget.onSelected?.call(customer);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,17 +42,21 @@ class _CustomersViewState extends State<CustomersView> {
           ),
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: _add,
-          icon: const Icon(Icons.person_add_alt),
-          label: const Text('Add customer'),
-        ),
-        const SizedBox(height: 12),
+        if (widget.onSelected == null) ...[
+          OutlinedButton.icon(
+            onPressed: () => Get.toNamed('/laundry/customers/create'),
+            icon: const Icon(Icons.person_add_alt),
+            label: const Text('Add customer'),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (customers.isEmpty)
           const EmptyState(Icons.people_outline, 'No customers found',
               'Check the spelling, or add a new customer.'),
         for (final customer in customers)
           LaundryCard(
+            borderColor:
+                customer.id == widget.selectedId ? colors.primary : null,
             onTap: () => widget.onSelected != null
                 ? widget.onSelected!(customer)
                 : Get.toNamed('/laundry/customers/view/${customer.id}'),
@@ -80,13 +82,17 @@ class _CustomersViewState extends State<CustomersView> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  switch (_controller.ordersOf(customer).length) {
-                    1 => '1 order',
-                    final count => '$count orders',
-                  },
-                  style: TextStyle(color: colors.muted, fontSize: 13),
-                ),
+                if (customer.id == widget.selectedId)
+                  Icon(Icons.check_circle,
+                      color: colors.primary, semanticLabel: 'Chosen')
+                else
+                  Text(
+                    switch (_controller.ordersOf(customer).length) {
+                      1 => '1 order',
+                      final count => '$count orders',
+                    },
+                    style: TextStyle(color: colors.muted, fontSize: 13),
+                  ),
               ],
             ),
           ),

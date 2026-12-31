@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutterbase/features/laundry/domain/entities/laundry_order.dart';
 import 'package:flutterbase/features/laundry/presentation/bloc/laundry_controller.dart';
 import 'package:flutterbase/features/laundry/presentation/widgets/laundry_widgets.dart';
+import 'package:flutterbase/features/laundry/presentation/widgets/order_confirmation.dart';
 
 /// Receipt on white paper, also in dark mode, because it is meant to print.
 class ReceiptPage extends StatelessWidget {
@@ -15,7 +16,14 @@ class ReceiptPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final order = Get.find<LaundryController>().order(id);
     return Scaffold(
-      appBar: AppBar(title: const Text('Receipt')),
+      appBar: AppBar(title: const Text('Receipt'), actions: [
+        if (order != null)
+          IconButton(
+            tooltip: 'Send on WhatsApp',
+            onPressed: () => sendOrderConfirmation(context, order),
+            icon: const Icon(Icons.send_outlined),
+          ),
+      ]),
       bottomNavigationBar: order == null
           ? null
           : BottomActions(children: [

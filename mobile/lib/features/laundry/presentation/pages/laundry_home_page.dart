@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:flutterbase/core/common/widgets/layout/admin_drawer.dart';
-import 'package:flutterbase/core/common/widgets/layout/user_drawer.dart';
-import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart';
-
 import 'package:flutterbase/features/laundry/presentation/bloc/laundry_controller.dart';
 import 'package:flutterbase/features/laundry/domain/entities/laundry_enums.dart';
+import 'package:flutterbase/features/laundry/presentation/widgets/laundry_drawer.dart';
 import 'package:flutterbase/features/laundry/presentation/widgets/laundry_sheets.dart';
 import 'package:flutterbase/features/laundry/presentation/widgets/laundry_theme.dart';
 import 'package:flutterbase/features/laundry/presentation/pages/customers_page.dart';
@@ -61,7 +58,6 @@ class LaundryHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<LaundryController>();
-    final isAdmin = Get.find<AuthController>().userRole.value == 'admin';
     final colors = LaundryColors.of(context);
 
     return Obx(() {
@@ -70,7 +66,7 @@ class LaundryHomePage extends StatelessWidget {
       final index = controller.tabIndex.value.clamp(0, tabs.length - 1);
 
       return Scaffold(
-        drawer: isAdmin ? const AdminDrawer() : const UserDrawer(),
+        drawer: const LaundryDrawer(),
         appBar: AppBar(
           title: Text(index == 0 ? 'Laundry' : tabs[index].label),
           actions: [

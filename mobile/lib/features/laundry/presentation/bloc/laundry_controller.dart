@@ -184,6 +184,18 @@ class LaundryController extends GetxController {
     ]);
   }
 
+  /// Why [mobile] can't be used for a customer, or null when it can.
+  String? mobileProblem(String mobile, {String? exceptId}) {
+    final number = mobile.trim();
+    if (!RegExp(r'^01\d{9}$').hasMatch(number)) {
+      return 'Enter 11 digits, starting with 01';
+    }
+    return customers.any(
+            (customer) => customer.mobile == number && customer.id != exceptId)
+        ? 'Another customer has this number'
+        : null;
+  }
+
   String get nextCustomerId => 'CUS-${101 + customers.length}';
 
   LaundryOrder createOrder({

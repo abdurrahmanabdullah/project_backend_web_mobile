@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:flutterbase/core/common/models/models.dart';
 import 'package:flutterbase/core/di/injection_container.dart';
 import 'package:flutterbase/features/auth/domain/usecases/verify_email_usecase.dart';
+import 'package:flutterbase/features/auth/presentation/widgets/auth_layout.dart';
+import 'package:flutterbase/features/laundry/presentation/widgets/laundry_theme.dart';
 
 class VerifyEmailPage extends StatefulWidget {
   final String id;
@@ -48,48 +50,27 @@ class _VerifyEmailScreenState extends State<VerifyEmailPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Card(
-          elevation: 4,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: SizedBox(
-              width: 350,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (_isLoading)
-                      const CircularProgressIndicator()
-                    else
-                      Icon(
-                        _isError ? Icons.error : Icons.check_circle,
-                        size: 64,
-                        color: _isError ? Colors.red : Colors.green,
-                      ),
-                    const SizedBox(height: 16),
-                    Text(
-                      _message,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: _isError ? Colors.red : null,
-                      ),
-                    ),
-                    if (_isError)
-                      TextButton(
-                        onPressed: () => Get.offAllNamed('/login'),
-                        child: const Text('Return to Login'),
-                      ),
-                  ],
-                ),
-              ),
-            ),
+    final colors = LaundryColors.of(context);
+    return AuthLayout(
+      title: 'Email verification',
+      subtitle: _message,
+      children: [
+        if (_isLoading)
+          const Center(child: CircularProgressIndicator())
+        else
+          Icon(
+            _isError ? Icons.error_outline : Icons.check_circle_outline,
+            size: 64,
+            color: _isError ? colors.red : colors.green,
           ),
-        ),
-      ),
+        if (_isError) ...[
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: () => Get.offAllNamed('/login'),
+            child: const Text('Back to login'),
+          ),
+        ],
+      ],
     );
   }
 }

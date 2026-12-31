@@ -1,0 +1,115 @@
+class User {
+  final String id;
+  final String name;
+  final String? firstName;
+  final String? lastName;
+  final String username;
+  final String email;
+  final String phone;
+  final String? password;
+  final String role;
+  final String? image;
+  final String? bio;
+  final bool isActive;
+  final bool emailVerified;
+  final DateTime? emailVerifiedAt;
+  final String? emailVerificationToken;
+  final String? resetPasswordToken;
+  final String? refreshToken;
+  final String? countryCode;
+  final String? language;
+  final String? timezone;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+
+  User({
+    required this.id,
+    required this.name,
+    this.firstName,
+    this.lastName,
+    required this.username,
+    required this.email,
+    required this.phone,
+    this.password,
+    required this.role,
+    this.image,
+    this.bio,
+    required this.isActive,
+    required this.emailVerified,
+    this.emailVerifiedAt,
+    this.emailVerificationToken,
+    this.resetPasswordToken,
+    this.refreshToken,
+    this.countryCode,
+    this.language,
+    this.timezone,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      firstName: json['first_name'],
+      lastName: json['last_name'],
+      username: json['username'] ?? '',
+      email: json['email'] ?? '',
+      phone: json['phone'] ?? '',
+      password: json['password'],
+      role: json['role'] ?? '',
+      image: json['image'],
+      bio: json['bio'],
+      isActive: json['is_active'] ?? true,
+      emailVerified: json['email_verified'] ?? true,
+      emailVerifiedAt: json['email_verified_at'] != null
+          ? DateTime.parse(json['email_verified_at'])
+          : null,
+      emailVerificationToken: json['email_verification_token'],
+      resetPasswordToken: json['reset_password_token'],
+      refreshToken: json['refresh_token'],
+      countryCode: json['country_code'],
+      language: json['language'],
+      timezone: json['timezone'],
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'])
+          : DateTime.now(),
+      updatedAt: json['updated_at'] != null
+          ? DateTime.parse(json['updated_at'])
+          : DateTime.now(),
+      deletedAt: json['deleted_at'] != null
+          ? DateTime.parse(json['deleted_at'])
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'first_name': firstName,
+      'last_name': lastName,
+      'username': username,
+      'email': email,
+      'phone': phone,
+      'password': password,
+      'role': role,
+      'image': image,
+      'bio': bio,
+      'is_active': isActive,
+      'email_verified': emailVerified,
+      'email_verified_at': emailVerifiedAt,
+      'email_verification_token': emailVerificationToken,
+      'reset_password_token': resetPasswordToken,
+      'refresh_token': refreshToken,
+      'country_code': countryCode,
+      'language': language,
+      'timezone': timezone,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'deleted_at': deletedAt,
+    };
+  }
+}

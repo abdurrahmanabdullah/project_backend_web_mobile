@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import 'package:flutterbase/features/laundry/domain/entities/cloth.dart';
 import 'package:flutterbase/features/laundry/domain/entities/laundry_enums.dart';
-import 'package:flutterbase/features/laundry/domain/entities/laundry_order.dart';
 import 'package:flutterbase/features/laundry/presentation/bloc/laundry_controller.dart';
 import 'package:flutterbase/features/laundry/presentation/widgets/laundry_theme.dart';
 import 'package:flutterbase/features/laundry/presentation/widgets/laundry_widgets.dart';
@@ -24,42 +23,10 @@ class LaundryDashboardView extends StatelessWidget {
       int count(bool Function(ClothItem item) test) => items.where(test).length;
       int orderCount(OrderStatus status) =>
           orders.where((order) => order.status == status).length;
-      double sum(double Function(LaundryOrder order) amount) =>
-          orders.fold(0.0, (total, order) => total + amount(order));
 
-      final unpaid = sum((order) => order.charges.unpaid);
-      final serviceUnpaid =
-          sum((order) => order.charges.servicePaid ? 0 : order.charges.service);
       final late = orders.where((order) => order.isLate).length;
 
       return LaundryList(bottomSpace: 96, children: [
-        LaundryCard(
-          color: const Color(0xFF0B3A5B),
-          borderColor: const Color(0xFF0B3A5B),
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Unpaid charges',
-                  style: TextStyle(color: Color(0xFFC4DDED))),
-              const SizedBox(height: 4),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(money(unpaid),
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800)),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${money(serviceUnpaid)} of this is Pick-up and Drop-off '
-                'charges',
-                style: const TextStyle(color: Color(0xFFC4DDED), fontSize: 13),
-              ),
-            ],
-          ),
-        ),
         if (late > 0)
           NoticeBox(
               Icons.schedule,

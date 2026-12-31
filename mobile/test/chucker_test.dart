@@ -9,6 +9,7 @@ import 'package:flutterbase/core/di/injection_container.dart';
 import 'package:flutterbase/features/auth/domain/usecases/get_profile_usecase.dart';
 import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart';
 import 'package:flutterbase/flavor/app_config.dart';
+import 'package:flutterbase/features/auth/presentation/pages/splash_page.dart';
 import 'package:flutterbase/theme/bloc/theme_controller.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -16,11 +17,14 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  Future<void> openApp(WidgetTester tester, Flavor flavor) async {
+  Future<void> openApp(WidgetTester tester, Flavor flavor,
+      {bool showChucker = true}) async {
     tester.platformDispatcher.textScaleFactorTestValue = 0.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     addTearDown(() => AppConfig.flavor = Flavor.prod);
     AppConfig.flavor = flavor;
+    addTearDown(() => AppConfig.showChucker = false);
+    AppConfig.showChucker = showChucker;
     FlutterSecureStorage.setMockInitialValues({});
     SharedPreferences.setMockInitialValues({});
     dotenv.testLoad(fileInput: 'API_BASE_URL=http://api.test/api');
@@ -29,6 +33,7 @@ void main() {
     Get.put(AuthController(), permanent: true);
     Get.put(ThemeController(), permanent: true);
     await tester.pumpWidget(const MyApp());
+    await tester.pump(SplashPage.duration);
     await tester.pumpAndSettle();
     await tester.runAsync(
       () => http.runWithClient(
@@ -65,5 +70,12 @@ void main() {
 
     expect(await recorded(), isEmpty);
     expect(find.byType(ChuckerOverlay), findsNothing);
+  });
+
+  testWidgets('dev shows no button while Chucker is turned off',
+      (tester) async {
+    await openApp(tester, Flavor.dev, showChucker: false);
+    expect(await recorded(), isEmpty);
+    expect(find.byIcon(Icons.wifi_find), findsNothing);
   });
 }

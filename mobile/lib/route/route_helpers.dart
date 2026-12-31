@@ -14,16 +14,6 @@ class AuthMiddleware extends GetMiddleware {
   }
 }
 
-class AdminMiddleware extends GetMiddleware {
-  @override
-  RouteSettings? redirect(String? route) {
-    final authController = Get.find<AuthController>();
-    return authController.userRole.value == 'admin'
-        ? null
-        : const RouteSettings(name: '/home');
-  }
-}
-
 /// Copies of [routes] that also run [middlewares].
 List<GetPage> guardRoutes(
         List<GetPage> routes, List<GetMiddleware> Function() middlewares) =>

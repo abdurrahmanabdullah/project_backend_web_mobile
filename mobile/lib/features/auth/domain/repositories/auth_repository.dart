@@ -1,5 +1,5 @@
 import 'package:flutterbase/core/common/models/models.dart';
-import 'package:flutterbase/features/user/domain/entities/user.dart';
+import 'package:flutterbase/features/auth/domain/entities/user.dart';
 
 abstract interface class AuthRepository {
   Future<Either<FailureModel, User>> login(String email, String password);

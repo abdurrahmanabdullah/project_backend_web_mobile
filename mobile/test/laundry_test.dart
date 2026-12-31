@@ -4,12 +4,14 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutterbase/app.dart';
 import 'package:flutterbase/core/di/injection_container.dart';
+import 'package:flutterbase/core/services/whatsapp_service.dart';
 import 'package:flutterbase/features/auth/presentation/bloc/auth_controller.dart';
 import 'package:flutterbase/features/laundry/domain/entities/cloth.dart';
 import 'package:flutterbase/features/laundry/domain/entities/laundry_enums.dart';
 import 'package:flutterbase/features/laundry/domain/entities/laundry_rules.dart';
 import 'package:flutterbase/features/laundry/domain/entities/order_charges.dart';
 import 'package:flutterbase/features/laundry/presentation/bloc/laundry_controller.dart';
+import 'package:flutterbase/features/auth/presentation/pages/splash_page.dart';
 import 'package:flutterbase/theme/bloc/theme_controller.dart';
 import 'package:get/get.dart';
 
@@ -86,12 +88,22 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
+    final links = <Uri>[];
+    tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(WhatsAppService.channel, (call) async {
+      links.add(Uri.parse(call.arguments as String));
+      return true;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(WhatsAppService.channel, null));
+
     FlutterSecureStorage.setMockInitialValues({});
     dotenv.testLoad(fileInput: 'APP_NAME=test');
     initDependencies();
     final auth = Get.put(AuthController(), permanent: true);
     Get.put(ThemeController(), permanent: true);
     await tester.pumpWidget(const MyApp());
+    await tester.pump(SplashPage.duration);
     await tester.pumpAndSettle();
     auth.isAuthenticated.value = true;
     auth.userRole.value = 'user';
@@ -112,7 +124,20 @@ void main() {
     // Salesman: new order
     await tap('New order');
     await tap('Next: Clothes');
-    expect(find.text('Choose a customer first'), findsOneWidget);
+    expect(find.text('Fill this in'), findsNWidgets(2));
+
+    // Any step can be opened first, but the order can't be created yet
+    await tap('Review');
+    expect(find.textContaining('Not finished yet'), findsOneWidget);
+    final before = laundry.orders.length;
+    await tap('Create order');
+    expect(laundry.orders, hasLength(before));
+    expect(links, isEmpty);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await tester.tap(find.byTooltip('Edit Customer'));
+    await tester.pumpAndSettle();
+
+    await tap('Customer list');
     await tap('Tanvir Ahmed');
     await tap('Next: Clothes');
     await tap('Add clothes');
@@ -130,6 +155,15 @@ void main() {
     final id = laundry.orders.first.id;
     OrderStatus status() => laundry.order(id)!.status;
     expect(laundry.order(id)!.total, 2);
+
+    // WhatsApp opens once with the confirmation, and again from the receipt
+    expect(links.single.host, 'wa.me');
+    expect(links.single.path, '/8801794649556');
+    expect(links.single.queryParameters['text'],
+        allOf(contains('Order confirmed: *$id*'), contains('2 × Red Shirt')));
+    await tester.tap(find.byTooltip('Send on WhatsApp'));
+    await tester.pumpAndSettle();
+    expect(links, hasLength(2));
 
     await tap('Open order');
     await tap('Mark collected');

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as the light middle of assets/icons/splash_screen.png -->
+    <color name="splash_background">#EFF8FF</color>
+</resources>

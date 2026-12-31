@@ -1,6 +1,6 @@
 import 'package:flutterbase/core/common/models/models.dart';
 import 'package:flutterbase/features/auth/domain/repositories/auth_repository.dart';
-import 'package:flutterbase/features/user/domain/entities/user.dart';
+import 'package:flutterbase/features/auth/domain/entities/user.dart';
 
 class GetProfileUseCase {
   final AuthRepository _repository;

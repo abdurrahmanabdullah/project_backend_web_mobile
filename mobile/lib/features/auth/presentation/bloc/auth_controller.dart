@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +12,8 @@ import 'package:flutterbase/features/auth/domain/usecases/login_usecase.dart';
 import 'package:flutterbase/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:flutterbase/features/auth/domain/usecases/register_usecase.dart';
 import 'package:flutterbase/features/auth/domain/usecases/reset_password_usecase.dart';
-import 'package:flutterbase/features/user/domain/entities/user.dart';
+import 'package:flutterbase/features/auth/domain/entities/user.dart';
+import 'package:flutterbase/features/auth/presentation/pages/splash_page.dart';
 
 class AuthController extends GetxController {
   final _getTokenUseCase = sl<GetTokenUseCase>();
@@ -52,18 +55,35 @@ class AuthController extends GetxController {
 
   String get userId => user.value?.id ?? '';
 
+  /// Runs behind the splash page, then opens the home or the login page.
   Future<void> checkAuthStatus() async {
-    final token = (await _getTokenUseCase()).getOrThrow();
-    if (token != null) {
-      try {
-        final userData = (await _getProfileUseCase()).getOrThrow();
-        user.value = userData;
-        userRole.value = userData.role;
-        isAuthenticated.value = true;
-        _redirectBasedOnRole();
-      } catch (e) {
-        await logout();
-      }
+    final splash = Future<void>.delayed(SplashPage.duration);
+    String? token;
+    try {
+      token = (await _getTokenUseCase()).getOrThrow();
+    } catch (_) {
+      // The saved login can't be read, so the user logs in again
+    }
+    if (token == null) {
+      await splash;
+      return _openLogin();
+    }
+    try {
+      final userData =
+          (await _getProfileUseCase().timeout(const Duration(seconds: 10)))
+              .getOrThrow();
+      await splash;
+      user.value = userData;
+      userRole.value = userData.role;
+      isAuthenticated.value = true;
+      _openHome();
+    } on TimeoutException {
+      // Keeps the saved login, for the next time the app starts
+      _openLogin();
+      Get.snackbar('Error', 'The server did not answer. Please try again.');
+    } catch (e) {
+      await splash;
+      await logout();
     }
   }
 
@@ -80,7 +100,7 @@ class AuthController extends GetxController {
         userRole.value = userData.role;
         isAuthenticated.value = true;
         passwordController.clear();
-        _redirectBasedOnRole();
+        _openHome();
         Get.snackbar('Success', 'Login successful');
       } catch (e) {
         Get.snackbar('Error', e.toString());
@@ -90,14 +110,11 @@ class AuthController extends GetxController {
     }
   }
 
-  void _redirectBasedOnRole() {
-    if (userRole.value == 'admin') {
-      Get.offAllNamed('/admin/dashboard');
-    } else if (userRole.value == 'user') {
-      Get.offAllNamed('/user/dashboard');
-    } else {
-      Get.offAllNamed('/home');
-    }
+  void _openHome() => Get.offAllNamed('/laundry');
+
+  void _openLogin() {
+    // Opening it twice would show two forms with the same key
+    if (Get.currentRoute != '/login') Get.offAllNamed('/login');
   }
 
   Future<void> logout() async {
@@ -105,8 +122,7 @@ class AuthController extends GetxController {
     isAuthenticated.value = false;
     userRole.value = '';
     user.value = null;
-    // Opening it twice would show two forms with the same key
-    if (Get.currentRoute != '/login') Get.offAllNamed('/login');
+    _openLogin();
   }
 
   /// Back to the login page. Get.back() only closes a message, if one is open.

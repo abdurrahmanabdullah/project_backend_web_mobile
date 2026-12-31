@@ -52,15 +52,8 @@ class _CustomerFormPageState extends State<CustomerFormPage> {
   String? _required(String? value) =>
       (value ?? '').trim().isEmpty ? 'Fill this in' : null;
 
-  String? _validMobile(String? value) {
-    final mobile = (value ?? '').trim();
-    if (!RegExp(r'^01\d{9}$').hasMatch(mobile)) {
-      return 'Enter 11 digits, starting with 01';
-    }
-    final isUsed = _controller.customers.any((customer) =>
-        customer.mobile == mobile && customer.id != _customer?.id);
-    return isUsed ? 'Another customer has this number' : null;
-  }
+  String? _validMobile(String? value) =>
+      _controller.mobileProblem(value ?? '', exceptId: _customer?.id);
 
   Widget _field(TextEditingController field, String label,
           {String? Function(String?)? validator,

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Mobile (dev, with Chucker)",
+      "name": "Mobile (dev)",
       "type": "dart",
       "request": "launch",
       "cwd": "mobile",
